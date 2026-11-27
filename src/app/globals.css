@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+
+/* Urdu: Nastaliq needs generous line height and must not be letter-spaced or upper-cased. */
+html[dir="rtl"] { --font-instrument: var(--font-urdu); --font-inter: var(--font-urdu); }
+html[dir="rtl"] body { line-height: 2; }
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { line-height: 1.9 !important; }
+html[dir="rtl"] * { letter-spacing: normal !important; text-transform: none !important; }
+body { @apply bg-ivory text-charcoal font-sans antialiased; }
+
+:focus-visible { outline: 2px solid #C2571A; outline-offset: 3px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+
+/* Hero motion graphics + photo marquee. Only animate when the visitor has not asked for reduced motion. */
+.aurora { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .35; }
+.aurora-a { width: 46vw; height: 46vw; left: -10vw; top: 8%; background: #C2571A; }
+.aurora-b { width: 40vw; height: 40vw; right: -8vw; bottom: 10%; background: #F2B134; }
+.spark { position: absolute; bottom: -20px; border-radius: 9999px; opacity: 0; }
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; gap: 1rem; width: max-content; padding: 0 .5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .aurora-a { animation: aurora-a 18s ease-in-out infinite alternate; }
+  .aurora-b { animation: aurora-b 22s ease-in-out infinite alternate; }
+  .spark { animation-name: spark-rise; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .marquee-track { animation: marquee 48s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+}
+@keyframes aurora-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(12vw, 8vh, 0) scale(1.25); } }
+@keyframes aurora-b { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-14vw, -10vh, 0) scale(.9); } }
+@keyframes spark-rise { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 10% { opacity: .9; } 85% { opacity: .5; } 100% { transform: translate3d(30px, -105vh, 0); opacity: 0; } }
+@keyframes marquee { to { transform: translateX(calc(-50% - .5rem)); } }
+
+
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.22em] text-gold; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-terracotta-dark disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10; }
+  .btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-full border border-teal/25 px-5 py-2.5 text-sm font-semibold text-teal transition-colors hover:bg-teal hover:text-white; }
+}
