@@ -311,8 +311,6 @@ html[dir=rtl] .mz-prog{transform-origin:100% 50%}
 .mz-bs-txt h3{font-size:clamp(64px,13vw,230px);line-height:.9}
 .mz-bs-txt .mz-btn{border-color:var(--paper);color:var(--paper);margin-top:6px}
 .mz-bs-txt .mz-btn.p{background:var(--saffron);border-color:var(--saffron)}
-.mz-bs-dots{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:20}
-.mz-bs-dots span{opacity:.4;transition:opacity .3s}.mz-bs-dots span.on{opacity:1}
 html[lang=ur] .mz-bs-txt h3{font-size:clamp(54px,10vw,170px);line-height:1.5}
 @media (prefers-reduced-motion:reduce){
   .mz-bs{height:auto!important}.mz-bs-in{position:relative;height:auto}
@@ -367,3 +365,31 @@ html[lang=ur] .mz-card-name{font-size:26px;line-height:1.7}
 .mz-deck-none{font-size:34px;padding:50px 0;text-align:center;color:var(--muted)}
 @media (hover:none),(pointer:coarse){.mz-card{transform:none!important}}
 @media (prefers-reduced-motion:reduce){.mz-card,.mz-card-logo{transition:none}}
+
+/* ---- bazaar sequence extras: outlined letter, letter-by-letter name, pointer light, counter, index, hint ---- */
+.mz-bs-spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,214,150,.22),transparent 62%);mix-blend-mode:screen}
+.mz-bs-big{position:absolute;right:calc(var(--pad) - 1vw);top:6vh;font-family:var(--font-dela);font-size:clamp(220px,52vw,820px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(239,232,218,.38);pointer-events:none;will-change:transform,opacity;user-select:none}
+.mz-bs-txt{z-index:3}
+.mz-bs-txt h3{line-height:.95}
+.mz-bs-wd{display:inline-block;white-space:nowrap;overflow:hidden;padding-bottom:.16em;margin-right:.26em;vertical-align:top}
+html[lang=ur] .mz-bs-wd{margin-right:0;overflow:visible}
+.mz-bs-ch{display:inline-block;will-change:transform}
+.mz-bs-chips{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.mz-bs-chip{border:1px solid rgba(239,232,218,.55);border-radius:99px;padding:9px 16px;background:rgba(12,10,9,.35);backdrop-filter:blur(6px)}
+.mz-bs-txt .mz-btn{margin-top:0}
+.mz-bs-txt .mz-btn i{font-style:normal;display:inline-block;transition:transform .45s var(--ez)}
+.mz-bs-txt .mz-btn:hover i{transform:translateX(6px)}
+.mz-bs-count{position:absolute;left:var(--pad);top:calc(var(--pad) + 62px);z-index:20;font-size:13px}
+.mz-bs-count span{font-family:var(--serif);font-size:54px;letter-spacing:-.02em;line-height:1;vertical-align:-.12em;margin-right:4px;text-transform:none}
+.mz-bs-nav{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.mz-bs-nav button{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--paper);cursor:pointer;opacity:.5;padding:4px 0;transition:opacity .3s}
+.mz-bs-nav button span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .5s var(--ez)}
+.mz-bs-nav button b{display:grid;place-items:center;width:30px;height:30px;border:1px solid currentColor;border-radius:50%;font-weight:400;transition:background .3s,color .3s}
+.mz-bs-nav button:hover,.mz-bs-nav button.on{opacity:1}
+.mz-bs-nav button:hover span{max-width:220px;background:rgba(12,10,9,.7);padding:3px 8px;border-radius:99px}
+.mz-bs-nav button.on b{background:var(--paper);color:var(--ink)}
+.mz-bs-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;opacity:.7;animation:mz-bs-bob 2.4s ease-in-out infinite;white-space:nowrap}
+@keyframes mz-bs-bob{50%{transform:translate(-50%,6px)}}
+html[dir=rtl] .mz-bs-count{left:auto;right:var(--pad)}
+@media (max-width:700px){.mz-bs-nav button span{display:none}.mz-bs-big{top:12vh;font-size:78vw}.mz-bs-count span{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.mz-bs-hint{animation:none}.mz-bs-big,.mz-bs-count,.mz-bs-nav,.mz-bs-hint,.mz-bs-spot{display:none}}

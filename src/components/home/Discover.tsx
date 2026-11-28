@@ -5,7 +5,7 @@ import { getT } from "@/lib/i18n-server";
 import type { Business } from "@/lib/types";
 
 export default async function Discover({ businesses }: { businesses: Business[] }) {
-  const { t } = await getT();
+  const { lang, t } = await getT();
   return (
     <section className="mz-disc" id="discover" data-badge={AREAS.length} data-label={t("mz.disc.areas")}>
       <div className="mz-chap" style={{ margin: "0 calc(var(--pad) * -1)" }}>
@@ -15,7 +15,9 @@ export default async function Discover({ businesses }: { businesses: Business[] 
       <SplitText as="h2" text={t("mz.disc.h1")} em={t("mz.disc.h2")} />
       <p className="mz-cap mz-mono mz-rv mz-dim" style={{ maxWidth: 420, marginTop: 10 }}>{t("mz.disc.cap")}</p>
       <BazaarScroll
-        cta={t("mz.open")}
+        cta={t("mz.bs.view")}
+        hint={t("mz.bs.hint")}
+        split={lang !== "ur"}
         rows={AREAS.map((a, i) => {
           const n = businesses.filter((b) => inArea(b, a.id)).length;
           return {
