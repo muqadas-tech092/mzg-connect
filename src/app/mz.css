@@ -416,3 +416,12 @@ html[dir=rtl] .mz-bs-count{left:auto;right:var(--pad)}
 html[lang=ur] .mz-day-how{line-height:2;font-size:14px}
 @media (max-width:700px){.mz-day-bulbs{top:30%}.mz-day-stops button{padding:8px 12px;font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){.mz-day-bulbs b,.mz-day-line{animation:none}.mz-day-play{display:none}}
+
+/* ---- home map: light theme (the shop profile map keeps its own look) ---- */
+#map{background:var(--paper);color:var(--ink)}
+#map .mz-osm{filter:sepia(.16) saturate(.9) contrast(.98) brightness(1.03)}
+#map .mz-over h2,#map .mz-over>div>p.mz-mono:first-child{color:var(--ink);text-shadow:0 0 22px var(--paper),0 0 6px var(--paper),0 0 2px var(--paper)}
+#map .mz-over>div>p.mz-dim{background:rgba(239,232,218,.88)!important;color:var(--ink)!important;border:1px solid var(--line)}
+#map .mz-rail{background:rgba(239,232,218,.92);border-color:var(--line);box-shadow:0 14px 40px rgba(20,17,15,.16);color:var(--ink)}
+#map .mz-rail a{border-color:var(--line)}
+#map .mz-rail .mz-dim{color:var(--muted)}
