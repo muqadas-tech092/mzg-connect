@@ -28,18 +28,9 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
   const closeRef = useRef<HTMLButtonElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
 
-  const [hidden, setHidden] = useState(false);
-
+  // the header stays in place while scrolling; it only turns solid and compact
   useEffect(() => {
-    let lastY = window.scrollY;
-    const on = () => {
-      const y = window.scrollY;
-      setScrolled(y > 40);
-      // tuck away while reading downwards, come back as soon as the visitor scrolls up
-      if (y > 220 && y > lastY + 6) setHidden(true);
-      else if (y < lastY - 6 || y <= 220) setHidden(false);
-      lastY = y;
-    };
+    const on = () => setScrolled(window.scrollY > 40);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -71,7 +62,7 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
 
   return (
     <>
-      <header className={`mz-head ${solid ? "solid" : ""}${scrolled ? " compact" : ""}${hidden && !open ? " hide" : ""}`}>
+      <header className={`mz-head ${solid ? "solid" : ""}${scrolled ? " compact" : ""}`}>
         <div className="mz-hbar">
           <Link className="mz-brand" href="/" dir="ltr" aria-label="MZG Connect">
             <Image className="mz-logo-light" src="/logo/mzg-logo-light.webp" alt="MZG Connect" width={546} height={284} sizes="100px" priority />
