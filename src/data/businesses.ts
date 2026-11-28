@@ -79,6 +79,8 @@ export const SEED_BUSINESSES: Business[] = [
   },
   {
     ...base, logo: "/logos/azan-drink-corner.png", id: "azan-drink-corner-shop", slug: "azan-drink-corner-shop", name: "Azan Drink Corner Shop", category: "restaurants-cafes",
+    cover: "/images/shops/azan-drink-corner-shop/storefront-hero.jpg",
+    gallery: ["/images/shops/azan-drink-corner-shop/storefront.jpg", "/images/shops/azan-drink-corner-shop/snacks-shelves.jpg", "/images/shops/azan-drink-corner-shop/counter-shelves.jpg", "/images/shops/azan-drink-corner-shop/cold-drinks.jpg"],
     shortIntro: "General store and refreshments: quality goods and fresh drinks.", description: "Azan Drink Corner Shop is a general store and refreshments shop offering quality goods and fresh drinks.",
     /* TODO: category is a best fit (no 'General store' category); WhatsApp, Maps link and details not supplied yet. */ services: ["General store", "Fresh drinks"],
   },
