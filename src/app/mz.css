@@ -740,3 +740,7 @@ html[lang=ur] .mz-hnav a,html[lang=ur] .mz-cta{font-size:17px}
 html[lang=ur] .mz-day-how{font-size:16px}
 html[lang=ur] .mz-asst-m p{font-size:17px}
 html[lang=ur] main p,html[lang=ur] .mz-foot p{font-size:1.08em;line-height:2.05}
+
+/* logo deck: exactly three shops per row (one per row on small phones) */
+.mz-deck-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:639px){.mz-deck-grid{grid-template-columns:minmax(0,1fr)}}
