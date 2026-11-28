@@ -90,6 +90,8 @@ export const SEED_BUSINESSES: Business[] = [
   },
   {
     ...base, logo: "/logos/velvet-bloom.png", id: "velvet-bloom-beauty-salon", slug: "velvet-bloom-beauty-salon", name: "Velvet Bloom Beauty Salon", category: "beauty-personal-care",
+    cover: "/images/shops/velvet-bloom-beauty-salon/inside-hero.jpg",
+    gallery: ["/images/shops/velvet-bloom-beauty-salon/inside.jpg", "/images/shops/velvet-bloom-beauty-salon/sign.jpg", "/images/shops/velvet-bloom-beauty-salon/chairs-and-mirrors.jpg"],
     shortIntro: "Beauty salon near Sahulat Bazar and the New General Bus Stand.", description: "Velvet Bloom is a beauty salon in Muzaffargarh, near Sahulat Bazar and the New General Bus Stand.",
     address: "Near Sahulat Bazar & New General Bus Stand, Muzaffargarh",
     /* Number from the owner's list (0307-6970365). The logo prints a different WhatsApp number, 0329-9487654: confirm which one to publish. */
