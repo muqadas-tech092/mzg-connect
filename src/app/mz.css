@@ -581,3 +581,7 @@ html[lang=ur] .mz-lang{font-family:var(--sans)}
 .mz-brand:hover .mz-logo-light{transform:scale(1.06) rotate(-1.5deg)}
 .mz-head.compact .mz-brand .mz-logo-light{width:80px}
 @media (max-width:620px){.mz-brand .mz-logo-light{width:78px}}
+
+/* hero photo is a busy signboard lane: a stronger shade behind the headline keeps it readable */
+.mz-hero .mz-bg::after{background:linear-gradient(90deg,rgba(12,10,9,.78),rgba(12,10,9,.25) 55%,rgba(12,10,9,0) 80%),linear-gradient(180deg,rgba(12,10,9,.5),rgba(12,10,9,.05) 40%,rgba(12,10,9,.85))}
+.mz-hero .mz-bg img{filter:none}

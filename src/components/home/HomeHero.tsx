@@ -34,7 +34,7 @@ export default function HomeHero({ count, categories, label, logos }: { count: n
     <section className="mz-hero" id="top" data-badge={count} data-label={label}>
       <div className="mz-bg">
         <div ref={bg} style={{ position: "absolute", inset: 0, willChange: "transform" }}>
-          <Image src="/images/bazaar/night-shop.jpg" alt="" fill priority sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 55%" }} />
+          <Image src="/images/bazaar/hero-lane-mid.jpg" alt="" fill priority quality={90} sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 50%" }} />
         </div>
       </div>
       <div>
