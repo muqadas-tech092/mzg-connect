@@ -330,3 +330,7 @@ html.mz-opening .mz-hero-strip{opacity:0}
 @keyframes mz-hstrip{from{transform:translateX(-33.3333%)}to{transform:translateX(0)}}
 @media (max-width:900px){.mz-hero-strip{width:100%;flex:none;margin-bottom:10px}}
 @media (prefers-reduced-motion:reduce){.mz-hero-strip-track{animation:none}}
+
+.mz-wall .mz-nm{font-weight:500}
+.mz-wall .mz-vw{font-size:10.5px;color:var(--saffron);margin-top:auto;padding-top:2px}
+.mz-wall a:hover .mz-vw{text-decoration:underline}

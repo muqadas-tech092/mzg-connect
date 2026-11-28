@@ -336,8 +336,9 @@ const en = {
   "mz.contact.email": "Email",
   "mz.contact.pending": "Contact details will appear here once they are set.",
   "mz.wall.chap": "The shops, by their own mark",
-  "mz.wall.h1": "Every shop,",
-  "mz.wall.h2": "its own logo.",
+  "mz.wall.h1": "Tap a logo,",
+  "mz.wall.h2": "meet the shop.",
+  "mz.wall.view": "View profile →",
 } as const;
 
 export type Key = keyof typeof en;
@@ -670,8 +671,9 @@ const ur: Record<Key, string> = {
   "mz.contact.email": "ای میل",
   "mz.contact.pending": "رابطے کی تفصیل مقرر ہوتے ہی یہاں نظر آئے گی۔",
   "mz.wall.chap": "دکانیں، اپنے اپنے نشان کے ساتھ",
-  "mz.wall.h1": "ہر دکان،",
-  "mz.wall.h2": "اپنے لوگو کے ساتھ۔",
+  "mz.wall.h1": "لوگو دبائیں،",
+  "mz.wall.h2": "دکان دیکھیں۔",
+  "mz.wall.view": "پروفائل دیکھیں ←",
 };
 
 export const DICT: Record<Lang, Record<Key, string>> = { en, ur };

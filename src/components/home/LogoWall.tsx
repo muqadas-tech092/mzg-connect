@@ -22,6 +22,7 @@ export default async function LogoWall({ businesses }: { businesses: Business[] 
             <Link href={`/businesses/${b.slug}`} aria-label={b.name}>
               <span className="mz-lg"><Image src={b.logo!} alt="" fill sizes="150px" style={{ objectFit: "contain" }} /></span>
               <span className="mz-nm">{b.name}</span>
+              <span className="mz-vw mz-mono">{t("mz.wall.view")}</span>
             </Link>
           </li>
         ))}
