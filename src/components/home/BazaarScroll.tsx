@@ -11,6 +11,8 @@ export interface BazaarRow {
   note: string;
   count: string;
   href: string;
+  /** Button text for this bazaar when it differs from the shared one. */
+  cta?: string;
   image: string;
   pos?: string;
 }
@@ -148,8 +150,8 @@ export default function BazaarScroll({ rows, cta, split = true, hint = "" }: { r
                 )}
               </h3>
               <div className="mz-bs-chips">
-                <span className="mz-bs-sub mz-mono mz-bs-chip">{r.count}</span>
-                <Link className="mz-bs-sub mz-btn p" href={r.href}>{cta} <i aria-hidden="true">→</i></Link>
+                {r.count && <span className="mz-bs-sub mz-mono mz-bs-chip">{r.count}</span>}
+                <Link className="mz-bs-sub mz-btn p" href={r.href}>{r.cta ?? cta} <i aria-hidden="true">→</i></Link>
               </div>
             </div>
           </div>

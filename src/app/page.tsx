@@ -23,9 +23,9 @@ export default async function HomePage() {
       <HomeHero count={businesses.length} categories={categories} label={listedLabel} logos={businesses.filter((b) => b.logo).map((b) => ({ slug: b.slug, name: b.name, logo: b.logo as string }))} />
       <LogoWall businesses={businesses} />
 
-      <Discover businesses={businesses} />
       <MapSection businesses={businesses} />
       <ListSection />
+      <Discover businesses={businesses} />
     </>
   );
 }
