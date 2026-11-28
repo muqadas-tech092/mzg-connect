@@ -47,18 +47,17 @@ export default function HomeHero({ count, categories, label, logos }: { count: n
         </div>
       </div>
       <div className="mz-hero-bottom">
-        <div className="mz-hero-strip" dir="ltr">
-          <ul className="mz-hero-strip-track">
-            {[0, 1, 2].flatMap((c) =>
+        <div className="mz-ribbon mz-ribbon-hero" dir="ltr">
+          <div className="mz-ribbon-track">
+            {[0, 1].flatMap((c) =>
               logos.map((l) => (
-                <li key={c + l.slug} aria-hidden={c > 0 || undefined}>
-                  <Link href={`/businesses/${l.slug}`} aria-label={l.name} title={l.name} tabIndex={c > 0 ? -1 : undefined}>
-                    <Image src={l.logo} alt="" width={72} height={72} style={{ objectFit: "contain", width: "auto", height: "auto", maxWidth: "100%", maxHeight: "100%" }} />
-                  </Link>
-                </li>
+                <span key={c + l.slug} className="mz-serif" aria-hidden={c > 0 || undefined}>
+                  <Link href={`/businesses/${l.slug}`} tabIndex={c > 0 ? -1 : undefined}>{l.name}</Link>
+                  <b>✦</b>
+                </span>
               )),
             )}
-          </ul>
+          </div>
         </div>
       </div>
     </section>

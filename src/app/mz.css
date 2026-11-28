@@ -585,3 +585,12 @@ html[lang=ur] .mz-lang{font-family:var(--sans)}
 /* hero photo is a busy signboard lane: a stronger shade behind the headline keeps it readable */
 .mz-hero .mz-bg::after{background:linear-gradient(90deg,rgba(12,10,9,.78),rgba(12,10,9,.25) 55%,rgba(12,10,9,0) 80%),linear-gradient(180deg,rgba(12,10,9,.5),rgba(12,10,9,.05) 40%,rgba(12,10,9,.85))}
 .mz-hero .mz-bg img{filter:none}
+
+/* hero: the same tilted ribbon as the footer band, running the names of the listed shops */
+.mz-hero .mz-hero-bottom{display:block}
+.mz-ribbon-hero{margin:0 calc(var(--pad) * -1);padding:16px 0;transform:rotate(-1.4deg) scale(1.04);transform-origin:50% 100%;border-top:2px solid var(--saffron);border-bottom:2px solid var(--saffron);box-shadow:0 -14px 40px rgba(0,0,0,.4);margin-bottom:34px;animation:none}
+.mz-ribbon-hero .mz-ribbon-track{animation-duration:42s}
+.mz-ribbon-hero:hover .mz-ribbon-track{animation-play-state:paused}
+.mz-ribbon-hero a{color:inherit;transition:color .3s}
+.mz-ribbon-hero a:hover{color:var(--saffron)}
+@media (max-width:700px){.mz-ribbon-hero{margin-bottom:26px;padding:12px 0}.mz-ribbon-hero span{font-size:24px}}
