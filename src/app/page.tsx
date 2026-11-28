@@ -27,7 +27,7 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteSchema()) }} />
       <ChapterBadge initial={businesses.length} label={listedLabel} />
-      <HomeHero count={businesses.length} categories={categories} label={listedLabel} />
+      <HomeHero count={businesses.length} categories={categories} label={listedLabel} logos={businesses.filter((b) => b.logo).map((b) => ({ slug: b.slug, name: b.name, logo: b.logo as string }))} />
       <Discover businesses={businesses} />
 
       <section className="mz-on-ink" id="categories" data-badge={categories.length} data-label={t("nav.categories")}>

@@ -10,7 +10,9 @@ import { useT } from "../LangProvider";
 import SplitText from "../SplitText";
 import type { Category } from "@/lib/types";
 
-export default function HomeHero({ count, categories, label }: { count: number; categories: Category[]; label: string }) {
+export interface HeroLogo { slug: string; name: string; logo: string }
+
+export default function HomeHero({ count, categories, label, logos }: { count: number; categories: Category[]; label: string; logos: HeroLogo[] }) {
   const { lang, t } = useT();
   const router = useRouter();
   const bg = useRef<HTMLDivElement>(null);
@@ -74,7 +76,19 @@ export default function HomeHero({ count, categories, label }: { count: number; 
         </div>
       </div>
       <div className="mz-hero-bottom">
-        <div className="mz-mark" aria-hidden="true" dir="ltr">MZG</div>
+        <div className="mz-hero-strip" dir="ltr">
+          <ul className="mz-hero-strip-track">
+            {[0, 1, 2].flatMap((c) =>
+              logos.map((l) => (
+                <li key={c + l.slug} aria-hidden={c > 0 || undefined}>
+                  <Link href={`/businesses/${l.slug}`} aria-label={l.name} title={l.name} tabIndex={c > 0 ? -1 : undefined}>
+                    <Image src={l.logo} alt="" width={72} height={72} style={{ objectFit: "contain", width: "auto", height: "auto", maxWidth: "100%", maxHeight: "100%" }} />
+                  </Link>
+                </li>
+              )),
+            )}
+          </ul>
+        </div>
         <div className="mz-stats mz-mono">
           <p className="mz-cnt" style={{ opacity: 0.85 }}>{t("mz.hero.count", { n: count })}<br />{t("mz.hero.tag")}<br />{t("mz.hero.scroll")}</p>
         </div>
