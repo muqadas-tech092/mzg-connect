@@ -72,26 +72,34 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
   return (
     <>
       <header className={`mz-head ${solid ? "solid" : ""}${scrolled ? " compact" : ""}${hidden && !open ? " hide" : ""}`}>
-        <Link className="mz-brand" href="/" dir="ltr">
-          <b className="mz-lt"><Image src="/logo/mzg-logo.webp" alt="MZG" width={600} height={350} priority /></b>
-          <span className="mz-mono">
-            MZG Connect
-            <br />
-            <span style={{ opacity: 0.6 }}>{t("mz.brand.sub")}</span>
-          </span>
-        </Link>
-        <div className="mz-pills">
-          <Link className="mz-pill mz-pill-search mz-hide-m" href="/businesses">
-            <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M13 13l4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
-            {t("mz.search")}
+        <div className="mz-hbar">
+          <Link className="mz-brand" href="/" dir="ltr" aria-label="MZG Connect">
+            <b className="mz-lt"><Image src="/logo/mzg-logo.webp" alt="" width={600} height={350} priority /></b>
+            <span className="mz-wm">MZG Connect</span>
           </Link>
-          <button type="button" className="mz-pill mz-pill-lang" onClick={toggleLang} disabled={pending} lang={lang === "ur" ? "en" : "ur"} aria-label={t("lang.switchLabel")}>
-            {t("lang.switchTo")}
-          </button>
-          <button ref={openRef} type="button" className="mz-pill mz-pill-menu" aria-expanded={open} aria-controls="mz-menu" onClick={() => setOpen(true)}>
-            {t("mz.menu")}
-            <i className="mz-burger" aria-hidden="true"><b /><b /></i>
-          </button>
+
+          <nav className="mz-hnav" aria-label="Primary">
+            {NAV.slice(0, 2).concat(NAV[3]).map((l) => (
+              <Link key={l.href} href={l.href} className={pathname === l.href || pathname.startsWith(l.href + "/") ? "on" : ""}>
+                {t(l.key)}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="mz-hact">
+            <Link className="mz-ibtn" href="/businesses" aria-label={t("mz.search")} title={t("mz.search")}>
+              <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M13 13l4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+            </Link>
+            <button type="button" className="mz-ibtn mz-lang" onClick={toggleLang} disabled={pending} lang={lang === "ur" ? "en" : "ur"} aria-label={t("lang.switchLabel")}>
+              {t("lang.switchTo")}
+            </button>
+            <Link className="mz-cta" href="/list-your-business">
+              {t("mz.chip.list")}
+            </Link>
+            <button ref={openRef} type="button" className="mz-ibtn mz-ibtn-menu" aria-expanded={open} aria-controls="mz-menu" aria-label={t("mz.menu")} onClick={() => setOpen(true)}>
+              <i className="mz-burger" aria-hidden="true"><b /><b /></i>
+            </button>
+          </div>
         </div>
       </header>
 
