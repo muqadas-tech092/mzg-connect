@@ -36,6 +36,8 @@ export const SEED_BUSINESSES: Business[] = [
   },
   {
     ...base, logo: "/logos/ather-book-center.png", id: "ather-book-center", slug: "ather-book-center", name: "Ather Book Center", category: "education",
+    cover: "/images/shops/ather-book-center/storefront-hero.jpg",
+    gallery: ["/images/shops/ather-book-center/storefront.jpg", "/images/shops/ather-book-center/shelves.jpg", "/images/shops/ather-book-center/bag-wall-1.jpg", "/images/shops/ather-book-center/bag-wall-2.jpg"],
     shortIntro: "Quality books and stationery.", description: "Ather Book Center is a stationery shop in Muzaffargarh.",
     whatsapp: "923088064373", mapUrl: "https://maps.app.goo.gl/AHTj9GAREL5kE728A", services: ["Stationery"],
   },
