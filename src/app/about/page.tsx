@@ -35,7 +35,6 @@ export default async function AboutPage() {
       <section className="mz-on-ink" style={{ padding: "70px var(--pad)" }}>
         <div className="mz-steps mz-mono" style={{ margin: 0 }}>
           <div><div className="mz-n">{businesses.length}</div><p className="mz-dim" style={{ marginTop: 10 }}>{t("mz.about.n1")}</p></div>
-          <div><div className="mz-n">0</div><p className="mz-dim" style={{ marginTop: 10 }}>{t("mz.about.n2")}</p></div>
           <div><div className="mz-n">{cats}</div><p className="mz-dim" style={{ marginTop: 10 }}>{t("mz.about.n3")}</p></div>
         </div>
         <p className="mz-mono mz-dim" style={{ marginTop: 22 }}>{t("mz.about.numNote")}</p>
@@ -48,7 +47,6 @@ export default async function AboutPage() {
             <div key={k} className="mz-row"><span className="mz-n">{`0${i + 1}`}</span><span className="mz-big">{t(k)}</span><span className="mz-hide-m" /><span /></div>
           ))}
         </div>
-        <p className="mz-mono mz-dim" style={{ marginTop: 20 }}>{t("mz.about.howNote")}</p>
         <div className="mz-btnrow"><Link className="mz-btn p" href="/list-your-business">{t("nav.list")}</Link><Link className="mz-btn" href="/contact">{t("nav.contact")}</Link></div>
       </section>
     </>

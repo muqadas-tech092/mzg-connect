@@ -34,7 +34,6 @@ export default function BusinessMiniCard({ c, ui, onNavigate }: { c: MiniCard; u
       <div className="mz-mc-body">
         <b>
           {c.name}
-          {c.verified && <span className="mz-mc-ver" title={ui.verified}>✓ {ui.verified}</span>}
         </b>
         {c.address && <small>📍 {c.address}{c.distanceKm !== undefined ? ` · ${c.distanceKm} ${ui.away}` : ""}</small>}
         <span className="mz-mc-act">

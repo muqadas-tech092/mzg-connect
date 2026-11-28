@@ -65,7 +65,7 @@ export default function BusinessSearch({ businesses, categories, initialCategory
             {localizeCategory(c, lang).label} {counts[c.id] ?? 0}
           </button>
         ))}
-        <span className="mz-dim" style={{ marginInlineStart: "auto" }}>{t("mz.res.hours")} · {t("mz.res.verified", { n: 0 })}</span>
+        <span className="mz-dim" style={{ marginInlineStart: "auto" }}>{t("mz.res.hours")}</span>
         <Link className="mz-chip d" href="/#map">{t("footer.map")} →</Link>
       </div>
 

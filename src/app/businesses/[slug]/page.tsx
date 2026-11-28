@@ -76,7 +76,6 @@ export default async function BusinessPage({ params }: Params) {
   if (b.email) facts.push({ k: "Email", v: <a href={`mailto:${b.email}`}>{b.email}</a> });
   if (b.website) facts.push({ k: "Web", v: <a href={b.website} target="_blank" rel="noopener noreferrer">{b.website.replace(/^https?:\/\//, "")}</a> });
   if (socials.length) facts.push({ k: t("biz.follow"), v: socials.map(([k, v], i) => (<span key={k}>{i > 0 && " · "}<a href={v} target="_blank" rel="noopener noreferrer">{SOCIAL_LABELS[k] ?? k}</a></span>)) });
-  facts.push({ k: t("mz.biz.verified"), v: t("mz.biz.notYet") });
 
   // Sections that have real content, numbered in order. Empty ones (no services, no photos) are left out entirely.
   const sections = ["line", "facts", ...(b.services.length ? ["offer"] : []), ...(b.gallery.length ? ["photos"] : []), "map", ...(similar.length ? ["more"] : [])];
