@@ -750,3 +750,8 @@ html[lang=ur] main p,html[lang=ur] .mz-foot p{font-size:1.08em;line-height:2.05}
 .mz-disc h2{max-width:none;font-size:clamp(30px,6.6vw,118px);white-space:nowrap}
 html[lang=ur] .mz-disc h2{font-size:clamp(30px,6vw,100px)!important}
 @media (max-width:639px){.mz-disc h2{white-space:normal;font-size:clamp(34px,10vw,60px)}}
+
+/* Tap a logo, meet the shop. on a single line */
+.mz-wallH{max-width:none;font-size:clamp(30px,6.4vw,112px);white-space:nowrap}
+html[lang=ur] .mz-wallH{font-size:clamp(30px,6vw,100px)!important}
+@media (max-width:639px){.mz-wallH{white-space:normal;font-size:clamp(34px,10vw,60px)}}
