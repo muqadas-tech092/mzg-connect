@@ -755,3 +755,18 @@ html[lang=ur] .mz-disc h2{font-size:clamp(30px,6vw,100px)!important}
 .mz-wallH{max-width:none;font-size:clamp(30px,6.4vw,112px);white-space:nowrap}
 html[lang=ur] .mz-wallH{font-size:clamp(30px,6vw,100px)!important}
 @media (max-width:639px){.mz-wallH{white-space:normal;font-size:clamp(34px,10vw,60px)}}
+
+/* One city. Three bazaars.: text clearly readable over the photos */
+.mz-bs-shade{background:linear-gradient(180deg,rgba(12,10,9,.55) 0,rgba(12,10,9,.12) 28%,rgba(12,10,9,.55) 55%,rgba(12,10,9,.9) 100%),linear-gradient(90deg,rgba(12,10,9,.55),rgba(12,10,9,0) 70%)}
+.mz-bs-txt h3{color:#fff;text-shadow:0 3px 34px rgba(0,0,0,.7),0 2px 4px rgba(0,0,0,.55)}
+.mz-bs-txt .mz-mono,.mz-bs-txt .mz-bs-sub{color:#fff;font-size:15px;text-shadow:0 1px 12px rgba(0,0,0,.85);opacity:1!important}
+.mz-bs-chip{background:rgba(12,10,9,.72);border-color:rgba(239,232,218,.85);color:#fff;font-size:14.5px;padding:10px 18px}
+.mz-bs-txt .mz-btn{font-size:15px;padding-top:15px;padding-bottom:15px}
+.mz-bs-txt .mz-btn:not(.p){background:rgba(12,10,9,.6)}
+.mz-bs-count{color:#fff;font-size:15px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.mz-bs-nav button{opacity:.85;color:#fff}
+.mz-bs-nav button b{background:rgba(12,10,9,.6);font-size:14px}
+.mz-bs-nav button.on b{background:var(--paper);color:var(--ink)}
+.mz-bs-hint{opacity:1;color:#fff;font-size:14px;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+html[lang=ur] .mz-bs-txt .mz-mono,html[lang=ur] .mz-bs-txt .mz-bs-sub{font-size:19px}
+html[lang=ur] .mz-bs-chip{font-size:18px}
