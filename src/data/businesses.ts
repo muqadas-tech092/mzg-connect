@@ -30,6 +30,7 @@ export const SEED_BUSINESSES: Business[] = [
   },
   {
     ...base, logo: "/logos/fuji-digital-photo.png", id: "fuji-digital-photo", slug: "fuji-digital-photo", name: "Fuji Digital Photo", category: "professional-services",
+    cover: "/images/shops/fuji-digital-photo/storefront-hero.jpg",
     shortIntro: "Photography and printing, frames and albums.", description: "Fuji Digital Photo offers pictures and photography, photo frames and albums.",
     whatsapp: "923017880168", mapUrl: "https://maps.app.goo.gl/AHTj9GAREL5kE728A", services: ["Pictures", "Photography", "Frames", "Albums"],
   },
