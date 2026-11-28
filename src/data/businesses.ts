@@ -70,6 +70,8 @@ export const SEED_BUSINESSES: Business[] = [
   },
   {
     ...base, logo: "/logos/al-kareem-crockery-store.png", id: "al-kareem-crockery-store", slug: "al-kareem-crockery-store", name: "Al-Kareem Crockery Store", category: "home-lifestyle",
+    cover: "/images/shops/al-kareem-crockery-store/storefront-hero.jpg",
+    gallery: ["/images/shops/al-kareem-crockery-store/storefront.jpg", "/images/shops/al-kareem-crockery-store/steel-shelves.jpg", "/images/shops/al-kareem-crockery-store/plates-1.jpg", "/images/shops/al-kareem-crockery-store/plates-2.jpg"],
     shortIntro: "Fine crockery and tableware.", description: "Al-Kareem Crockery Store offers fine crockery and tableware.",
     /* TODO: WhatsApp, Google Maps link and other details not supplied yet. */ services: ["Crockery", "Tableware"],
   },
