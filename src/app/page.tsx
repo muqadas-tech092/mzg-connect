@@ -25,8 +25,8 @@ export default async function HomePage() {
       <LogoWall businesses={businesses} />
 
       <Discover businesses={businesses} />
-      <DayInCity />
       <MapSection businesses={businesses} />
+      <DayInCity />
       <ListSection />
     </>
   );
