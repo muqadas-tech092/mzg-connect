@@ -26,7 +26,7 @@ export const SEED_BUSINESSES: Business[] = [
     cover: "/images/shops/awami-cloth-house/storefront.jpg",
     gallery: ["/images/shops/awami-cloth-house/inside-owner.jpg", "/images/shops/awami-cloth-house/shelves-1.jpg", "/images/shops/awami-cloth-house/shelves-2.jpg"],
     shortIntro: "Men & women eastern wear and fabrics.", description: "Awami Cloth House is a clothing brand in Muzaffargarh.",
-    whatsapp: "923256209200", mapUrl: "https://maps.app.goo.gl/zRhSGLxGsPwkdmqa9", services: [],
+    whatsapp: "923256209200", mapUrl: "https://maps.app.goo.gl/zRhSGLxGsPwkdmqa9", services: ["Printed fabrics", "Embroidered fabrics", "Plain & coloured fabrics", "Eastern wear"],
   },
   {
     ...base, logo: "/logos/fuji-digital-photo.png", id: "fuji-digital-photo", slug: "fuji-digital-photo", name: "Fuji Digital Photo", category: "professional-services",
