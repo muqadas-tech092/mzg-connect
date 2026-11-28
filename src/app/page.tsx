@@ -3,7 +3,6 @@ import ChapterBadge from "@/components/home/ChapterBadge";
 import HomeHero from "@/components/home/HomeHero";
 import Discover from "@/components/home/Discover";
 import CategoriesIndex from "@/components/home/CategoriesIndex";
-import Featured from "@/components/home/Featured";
 import LogoWall from "@/components/home/LogoWall";
 import DayInCity from "@/components/home/DayInCity";
 import MapSection from "@/components/home/MapSection";
@@ -42,7 +41,6 @@ export default async function HomePage() {
         <CategoriesIndex categories={categories} counts={counts} />
       </section>
 
-      <Featured businesses={businesses} />
       <LogoWall businesses={businesses} />
       <DayInCity />
       <MapSection businesses={businesses} />
