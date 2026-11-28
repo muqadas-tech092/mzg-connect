@@ -1,9 +1,13 @@
 import Link from "next/link";
+import { AREAS, inArea } from "@/lib/areas";
 import { getT } from "@/lib/i18n-server";
+import { listBusinesses } from "@/lib/repository";
 import { whatsappUrl } from "@/lib/links";
 
 export default async function SiteFooter({ count }: { count: number }) {
   const { t } = await getT();
+  const all = await listBusinesses();
+  const areas = AREAS.filter((a) => all.some((b) => inArea(b, a.id)));
   const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
   const wa = whatsappUrl(process.env.NEXT_PUBLIC_CONTACT_WHATSAPP);
 
@@ -20,6 +24,7 @@ export default async function SiteFooter({ count }: { count: number }) {
             <Link href="/businesses">{t("footer.all")}</Link><br />
             <Link href="/categories">{t("nav.categories")}</Link><br />
             <Link href="/#map">{t("footer.map")}</Link>
+            {areas.map((a) => <span key={a.id}><br /><Link href={`/areas/${a.id}`}>{t(a.key)}</Link></span>)}
           </p>
         </div>
         <div>

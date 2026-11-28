@@ -11,7 +11,7 @@ import { placeholderFor } from "@/lib/areas";
 import { shopImage } from "@/lib/shop-images";
 import { getT } from "@/lib/i18n-server";
 import { localizeCategory, type Key } from "@/lib/i18n";
-import { directionsUrl, hasCoords, telUrl } from "@/lib/links";
+import { directionsUrl, hasCoords, telUrl, whatsappUrl } from "@/lib/links";
 import { getBusinessBySlug, listBusinesses } from "@/lib/repository";
 import { absUrl, businessSchema, jsonLd } from "@/lib/site";
 import { enquiryKindFor, enquiryMessage, whatsappLink } from "@/lib/whatsapp";
@@ -24,22 +24,28 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const b = await getBusinessBySlug((await params).slug);
   if (!b) return { title: "Business not found", robots: { index: false, follow: false } };
   const cat = CATEGORIES.find((c) => c.id === b.category)?.label ?? "Business";
-  const title = `${b.name}: ${cat} in Muzaffargarh`;
-  const description = [b.shortIntro, b.address].filter(Boolean).join(" · ");
+  const withBrand = `${b.name} | ${cat} in Muzaffargarh | MZG CONNECT`;
+  const plain = `${b.name} | ${cat} in Muzaffargh`.replace("Muzaffargh", "Muzaffargarh");
+  const title = { absolute: withBrand.length <= 68 ? withBrand : plain.length <= 68 ? plain : `${b.name} | Muzaffargarh` };
+  const where = b.address ? ` Find it at ${b.address}.` : " Located in Muzaffargarh, Punjab.";
+  const base = (b.shortIntro || `${b.name} is a ${cat.toLowerCase()} in Muzaffargarh.`).trim().replace(/\s+/g, " ");
+  const tail = `${where} View photos, contact details and message on WhatsApp via MZG Connect.`;
+  let description = `${base}${/[.!?]$/.test(base) ? "" : "."}${tail}`;
+  if (description.length > 160) description = description.slice(0, 157).replace(/\s+\S*$/, "") + "...";
   const img = b.cover || b.logo || b.gallery[0] || null;
   return {
     title,
     description,
     alternates: { canonical: `/businesses/${b.slug}` },
     openGraph: {
-      title,
+      title: title.absolute,
       description,
       type: "website",
       url: absUrl(`/businesses/${b.slug}`),
       siteName: "MZG CONNECT",
       ...(img ? { images: [{ url: absUrl(img), alt: `${b.name}, ${cat} in Muzaffargarh` }] } : {}),
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title: title.absolute, description },
   };
 }
 
@@ -76,6 +82,8 @@ export default async function BusinessPage({ params }: Params) {
   const sections = ["line", "facts", ...(b.services.length ? ["offer"] : []), ...(b.gallery.length ? ["photos"] : []), "map", ...(similar.length ? ["more"] : [])];
   const no = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
 
+  const contactWa = whatsappUrl(process.env.NEXT_PUBLIC_CONTACT_WHATSAPP, `Correction for ${b.name} (${absUrl(`/businesses/${b.slug}`)}): `);
+  const correctionHref = contactWa ?? "/contact";
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -207,7 +215,12 @@ export default async function BusinessPage({ params }: Params) {
         {tel && <a className="mz-btn" href={tel} data-track="call">{t("mz.pf.call")}</a>}
         {dir && <a className="mz-btn" href={dir} target="_blank" rel="noopener noreferrer" data-track="directions">{t("mz.directions")}</a>}
       </div>
-      <p className="mz-mono" style={{ padding: "0 var(--pad) 60px" }}><Link href="/businesses">{t("biz.back")}</Link></p>
+      <p className="mz-mono" style={{ padding: "0 var(--pad) 60px", display: "flex", gap: 24, flexWrap: "wrap" }}>
+        <Link href="/businesses">{t("biz.back")}</Link>
+        <a href={correctionHref} {...(correctionHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+          {lang === "ur" ? "کوئی معلومات غلط ہے؟ درستی بھیجیں" : "Something wrong or missing? Send a correction"}
+        </a>
+      </p>
     </article>
   );
 }

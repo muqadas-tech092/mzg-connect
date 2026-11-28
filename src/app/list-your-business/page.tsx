@@ -5,7 +5,7 @@ import { hasDatabase } from "@/lib/db";
 import { getT } from "@/lib/i18n-server";
 
 export const metadata: Metadata = {
-  title: "List Your Business",
+  title: "List Your Business in Muzaffargarh for Free",
   description: "Request a free listing for your business on MZG CONNECT, the local business directory of Muzaffargarh.",
   alternates: { canonical: "/list-your-business" },
 };

@@ -3,8 +3,8 @@ import BusinessSearch from "@/components/BusinessSearch";
 import { listBusinesses, usedCategories } from "@/lib/repository";
 
 export const metadata: Metadata = {
-  title: "Explore Businesses",
-  description: "Browse and search every local business listed on MZG CONNECT in Muzaffargarh.",
+  title: "Shops and Businesses in Muzaffargarh",
+  description: "Search and browse local shops and businesses in Muzaffargarh. See photos, locations and contact details, and message a shop on WhatsApp.",
   alternates: { canonical: "/businesses" },
 };
 export const dynamic = "force-dynamic";

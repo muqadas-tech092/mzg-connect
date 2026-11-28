@@ -6,7 +6,7 @@ import { getT } from "@/lib/i18n-server";
 import { listBusinesses, usedCategories } from "@/lib/repository";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About MZG CONNECT, Muzaffargarh Business Directory",
   description: "About MZG CONNECT, the local business directory of Muzaffargarh, and how listings are meant to be verified.",
   alternates: { canonical: "/about" },
 };

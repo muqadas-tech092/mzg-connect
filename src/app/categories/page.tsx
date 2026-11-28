@@ -7,8 +7,8 @@ import { localizeCategory } from "@/lib/i18n";
 import { listBusinesses } from "@/lib/repository";
 
 export const metadata: Metadata = {
-  title: "Categories",
-  description: "Browse local businesses in Muzaffargarh by category.",
+  title: "Business Categories in Muzaffargarh",
+  description: "Browse Muzaffargarh businesses by category: restaurants, clothing, beauty, education, home and professional services.",
   alternates: { canonical: "/categories" },
 };
 export const dynamic = "force-dynamic";

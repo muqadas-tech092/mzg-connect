@@ -9,6 +9,7 @@ import { PLACEHOLDERS } from "@/lib/areas";
 import { getT } from "@/lib/i18n-server";
 import { localizeCategory } from "@/lib/i18n";
 import { listBusinesses } from "@/lib/repository";
+import { absUrl, jsonLd } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 type Params = { params: Promise<{ id: string }> };
@@ -16,8 +17,20 @@ type Params = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params;
   const c = CATEGORIES.find((x) => x.id === id);
-  if (!c) return { title: "Category not found" };
-  return { title: c.label, description: `${c.blurb} Local ${c.label.toLowerCase()} businesses in Muzaffargarh.`, alternates: { canonical: `/categories/${c.id}` } };
+  if (!c) return { title: "Category not found", robots: { index: false, follow: false } };
+  const n = (await listBusinesses()).filter((b) => b.category === id).length;
+  const title = `${c.label} in Muzaffargarh`;
+  const description =
+    n > 0
+      ? `${c.blurb} Browse ${n} ${n === 1 ? "listed business" : "listed businesses"} for ${c.label.toLowerCase()} in Muzaffargarh, with photos, locations and WhatsApp contact.`
+      : `${c.label} in Muzaffargarh. No businesses are listed here yet.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/categories/${c.id}` },
+    robots: n > 0 ? undefined : { index: false, follow: true },
+    openGraph: { title, description, images: [{ url: absUrl("/opengraph-image"), alt: "MZG CONNECT, local businesses in Muzaffargarh" }], type: "website", url: absUrl(`/categories/${c.id}`), siteName: "MZG CONNECT" },
+  };
 }
 
 export default async function CategoryPage({ params }: Params) {
@@ -31,11 +44,37 @@ export default async function CategoryPage({ params }: Params) {
   const others = CATEGORIES.filter((x) => x.id !== id && all.some((b) => b.category === x.id));
   const idx = Math.max(0, CATEGORIES.findIndex((x) => x.id === id));
 
+  const schema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: absUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Categories", item: absUrl("/categories") },
+        { "@type": "ListItem", position: 3, name: raw.label, item: absUrl(`/categories/${id}`) },
+      ],
+    },
+    ...(list.length > 0
+      ? [{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: `${raw.label} in Muzaffargarh`,
+          itemListElement: list.map((b, i) => ({ "@type": "ListItem", position: i + 1, url: absUrl(`/businesses/${b.slug}`), name: b.name })),
+        }]
+      : []),
+  ];
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <section className="mz-hero" style={{ minHeight: "78svh" }}>
         <div className="mz-bg"><Image src={PLACEHOLDERS[(idx * 2 + 4) % PLACEHOLDERS.length]} alt="" fill priority sizes="100vw" style={{ objectFit: "cover" }} /></div>
-        <div><p className="mz-mono" style={{ opacity: 0.85 }}>{t("mz.cats.eyebrow")} · {String(idx + 1).padStart(2, "0")}</p></div>
+        <div>
+          <nav className="mz-crumbs mz-mono" aria-label="Breadcrumb">
+            <Link href="/">{t("mz.pf.home")}</Link><span>/</span><Link href="/categories">{t("nav.categories")}</Link><span>/</span><span>{c.label}</span>
+          </nav>
+          <p className="mz-mono" style={{ opacity: 0.85 }}>{t("mz.cats.eyebrow")} · {String(idx + 1).padStart(2, "0")}</p>
+        </div>
         <div>
           <SplitText as="h1" text={c.label} />
           <p style={{ maxWidth: 520, marginTop: 20, fontSize: 20, color: "#e6dfcf" }}>{c.blurb}</p>
