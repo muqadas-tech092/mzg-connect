@@ -710,3 +710,7 @@ html[lang=ur] .mz-asst-title b{font-family:var(--font-urdu),serif;line-height:1.
 
 /* the Verified badge keeps the site's own 'ok' green */
 .mz-mc-ver{background:var(--green);color:var(--paper)}
+
+/* menu open: the chat launcher must not cover the menu, and the small counters stay readable */
+html:has(.mz-menu.open) .mz-asst-launch{opacity:0;pointer-events:none;transform:scale(.6)}
+.mz-menu .mz-dim{color:rgba(239,232,218,.72)}
