@@ -74,7 +74,7 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
       <header className={`mz-head ${solid ? "solid" : ""}${scrolled ? " compact" : ""}${hidden && !open ? " hide" : ""}`}>
         <div className="mz-hbar">
           <Link className="mz-brand" href="/" dir="ltr" aria-label="MZG Connect">
-            <Image className="mz-logo-light" src="/logo/mzg-logo-light.webp" alt="MZG Connect" width={546} height={284} priority />
+            <Image className="mz-logo-light" src="/logo/mzg-logo-light.webp" alt="MZG Connect" width={546} height={284} sizes="100px" priority />
           </Link>
 
           <nav className="mz-hnav" aria-label="Primary">
