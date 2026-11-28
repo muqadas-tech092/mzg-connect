@@ -49,9 +49,10 @@ export default function Preloader({ count }: { count: number }) {
         <span className="mz-pre-r2">Listed: <span ref={db}>0</span><br /><em>Opening the bazaar</em></span>
       </div>
       <div className="mz-pre-wm">
-        <span style={{ ["--i" as string]: 0 }}>M</span>
-        <span style={{ ["--i" as string]: 1 }}>Z</span>
-        <span style={{ ["--i" as string]: 2 }}>G</span>
+        <span style={{ ["--i" as string]: 0 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="mz-pre-logo" src="/logo/mzg-logo.webp" alt="" width={600} height={350} />
+        </span>
       </div>
       <div className="mz-pre-cap mz-pre-b mz-mono">
         <span>Your city.<br />Your businesses.</span>

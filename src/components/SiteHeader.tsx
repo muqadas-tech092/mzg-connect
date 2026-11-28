@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
@@ -72,7 +73,7 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
     <>
       <header className={`mz-head ${solid ? "solid" : ""}${scrolled ? " compact" : ""}${hidden && !open ? " hide" : ""}`}>
         <Link className="mz-brand" href="/" dir="ltr">
-          <b>MZG</b>
+          <b className="mz-lt"><Image src="/logo/mzg-logo.webp" alt="MZG" width={600} height={350} priority /></b>
           <span className="mz-mono">
             MZG Connect
             <br />
