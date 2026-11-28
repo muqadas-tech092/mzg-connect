@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { localizeCategory } from "@/lib/i18n";
-import { PLACEHOLDERS } from "@/lib/areas";
+import { categoryImage } from "@/lib/category-images";
 import { useT } from "../LangProvider";
 import type { Category } from "@/lib/types";
 
@@ -32,9 +32,10 @@ export default function CategoriesIndex({ categories, counts }: { categories: Ca
         })}
       </ul>
       <div className="mz-panel" aria-hidden="true">
-        {categories.map((c, i) => (
-          <Image key={c.id} src={PLACEHOLDERS[(i * 2 + 4) % PLACEHOLDERS.length]} alt="" fill sizes="40vw" className={i === active ? "mz-on" : ""} style={{ objectFit: "cover" }} />
-        ))}
+        {categories.map((c, i) => {
+          const src = categoryImage(c.id);
+          return src ? <Image key={c.id} src={src} alt="" fill sizes="40vw" className={i === active ? "mz-on" : ""} style={{ objectFit: "cover" }} /> : null;
+        })}
         <div className="mz-cap mz-mono">
           <span>{cur?.label}</span>
           <span>{t("mz.tag.placeholder")}</span>
