@@ -1,7 +1,7 @@
 
 
 :root{
-  --ink:#14110F; --ink2:#0C0A09; --paper:#EFE8DA; --sand:#DDD2BD; --brass:#B08A4B; --saffron:#C2571A;
+  --ink:#14110F; --ink2:#0C0A09; --paper:#EFE8DA; --sand:#DDD2BD; --brass:#B08A4B; --saffron:#B95117;
   --green:#2F6B4F; --muted:#6B6458; --line:rgba(20,17,15,.18); --line-d:rgba(239,232,218,.18);
   --ez:cubic-bezier(.16,.84,.24,1);
   --serif:var(--font-instrument),Georgia,serif; --sans:var(--font-inter),system-ui,sans-serif; --mono:var(--font-geist),ui-monospace,monospace;
@@ -457,7 +457,7 @@ html[lang=ur] .mz-list-card-name{line-height:1.7}
 @media (prefers-reduced-motion:reduce){.mz-list-demo{animation:none}}
 
 /* ---- list your shop: festive saffron theme, bunting, live builder, ribbon ---- */
-section.mz-list-fest{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 85% 8%,#e0782f 0,transparent 60%),linear-gradient(180deg,#c2571a 0,#b24d14 100%);color:var(--paper);padding:0 var(--pad) 0}
+section.mz-list-fest{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 85% 8%,#e0782f 0,transparent 60%),linear-gradient(180deg,#b95117 0,#b24d14 100%);color:var(--paper);padding:0 var(--pad) 0}
 .mz-list-fest .mz-chap{color:var(--paper)}
 .mz-list-fest h2{color:#fff;margin-top:96px}
 .mz-list-fest .mz-list-em{color:var(--ink)}
