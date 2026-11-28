@@ -40,6 +40,7 @@ export default async function SiteFooter({ count }: { count: number }) {
         <span>{t("footer.legal", { year: new Date().getFullYear() })}</span>
         <Link href="/about">{t("mz.f.about")}</Link>
         <Link href="/contact">{t("mz.f.contact")}</Link>
+        <Link href="/privacy">{t("mz.f.privacy")}</Link>
         <span>{t("mz.f.noads")}</span>
       </div>
     </footer>
