@@ -101,7 +101,7 @@ export default async function BusinessPage({ params }: Params) {
         </div>
       </section>
 
-      <div className="mz-chap"><span>03 · {t("mz.biz.photos")}</span><span>{b.gallery.length ? b.gallery.length : t("mz.tag.placeholder")}</span></div>
+      <div className="mz-chap"><span>03 · {t("mz.biz.photos")}</span><span>{b.galleryIsStock ? t("mz.biz.stock") : b.gallery.length ? b.gallery.length : t("mz.tag.placeholder")}</span></div>
       <section className="mz-disc" style={{ paddingTop: 40 }}>
         {b.gallery.length > 0 ? (
           <ul style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fill,minmax(240px,1fr))", listStyle: "none" }}>

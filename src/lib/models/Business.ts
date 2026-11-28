@@ -11,6 +11,7 @@ const BusinessSchema = new Schema(
     logo: String,
     cover: String,
     gallery: { type: [String], default: [] },
+    galleryIsStock: { type: Boolean, default: false },
     address: String,
     mapUrl: String,
     lat: Number,

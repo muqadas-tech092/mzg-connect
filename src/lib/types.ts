@@ -41,6 +41,8 @@ export interface Business {
   logo?: string | null;
   cover?: string | null;
   gallery: string[];
+  /** True when the gallery holds free stock photos rather than photos of this shop. Shown as "Illustrative photos". */
+  galleryIsStock?: boolean;
   address?: string | null;
   /** Google Maps share link supplied by the owner. Used for "Open in Google Maps" until coordinates are verified. */
   mapUrl?: string | null;

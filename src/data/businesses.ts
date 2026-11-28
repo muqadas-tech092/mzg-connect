@@ -48,6 +48,8 @@ export const SEED_BUSINESSES: Business[] = [
   },
   {
     ...base, logo: "/logos/glamour-star.png", id: "glamour-star", slug: "glamour-star", name: "Glamour Star", category: "beauty-personal-care",
+    gallery: ["/images/shops/glamour-star/salon-interior.jpg", "/images/shops/glamour-star/bridal-makeup.jpg", "/images/shops/glamour-star/hair-styling.jpg", "/images/shops/glamour-star/manicure.jpg"],
+    galleryIsStock: true,
     shortIntro: "Beauty parlour in Muzaffargarh.", description: "Glamour Star is a salon in Muzaffargarh.",
     /* Coordinates read from the owner-supplied Google Maps link, which resolves to a place named "Glamour Star". */
     lat: 30.0651277, lng: 71.1957094,

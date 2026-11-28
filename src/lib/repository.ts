@@ -17,6 +17,7 @@ function fromDoc(d: Doc): Business {
     logo: d.logo ?? null,
     cover: d.cover ?? null,
     gallery: d.gallery ?? [],
+    galleryIsStock: Boolean(d.galleryIsStock),
     address: d.address ?? null,
     mapUrl: d.mapUrl ?? null,
     lat: d.lat ?? null,
