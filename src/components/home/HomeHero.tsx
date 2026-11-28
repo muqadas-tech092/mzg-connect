@@ -89,9 +89,6 @@ export default function HomeHero({ count, categories, label, logos }: { count: n
             )}
           </ul>
         </div>
-        <div className="mz-stats mz-mono">
-          <p className="mz-cnt" style={{ opacity: 0.85 }}>{t("mz.hero.count", { n: count })}<br />{t("mz.hero.tag")}<br />{t("mz.hero.scroll")}</p>
-        </div>
       </div>
     </section>
   );
