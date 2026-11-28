@@ -62,6 +62,8 @@ export const SEED_BUSINESSES: Business[] = [
   },
   {
     ...base, logo: "/logos/rehan-shoes.png", id: "rehan-shoes", slug: "rehan-shoes", name: "Rehan Shoes", category: "fashion-clothing",
+    cover: "/images/shops/rehan-shoes/inside-hero.jpg",
+    gallery: ["/images/shops/rehan-shoes/inside.jpg", "/images/shops/rehan-shoes/street-display.jpg", "/images/shops/rehan-shoes/sandals-display.jpg"],
     shortIntro: "Footwear shop stocking Skechers, Kette, Stylo, Dazin and more.",
     description: "Rehan Shoes is a footwear shop in Dubai Plaza market. We carry Skechers, Kette, Stylo, Dazin and more: slip-ons, knit sneakers, sandals and flats. Prices are available on request. Payment via JazzCash is possible for specific orders. You can visit anytime to view stock.",
     address: "Dubai Plaza market", /* TODO: the supplied text also said "501 Castro St, Mountain View, CA"; not used until confirmed */
