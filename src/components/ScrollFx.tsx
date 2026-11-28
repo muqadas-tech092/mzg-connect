@@ -25,7 +25,7 @@ export default function ScrollFx() {
       bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
       const mark = document.querySelector<HTMLElement>(".mz-hero .mz-mark");
       if (mark) mark.style.transform = `translate3d(0, ${Math.min(y, 900) * 0.16}px, 0)`;
-      const hero = document.querySelector<HTMLElement>(".mz-prof-hero img");
+      const hero = document.querySelector<HTMLElement>(".mz-prof-hero > img");
       if (hero) hero.style.transform = `translate3d(0, ${Math.min(y, 900) * 0.14}px, 0) scale(1.08)`;
     };
     const onScroll = () => {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connectDB, hasDatabase } from "@/lib/db";
 import { ListingRequestModel } from "@/lib/models/ListingRequest";
+import { EventCounterModel } from "@/lib/models/EventCounter";
 import { CATEGORIES } from "@/data/businesses";
 import { whatsappUrl } from "@/lib/links";
 import { isAdmin, login, logout, setStatus } from "./actions";
@@ -40,11 +41,43 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const rows = (await ListingRequestModel.find(filter === "all" ? {} : { status: filter }).sort({ createdAt: -1 }).limit(200).lean()) as unknown as Req[];
   const catLabel = (id: string) => CATEGORIES.find((c) => c.id === id)?.label ?? id;
 
+  // anonymous counters of the last 30 days, per shop
+  const since = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
+  const agg = (await EventCounterModel.aggregate([
+    { $match: { day: { $gte: since } } },
+    { $group: { _id: { slug: "$slug", type: "$type" }, n: { $sum: "$count" } } },
+  ])) as { _id: { slug: string; type: string }; n: number }[];
+  const stats = new Map<string, Record<string, number>>();
+  for (const a of agg) stats.set(a._id.slug, { ...(stats.get(a._id.slug) ?? {}), [a._id.type]: a.n });
+  const statRows = [...stats.entries()].sort((x, y) => (y[1].view ?? 0) - (x[1].view ?? 0));
+
   return shell(
     <>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
         <h1 className="mz-serif" style={{ fontSize: 48 }}>Listing requests</h1>
         <form action={logout}><button className="mz-btn" type="submit" style={{ color: "var(--paper)", borderColor: "var(--paper)" }}>Log out</button></form>
+      </div>
+      <div style={{ overflowX: "auto", marginBottom: 30 }}>
+        <p className="mz-mono mz-dim" style={{ margin: "14px 0 10px" }}>Profile activity, last 30 days (anonymous counts only)</p>
+        {statRows.length === 0 ? (
+          <p className="mz-mono mz-dim">No visits counted yet.</p>
+        ) : (
+          <table className="mz-mono" style={{ width: "100%", maxWidth: 760, borderCollapse: "collapse" }}>
+            <thead>
+              <tr style={{ textAlign: "left", color: "#8f877b" }}>
+                <th style={{ padding: "6px 10px 6px 0" }}>Shop</th><th>Views</th><th>WhatsApp</th><th>Enquiries</th><th>Calls</th><th>Directions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {statRows.map(([slug, s]) => (
+                <tr key={slug} style={{ borderTop: "1px solid var(--line-d)" }}>
+                  <td style={{ padding: "8px 10px 8px 0" }}>{slug}</td>
+                  <td>{s.view ?? 0}</td><td>{s.whatsapp ?? 0}</td><td>{s.enquiry ?? 0}</td><td>{s.call ?? 0}</td><td>{s.directions ?? 0}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
       <p className="mz-mono mz-dim" style={{ margin: "14px 0 22px", display: "flex", gap: 14, flexWrap: "wrap" }}>
         {["all", "pending", "approved", "rejected"].map((k) => (

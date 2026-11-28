@@ -3,16 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SplitText from "@/components/SplitText";
+import ProfileTracker from "@/components/ProfileTracker";
 import { osmEmbedUrl } from "@/components/home/MapSection";
 import { ResultRow } from "@/components/BusinessSearch";
 import { CATEGORIES } from "@/data/businesses";
 import { placeholderFor } from "@/lib/areas";
 import { shopImage } from "@/lib/shop-images";
 import { getT } from "@/lib/i18n-server";
-import { localizeCategory } from "@/lib/i18n";
-import { directionsUrl, hasCoords, telUrl, whatsappUrl } from "@/lib/links";
+import { localizeCategory, type Key } from "@/lib/i18n";
+import { directionsUrl, hasCoords, telUrl } from "@/lib/links";
 import { getBusinessBySlug, listBusinesses } from "@/lib/repository";
-import { businessSchema, jsonLd } from "@/lib/site";
+import { absUrl, businessSchema, jsonLd } from "@/lib/site";
+import { enquiryKindFor, enquiryMessage, whatsappLink } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 
@@ -20,12 +22,24 @@ type Params = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const b = await getBusinessBySlug((await params).slug);
-  if (!b) return { title: "Business not found" };
+  if (!b) return { title: "Business not found", robots: { index: false, follow: false } };
+  const cat = CATEGORIES.find((c) => c.id === b.category)?.label ?? "Business";
+  const title = `${b.name}: ${cat} in Muzaffargarh`;
+  const description = [b.shortIntro, b.address].filter(Boolean).join(" · ");
+  const img = b.cover || b.logo || b.gallery[0] || null;
   return {
-    title: b.name,
-    description: b.shortIntro,
+    title,
+    description,
     alternates: { canonical: `/businesses/${b.slug}` },
-    openGraph: { title: b.name, description: b.shortIntro, type: "website", ...(b.cover || b.logo ? { images: [(b.cover || b.logo) as string] } : {}) },
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: absUrl(`/businesses/${b.slug}`),
+      siteName: "MZG CONNECT",
+      ...(img ? { images: [{ url: absUrl(img), alt: `${b.name}, ${cat} in Muzaffargarh` }] } : {}),
+    },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -38,30 +52,54 @@ export default async function BusinessPage({ params }: Params) {
 
   const catRaw = CATEGORIES.find((c) => c.id === b.category);
   const cat = catRaw ? localizeCategory(catRaw, lang) : undefined;
-  const wa = whatsappUrl(b.whatsapp, t("biz.waMsg", { name: b.name }));
+  const generalWa = whatsappLink(b.whatsapp, enquiryMessage(lang, b));
   const tel = telUrl(b.phone);
   const dir = directionsUrl(b);
   const socials = Object.entries(b.social).filter(([, v]) => v) as [string, string][];
   const hero = b.cover || shopImage(b.slug) || placeholderFor(4);
+  const heroAlt = b.cover ? `${b.name}${cat ? `, ${cat.label}` : ""}, Muzaffargarh` : "";
+  const kind = enquiryKindFor(b.category);
+  const askLabel = t(kind === "order" ? "mz.pf.order" : kind === "book" ? "mz.pf.book" : "mz.pf.ask");
   const similar = (await listBusinesses()).filter((x) => x.category === b.category && x.id !== b.id).slice(0, 3);
 
   const facts: { k: string; v: React.ReactNode }[] = [];
+  if (cat) facts.push({ k: t("mz.pf.category"), v: <Link href={`/categories/${b.category}`}>{cat.label}</Link> });
   if (b.address) facts.push({ k: t("mz.biz.where"), v: b.address });
-  if (b.services.length) facts.push({ k: t("biz.services"), v: b.services.join(" · ") });
   facts.push({ k: t("biz.hours"), v: b.openingHours.length ? b.openingHours.map((h) => `${h.day} ${h.hours}`).join(" · ") : t("mz.biz.hoursNone") });
-  if (tel) facts.push({ k: t("card.phone"), v: <a href={tel} dir="ltr">{b.phone}</a> });
+  if (tel) facts.push({ k: t("card.phone"), v: <a href={tel} dir="ltr" data-track="call">{b.phone}</a> });
   if (b.email) facts.push({ k: "Email", v: <a href={`mailto:${b.email}`}>{b.email}</a> });
   if (b.website) facts.push({ k: "Web", v: <a href={b.website} target="_blank" rel="noopener noreferrer">{b.website.replace(/^https?:\/\//, "")}</a> });
   if (socials.length) facts.push({ k: t("biz.follow"), v: socials.map(([k, v], i) => (<span key={k}>{i > 0 && " · "}<a href={v} target="_blank" rel="noopener noreferrer">{SOCIAL_LABELS[k] ?? k}</a></span>)) });
   facts.push({ k: t("mz.biz.verified"), v: t("mz.biz.notYet") });
 
+  // Sections that have real content, numbered in order. Empty ones (no services, no photos) are left out entirely.
+  const sections = ["line", "facts", ...(b.services.length ? ["offer"] : []), ...(b.gallery.length ? ["photos"] : []), "map", ...(similar.length ? ["more"] : [])];
+  const no = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
+
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Shops", item: absUrl("/businesses") },
+      ...(catRaw ? [{ "@type": "ListItem", position: 3, name: catRaw.label, item: absUrl(`/categories/${catRaw.id}`) }] : []),
+      { "@type": "ListItem", position: catRaw ? 4 : 3, name: b.name, item: absUrl(`/businesses/${b.slug}`) },
+    ],
+  };
+
   return (
     <article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(businessSchema(b)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([businessSchema(b), breadcrumb]) }} />
+      <ProfileTracker slug={b.slug} />
 
       <section className="mz-prof-hero">
-        <Image src={hero} alt="" fill priority sizes="100vw" style={{ objectFit: "cover", opacity: 0.85 }} />
+        <Image src={hero} alt={heroAlt} fill priority sizes="100vw" style={{ objectFit: "cover", opacity: 0.85 }} />
         <div style={{ paddingBottom: 10, width: "100%" }}>
+          <nav className="mz-crumbs mz-mono" aria-label="Breadcrumb">
+            <Link href="/">{t("mz.pf.home")}</Link><span>/</span>
+            <Link href="/businesses">{t("mz.menu.shops")}</Link>
+            {cat && <><span>/</span><Link href={`/categories/${b.category}`}>{cat.label}</Link></>}
+          </nav>
           {b.logo && (
             <span className="mz-logo-plate"><Image src={b.logo} alt={t("card.logo", { name: b.name })} width={96} height={96} style={{ objectFit: "contain", width: "auto", height: "auto", maxWidth: "100%", maxHeight: "100%" }} /></span>
           )}
@@ -70,20 +108,21 @@ export default async function BusinessPage({ params }: Params) {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 20, flexWrap: "wrap", marginTop: 18 }}>
             <p className="mz-mono mz-status"><i />{b.isPlaceholder ? t("card.sample") : t("mz.status.listed")}</p>
             <div className="mz-btnrow" style={{ margin: 0 }}>
-              {wa && <a className="mz-btn p" href={wa} target="_blank" rel="noopener noreferrer">{t("biz.chatWa")}</a>}
-              {dir && <a className="mz-btn" style={{ color: "var(--paper)", borderColor: "var(--paper)" }} href={dir} target="_blank" rel="noopener noreferrer">{t("mz.directions")}</a>}
+              {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{t("biz.chatWa")}</a>}
+              {tel && <a className="mz-btn" style={{ color: "var(--paper)", borderColor: "var(--paper)" }} href={tel} data-track="call">{t("mz.pf.call")}</a>}
+              {dir && <a className="mz-btn" style={{ color: "var(--paper)", borderColor: "var(--paper)" }} href={dir} target="_blank" rel="noopener noreferrer" data-track="directions">{t("mz.directions")}</a>}
             </div>
           </div>
         </div>
         {!b.cover && <span className="mz-tag mz-mono" style={{ position: "absolute", right: 16, bottom: 16, zIndex: 2, background: "rgba(20,17,15,.78)", color: "var(--paper)", padding: "6px 10px", borderRadius: 99 }}>{t("mz.tag.placeholder")}</span>}
       </section>
 
-      <div className="mz-chap"><span>01 · {t("mz.biz.line")}</span>{b.logo && <span>{b.name}</span>}</div>
+      <div className="mz-chap"><span>{no("line")} · {t("mz.biz.line")}</span>{b.logo && <span>{b.name}</span>}</div>
       <section className="mz-wrap" style={{ paddingBlock: 70 }}>
         <p className="mz-serif" style={{ fontSize: "clamp(34px,5vw,80px)", maxWidth: "20ch" }}>{b.shortIntro}</p>
       </section>
 
-      <div className="mz-chap"><span>02 · {t("mz.biz.facts")}</span><span>{t("biz.about")}</span></div>
+      <div className="mz-chap"><span>{no("facts")} · {t("mz.biz.facts")}</span><span>{t("biz.about")}</span></div>
       <section className="mz-two">
         <div className="mz-facts mz-mono">
           {facts.map((f) => (
@@ -91,43 +130,58 @@ export default async function BusinessPage({ params }: Params) {
           ))}
         </div>
         <div>
-          <p className="mz-mono mz-dim">{t("biz.about")}</p>
+          <h2 className="mz-mono mz-dim" style={{ fontWeight: 400 }}>{t("biz.about")}</h2>
           <p className="mz-serif" style={{ fontSize: "clamp(26px,2.8vw,40px)", marginTop: 12, lineHeight: 1.15, whiteSpace: "pre-line" }}>{b.description}</p>
           <div className="mz-btnrow" style={{ marginTop: 30 }}>
-            {wa && <a className="mz-btn p" href={wa} target="_blank" rel="noopener noreferrer">{t("biz.chatWa")}</a>}
-            {tel && <a className="mz-btn" href={tel}>{t("biz.call", { phone: b.phone ?? "" })}</a>}
+            {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{t("biz.chatWa")}</a>}
+            {tel && <a className="mz-btn" href={tel} data-track="call">{t("biz.call", { phone: b.phone ?? "" })}</a>}
           </div>
-          {!wa && !tel && !b.email && !b.website && socials.length === 0 && <p className="mz-mono mz-dim" style={{ marginTop: 16 }}>{t("biz.contactTbd")}</p>}
+          {!generalWa && !tel && !b.email && !b.website && socials.length === 0 && <p className="mz-mono mz-dim" style={{ marginTop: 16 }}>{t("biz.contactTbd")}</p>}
         </div>
       </section>
 
-      <div className="mz-chap"><span>03 · {t("mz.biz.photos")}</span><span>{b.galleryIsStock ? t("mz.biz.stock") : b.gallery.length ? b.gallery.length : t("mz.tag.placeholder")}</span></div>
-      <section className="mz-disc" style={{ paddingTop: 40 }}>
-        {b.gallery.length > 0 ? (
-          <ul style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fill,minmax(240px,1fr))", listStyle: "none" }}>
-            {b.gallery.map((src, i) => (
-              <li key={src} className="mz-img-rv" style={{ position: "relative", aspectRatio: "4/3" }}>
-                <Image src={src} alt={`${b.name} ${i + 1}`} fill sizes="(min-width:900px) 25vw, 100vw" style={{ objectFit: "cover" }} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="mz-empty" style={{ maxWidth: 760 }}>
-            <p className="mz-mono mz-dim">{t("mz.biz.photoNote")}</p>
-          </div>
-        )}
-      </section>
+      {b.services.length > 0 && (
+        <>
+          <div className="mz-chap"><span>{no("offer")} · {t(`mz.pf.t.${b.category}` as Key)}</span><span>{b.services.length}</span></div>
+          <section className="mz-wrap mz-offer">
+            <h2 className="mz-serif">{t(`mz.pf.t.${b.category}` as Key)}</h2>
+            <p className="mz-mono mz-dim">{t("mz.pf.sub")}</p>
+            <ul>
+              {b.services.map((s) => {
+                // a line like "Brands: ..." is information, not something to order, so it gets no enquiry button
+                const link = /^brands?\s*:/i.test(s) ? null : whatsappLink(b.whatsapp, enquiryMessage(lang, b, s));
+                return (
+                  <li key={s} className="mz-rv">
+                    <span className="mz-serif">{s}</span>
+                    {link && (
+                      <a className="mz-btn" href={link} target="_blank" rel="noopener noreferrer" data-track="enquiry" aria-label={`${askLabel}: ${s}`}>
+                        {askLabel} <i aria-hidden="true">→</i>
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </>
+      )}
 
-      <div className="mz-chap"><span>04 · {t("mz.biz.reviews")}</span><span>—</span></div>
-      <section className="mz-wrap" style={{ paddingBlock: 60 }}>
-        <div className="mz-empty" style={{ maxWidth: 760 }}>
-          <p className="mz-serif" style={{ fontSize: 44 }}>{t("mz.biz.reviewsNone")}</p>
-          <p className="mz-dim" style={{ marginTop: 8 }}>{t("mz.biz.reviewsBody")}</p>
-          {wa && <div className="mz-btnrow"><a className="mz-btn" href={wa} target="_blank" rel="noopener noreferrer">{t("mz.biz.visited")}</a></div>}
-        </div>
-      </section>
+      {b.gallery.length > 0 && (
+        <>
+          <div className="mz-chap"><span>{no("photos")} · {t("mz.biz.photos")}</span><span>{b.galleryIsStock ? t("mz.biz.stock") : b.gallery.length}</span></div>
+          <section className="mz-disc" style={{ paddingTop: 40 }}>
+            <ul style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fill,minmax(240px,1fr))", listStyle: "none" }}>
+              {b.gallery.map((src, i) => (
+                <li key={src} className="mz-img-rv" style={{ position: "relative", aspectRatio: "4/3" }}>
+                  <Image src={src} alt={`${b.name}, ${cat?.label ?? ""} in Muzaffargarh, photo ${i + 1}`} fill sizes="(min-width:900px) 25vw, 100vw" style={{ objectFit: "cover" }} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>
+      )}
 
-      <div className="mz-chap"><span>05 · {t("biz.location")}</span><span>{hasCoords(b) ? "OpenStreetMap" : t("mz.biz.mapNote")}</span></div>
+      <div className="mz-chap"><span>{no("map")} · {t("biz.location")}</span><span>{hasCoords(b) ? "OpenStreetMap" : t("mz.biz.mapNote")}</span></div>
       <section className="mz-mapsec" style={{ minHeight: "46vh" }}>
         {hasCoords(b) && <iframe className="mz-osm" title={t("biz.location")} src={osmEmbedUrl(b.lat, b.lng, 0.004)} loading="lazy" referrerPolicy="no-referrer" />}
         <div className="mz-over" style={{ minHeight: "46vh", alignItems: "flex-end", pointerEvents: "none" }}>
@@ -135,13 +189,13 @@ export default async function BusinessPage({ params }: Params) {
             <p className="mz-mono">{b.address || (b.mapUrl ? t("biz.findMaps") : t("biz.addrTbd"))}</p>
             <h2 className="mz-serif" style={{ fontSize: "clamp(40px,5vw,78px)", marginTop: 12 }}>{t("mz.biz.openMaps")}</h2>
           </div>
-          {dir && <a className="mz-btn" href={dir} target="_blank" rel="noopener noreferrer" style={{ alignSelf: "flex-end", pointerEvents: "auto" }}>{hasCoords(b) ? t("biz.directions") : t("biz.openMaps")}</a>}
+          {dir && <a className="mz-btn" href={dir} target="_blank" rel="noopener noreferrer" data-track="directions" style={{ alignSelf: "flex-end", pointerEvents: "auto" }}>{hasCoords(b) ? t("biz.directions") : t("biz.openMaps")}</a>}
         </div>
       </section>
 
       {similar.length > 0 && (
         <>
-          <div className="mz-chap"><span>06 · {t("mz.biz.next")}</span><span>{cat?.label}</span></div>
+          <div className="mz-chap"><span>{no("more")} · {t("mz.pf.more")}</span><span>{cat?.label}</span></div>
           <div className="mz-res" style={{ paddingTop: 10 }}>
             {similar.map((s, i) => <ResultRow key={s.id} b={s} i={i + 2} />)}
           </div>
@@ -149,8 +203,9 @@ export default async function BusinessPage({ params }: Params) {
       )}
 
       <div className="mz-sticky-act">
-        {wa && <a className="mz-btn p" href={wa} target="_blank" rel="noopener noreferrer">{t("mz.whatsapp")}</a>}
-        {dir && <a className="mz-btn" href={dir} target="_blank" rel="noopener noreferrer">{t("mz.directions")}</a>}
+        {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{t("mz.whatsapp")}</a>}
+        {tel && <a className="mz-btn" href={tel} data-track="call">{t("mz.pf.call")}</a>}
+        {dir && <a className="mz-btn" href={dir} target="_blank" rel="noopener noreferrer" data-track="directions">{t("mz.directions")}</a>}
       </div>
       <p className="mz-mono" style={{ padding: "0 var(--pad) 60px" }}><Link href="/businesses">{t("biz.back")}</Link></p>
     </article>
