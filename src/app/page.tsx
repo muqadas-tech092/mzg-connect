@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import HomeHero from "@/components/home/HomeHero";
 import Discover from "@/components/home/Discover";
 import LogoWall from "@/components/home/LogoWall";
-import DayInCity from "@/components/home/DayInCity";
 import MapSection from "@/components/home/MapSection";
 import ListSection from "@/components/home/ListSection";
 import { jsonLd, websiteSchema } from "@/lib/site";
@@ -26,7 +25,6 @@ export default async function HomePage() {
 
       <Discover businesses={businesses} />
       <MapSection businesses={businesses} />
-      <DayInCity />
       <ListSection />
     </>
   );
