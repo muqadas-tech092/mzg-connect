@@ -104,7 +104,7 @@ export default async function BusinessPage({ params }: Params) {
             <span className="mz-logo-plate"><Image src={b.logo} alt={t("card.logo", { name: b.name })} width={96} height={96} style={{ objectFit: "contain", width: "auto", height: "auto", maxWidth: "100%", maxHeight: "100%" }} /></span>
           )}
           <p className="mz-mono">{cat?.label}{b.address ? ` · ${b.address}` : ""}</p>
-          <SplitText as="h1" text={b.name} className="mz-pname" />
+          <SplitText as="h1" text={b.name} className="mz-pname" dir={/^[ -~]+$/.test(b.name) ? "ltr" : undefined} />
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 20, flexWrap: "wrap", marginTop: 18 }}>
             <p className="mz-mono mz-status"><i />{b.isPlaceholder ? t("card.sample") : t("mz.status.listed")}</p>
             <div className="mz-btnrow" style={{ margin: 0 }}>

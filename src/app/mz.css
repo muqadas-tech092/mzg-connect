@@ -194,7 +194,7 @@ html[lang=ur] .mz-serif,.mz-ur{font-family:var(--font-urdu),serif;line-height:2.
 .mz-res .mz-it .mz-th img{width:100%;height:100%;object-fit:cover}
 .mz-res .mz-it h3{font-size:clamp(30px,3.4vw,50px)}
 .mz-prof-hero{position:relative;min-height:88svh;color:var(--paper);display:flex;align-items:flex-end;padding:0 var(--pad) 40px;overflow:hidden;background:var(--ink)}
-.mz-prof-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.mz-prof-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
 .mz-prof-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,.55),transparent 40%,rgba(12,10,9,.9))}
 .mz-prof-hero>*{position:relative;z-index:2}
 .mz-prof-hero h1{font-size:clamp(60px,11vw,180px)}
@@ -666,3 +666,10 @@ html[lang=ur] .mz-asst-m p{line-height:1.9;font-size:16px}
   body:has(.mz-sticky-act) .mz-asst-fab{bottom:76px}
 }
 @media (prefers-reduced-motion:reduce){.mz-asst,.mz-asst-fab,.mz-asst-m{transition:none;animation:none}.mz-asst-pulse,.mz-asst-dots i{animation:none}}
+
+/* the shop logo inside its white plate is a normal image: it must never take the hero photo styling */
+.mz-logo-plate{position:relative;overflow:hidden;flex:none}
+.mz-logo-plate img{position:static!important;opacity:1!important;transform:none!important;inset:auto!important}
+
+/* a Latin shop name on an Urdu page keeps its own word order and sits on the right edge */
+html[dir=rtl] .mz-ltr{text-align:right}

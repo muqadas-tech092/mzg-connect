@@ -7,10 +7,12 @@ interface Props {
   em?: string;
   className?: string;
   emClassName?: string;
+  /** Force left-to-right order, e.g. for a Latin shop name inside an Urdu (right-to-left) page. */
+  dir?: "ltr";
 }
 
 /** Headline that rises word by word when it enters the viewport (see RevealObserver / mz.css). */
-export default function SplitText({ as: Tag = "h2", text, em, className = "", emClassName = "mz-dim" }: Props) {
+export default function SplitText({ as: Tag = "h2", text, em, className = "", emClassName = "mz-dim", dir }: Props) {
   let n = 0;
   const words = (s: string) =>
     s.split(/\s+/).filter(Boolean).map((w, i) => (
@@ -21,7 +23,7 @@ export default function SplitText({ as: Tag = "h2", text, em, className = "", em
       </span>
     ));
   return (
-    <Tag className={`mz-serif mz-split ${className}`} aria-label={em ? `${text} ${em}` : text}>
+    <Tag className={`mz-serif mz-split ${className}${dir ? " mz-ltr" : ""}`} dir={dir} aria-label={em ? `${text} ${em}` : text}>
       <span aria-hidden="true">
         {words(text)}
         {em && <em className={emClassName}>{words(em)}</em>}
