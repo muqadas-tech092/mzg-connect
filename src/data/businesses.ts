@@ -43,6 +43,8 @@ export const SEED_BUSINESSES: Business[] = [
   },
   {
     ...base, logo: "/logos/modern-crockery-store.png", id: "modern-crockery-store", slug: "modern-crockery-store", name: "Modern Crockery Store", category: "home-lifestyle",
+    gallery: ["/images/shops/modern-crockery-store/shop-window.jpg", "/images/shops/modern-crockery-store/white-plates.jpg", "/images/shops/modern-crockery-store/blue-floral-dishes.jpg", "/images/shops/modern-crockery-store/tea-cups-cabinet.jpg"],
+    galleryIsStock: true,
     shortIntro: "Upgrade your home and kitchen with modern crockery.", description: "Modern Crockery Store sells crockery for the home.",
     whatsapp: "923046861520", mapUrl: "https://maps.app.goo.gl/6KBVWDUKwGmzeMkw8", services: ["Crockery"],
   },
