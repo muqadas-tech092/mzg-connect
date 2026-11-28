@@ -53,6 +53,8 @@ export const SEED_BUSINESSES: Business[] = [
   },
   {
     ...base, logo: "/logos/malik-dry-cleaners.png", id: "malik-dry-cleaners", slug: "malik-dry-cleaners", name: "Malik Dry Cleaners", category: "professional-services",
+    cover: "/images/shops/malik-dry-cleaners/storefront-hero.jpg",
+    gallery: ["/images/shops/malik-dry-cleaners/storefront.jpg", "/images/shops/malik-dry-cleaners/hanging-covers.jpg", "/images/shops/malik-dry-cleaners/racks.jpg", "/images/shops/malik-dry-cleaners/counter-side.jpg"],
     shortIntro: "Dry cleaning, specialising in casual and everyday eastern wear.", description: "Malik Dry Cleaners offers dry cleaning services.",
     whatsapp: "923104416662", mapUrl: "https://maps.app.goo.gl/kpbF1jFoy4Diuc7N7", services: ["Dry cleaning"],
   },
