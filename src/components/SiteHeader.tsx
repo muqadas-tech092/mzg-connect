@@ -27,8 +27,18 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
   const closeRef = useRef<HTMLButtonElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
 
+  const [hidden, setHidden] = useState(false);
+
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40);
+    let lastY = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      // tuck away while reading downwards, come back as soon as the visitor scrolls up
+      if (y > 220 && y > lastY + 6) setHidden(true);
+      else if (y < lastY - 6 || y <= 220) setHidden(false);
+      lastY = y;
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -60,7 +70,7 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
 
   return (
     <>
-      <header className={`mz-head ${solid ? "solid" : ""}`}>
+      <header className={`mz-head ${solid ? "solid" : ""}${scrolled ? " compact" : ""}${hidden && !open ? " hide" : ""}`}>
         <Link className="mz-brand" href="/" dir="ltr">
           <b>MZG</b>
           <span className="mz-mono">
@@ -70,12 +80,16 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
           </span>
         </Link>
         <div className="mz-pills">
-          <Link className="mz-pill mz-hide-m" href="/businesses">{t("mz.search")}</Link>
-          <button type="button" className="mz-pill" onClick={toggleLang} disabled={pending} lang={lang === "ur" ? "en" : "ur"} aria-label={t("lang.switchLabel")}>
+          <Link className="mz-pill mz-pill-search mz-hide-m" href="/businesses">
+            <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M13 13l4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+            {t("mz.search")}
+          </Link>
+          <button type="button" className="mz-pill mz-pill-lang" onClick={toggleLang} disabled={pending} lang={lang === "ur" ? "en" : "ur"} aria-label={t("lang.switchLabel")}>
             {t("lang.switchTo")}
           </button>
-          <button ref={openRef} type="button" className="mz-pill" aria-expanded={open} aria-controls="mz-menu" onClick={() => setOpen(true)}>
+          <button ref={openRef} type="button" className="mz-pill mz-pill-menu" aria-expanded={open} aria-controls="mz-menu" onClick={() => setOpen(true)}>
             {t("mz.menu")}
+            <i className="mz-burger" aria-hidden="true"><b /><b /></i>
           </button>
         </div>
       </header>

@@ -514,3 +514,28 @@ html[lang=ur] .mz-list-fest h2{line-height:1.5}
 html[dir=rtl] .mz-lb-stamp{right:auto;left:-12px}
 @media (max-width:900px){.mz-lb{grid-template-columns:1fr}.mz-lb-two{grid-template-columns:1fr}.mz-lb-demo{transform:none}}
 @media (prefers-reduced-motion:reduce){.mz-bunt i,.mz-ribbon-track{animation:none}}
+
+/* ---- header: one calm capsule instead of three outlines, shrinks on scroll, tucks away while reading down ---- */
+.mz-head{transition:background .4s,backdrop-filter .4s,padding .45s var(--ez),transform .5s var(--ez)}
+.mz-head.compact{padding-top:10px;padding-bottom:10px}
+.mz-head.hide{transform:translateY(-110%)}
+.mz-brand b{transition:transform .5s var(--ez),box-shadow .4s;box-shadow:0 0 0 0 rgba(239,232,218,.0)}
+.mz-brand:hover b{transform:rotate(-8deg) scale(1.08);box-shadow:0 0 0 5px rgba(239,232,218,.18)}
+.mz-brand>span{display:block;overflow:hidden;white-space:nowrap;max-width:220px;transition:max-width .5s var(--ez),opacity .35s}
+.mz-head.compact .mz-brand>span{max-width:0;opacity:0}
+.mz-brand{gap:12px}
+.mz-head.compact .mz-brand{gap:0}
+.mz-pills{align-items:center;gap:2px;padding:4px;border:1px solid rgba(239,232,218,.32);border-radius:99px;background:rgba(12,10,9,.32);backdrop-filter:blur(12px);transition:background .4s,border-color .4s}
+.mz-head.solid .mz-pills{background:rgba(255,255,255,.06);border-color:rgba(239,232,218,.22)}
+.mz-pills .mz-pill{border:0;padding:9px 15px;display:inline-flex;align-items:center;gap:8px;transition:background .3s,color .3s}
+.mz-pills .mz-pill:hover{background:rgba(239,232,218,.18);color:var(--paper)}
+.mz-pills .mz-pill-menu{background:var(--paper);color:var(--ink);padding:9px 14px 9px 17px}
+.mz-pills .mz-pill-menu:hover{background:#fff;color:var(--ink)}
+.mz-burger{display:grid;gap:4px;width:14px}
+.mz-burger b{display:block;height:1.6px;background:currentColor;border-radius:2px;transition:transform .45s var(--ez),width .45s var(--ez)}
+.mz-burger b:last-child{width:9px;margin-inline-start:auto}
+.mz-pill-menu:hover .mz-burger b:last-child{width:14px}
+.mz-pill-lang{font-size:12px}
+.mz-pill-search svg{flex:none}
+@media (max-width:700px){.mz-pills{padding:3px}.mz-pills .mz-pill{padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){.mz-head,.mz-brand b,.mz-brand>span{transition:none}}
