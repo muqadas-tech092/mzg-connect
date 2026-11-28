@@ -7,6 +7,7 @@ import SiteFooter from "@/components/SiteFooter";
 import RevealObserver from "@/components/RevealObserver";
 import Preloader from "@/components/Preloader";
 import Effects from "@/components/Effects";
+import ScrollFx from "@/components/ScrollFx";
 import { LangProvider } from "@/components/LangProvider";
 import { getT } from "@/lib/i18n-server";
 import { SITE_NAME, siteUrl } from "@/lib/site";
@@ -50,6 +51,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SiteFooter count={businesses.length} />
         <RevealObserver />
         <Effects />
+        <ScrollFx />
         </LangProvider>
       </body>
     </html>
