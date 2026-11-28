@@ -541,7 +541,7 @@ html[dir=rtl] .mz-lb-stamp{right:auto;left:-12px}
 @media (prefers-reduced-motion:reduce){.mz-head,.mz-brand b,.mz-brand>span{transition:none}}
 
 /* ---- the MZG logo (copper line mark on paper) in the header and the opening ---- */
-.mz-brand b.mz-lt{width:86px;height:50px;border-radius:12px;background:#f1ece2;overflow:hidden;display:block;padding:0}
+.mz-brand b.mz-lt{width:62px;height:36px;border-radius:9px;background:#f1ece2;overflow:hidden;display:block;padding:0}
 .mz-brand b.mz-lt img{display:block;width:100%;height:100%;object-fit:cover}
-.mz-head.compact .mz-brand b.mz-lt{width:66px;height:38px;border-radius:10px}
+.mz-head.compact .mz-brand b.mz-lt{width:52px;height:30px;border-radius:8px}
 .mz-brand b.mz-lt{transition:transform .5s var(--ez),box-shadow .4s,width .45s var(--ez),height .45s var(--ez)}
