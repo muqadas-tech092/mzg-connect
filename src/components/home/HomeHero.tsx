@@ -44,7 +44,6 @@ export default function HomeHero({ count, categories, label, logos }: { count: n
           {categories.slice(0, 3).map((c) => (
             <Link key={c.id} className="mz-chip" href={`/categories/${c.id}`}>{localizeCategory(c, lang).label}</Link>
           ))}
-          <Link className="mz-chip" href="/list-your-business">{t("mz.chip.list")}</Link>
         </div>
       </div>
       <div className="mz-hero-bottom">

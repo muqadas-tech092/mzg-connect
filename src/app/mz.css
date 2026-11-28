@@ -575,3 +575,9 @@ html[lang=ur] .mz-lang{font-family:var(--sans)}
 @media (max-width:1000px){.mz-hnav{display:none}.mz-hnav+.mz-hact,.mz-hact{margin-inline-start:auto}}
 @media (max-width:620px){.mz-cta{display:none}.mz-hbar{gap:10px}.mz-brand>span.mz-wm{font-size:14px}}
 @media (max-width:380px){.mz-brand>span.mz-wm{display:none}}
+
+/* header logo: copper line mark on a transparent background, readable on the dark bar */
+.mz-brand .mz-logo-light{display:block;width:92px;height:auto;margin:-2px 4px -2px 2px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35));transition:transform .5s var(--ez),width .45s var(--ez)}
+.mz-brand:hover .mz-logo-light{transform:scale(1.06) rotate(-1.5deg)}
+.mz-head.compact .mz-brand .mz-logo-light{width:80px}
+@media (max-width:620px){.mz-brand .mz-logo-light{width:78px}}
