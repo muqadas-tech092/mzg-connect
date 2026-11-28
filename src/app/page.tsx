@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import ChapterBadge from "@/components/home/ChapterBadge";
 import HomeHero from "@/components/home/HomeHero";
 import Discover from "@/components/home/Discover";
 import CategoriesIndex from "@/components/home/CategoriesIndex";
@@ -26,7 +25,6 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteSchema()) }} />
-      <ChapterBadge initial={businesses.length} label={listedLabel} />
       <HomeHero count={businesses.length} categories={categories} label={listedLabel} logos={businesses.filter((b) => b.logo).map((b) => ({ slug: b.slug, name: b.name, logo: b.logo as string }))} />
       <Discover businesses={businesses} />
 
