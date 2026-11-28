@@ -334,3 +334,36 @@ html.mz-opening .mz-hero-strip{opacity:0}
 .mz-wall .mz-nm{font-weight:500}
 .mz-wall .mz-vw{font-size:10.5px;color:var(--saffron);margin-top:auto;padding-top:2px}
 .mz-wall a:hover .mz-vw{text-decoration:underline}
+
+/* ---- shop index (logo section): filter chips, search, tilt cards ---- */
+.mz-deck{margin-top:44px}
+.mz-deck-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.mz-deck-chips{display:flex;gap:8px;flex-wrap:wrap}
+.mz-deck-chips button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);border-radius:99px;padding:8px 15px;background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
+.mz-deck-chips button:hover,.mz-deck-chips button.on{background:var(--ink);color:var(--paper)}
+.mz-deck-search input{font:400 14px var(--sans);min-width:min(280px,100%);padding:11px 18px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.55);color:var(--ink);outline:none;transition:border-color .3s,background .3s}
+.mz-deck-search input:focus{border-color:var(--ink);background:#fff}
+.mz-deck-count{margin:20px 0 14px}
+.mz-deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;list-style:none;perspective:1200px}
+.mz-card{--rx:0deg;--ry:0deg;--gx:50%;--gy:50%;position:relative;display:flex;flex-direction:column;gap:10px;height:100%;min-height:360px;padding:16px 18px 18px;border-radius:22px;background:#fff;color:var(--ink);overflow:hidden;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .35s var(--ez),background .45s var(--ez),color .45s var(--ez),box-shadow .45s var(--ez);box-shadow:0 2px 0 rgba(20,17,15,.04)}
+.mz-card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--gx) var(--gy),rgba(194,87,26,.22),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
+.mz-card:hover,.mz-card:focus-visible{background:var(--ink);color:var(--paper);box-shadow:0 26px 54px rgba(20,17,15,.28)}
+.mz-card:hover::before,.mz-card:focus-visible::before{opacity:1}
+.mz-card-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);transition:color .4s}
+.mz-card:hover .mz-card-top{color:#a9a092}
+.mz-card-logo{position:relative;flex:1;min-height:150px;margin:6px 4px;transition:transform .6s var(--ez);border-radius:14px}
+.mz-card:hover .mz-card-logo{transform:translateZ(30px) scale(1.07)}
+.mz-card:hover .mz-card-logo{background:#fff;padding:10px}
+.mz-card-name{font-size:30px;line-height:1.02}
+.mz-card-addr{color:var(--muted);transition:color .4s}
+.mz-card:hover .mz-card-addr{color:#a9a092}
+.mz-card-go{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:var(--saffron);transition:border-color .4s}
+.mz-card:hover .mz-card-go{border-color:var(--line-d)}
+.mz-card-go i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--saffron);color:#fff;transition:transform .5s var(--ez)}
+.mz-card:hover .mz-card-go i{transform:translateX(6px) rotate(-45deg)}
+html[dir=rtl] .mz-card-go i{transform:scaleX(-1)}
+html[dir=rtl] .mz-card:hover .mz-card-go i{transform:scaleX(-1) translateX(6px) rotate(-45deg)}
+html[lang=ur] .mz-card-name{font-size:26px;line-height:1.7}
+.mz-deck-none{font-size:34px;padding:50px 0;text-align:center;color:var(--muted)}
+@media (hover:none),(pointer:coarse){.mz-card{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.mz-card,.mz-card-logo{transition:none}}

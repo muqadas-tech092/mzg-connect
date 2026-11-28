@@ -338,7 +338,11 @@ const en = {
   "mz.wall.chap": "The shops, by their own mark",
   "mz.wall.h1": "Tap a logo,",
   "mz.wall.h2": "meet the shop.",
-  "mz.wall.view": "View profile →",
+  "mz.wall.view": "View profile",
+  "mz.wall.all": "All",
+  "mz.wall.search": "Find a shop by name…",
+  "mz.wall.none": "No shop matches that name.",
+  "mz.wall.filter": "Filter by category",
 } as const;
 
 export type Key = keyof typeof en;
@@ -673,7 +677,11 @@ const ur: Record<Key, string> = {
   "mz.wall.chap": "دکانیں، اپنے اپنے نشان کے ساتھ",
   "mz.wall.h1": "لوگو دبائیں،",
   "mz.wall.h2": "دکان دیکھیں۔",
-  "mz.wall.view": "پروفائل دیکھیں ←",
+  "mz.wall.view": "پروفائل دیکھیں",
+  "mz.wall.all": "سب",
+  "mz.wall.search": "نام سے دکان تلاش کریں…",
+  "mz.wall.none": "اس نام کی کوئی دکان نہیں ملی۔",
+  "mz.wall.filter": "زمرے کے مطابق چھانٹیں",
 };
 
 export const DICT: Record<Lang, Record<Key, string>> = { en, ur };
