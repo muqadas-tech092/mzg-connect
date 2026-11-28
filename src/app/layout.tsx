@@ -18,7 +18,7 @@ const instrument = Instrument_Serif({ weight: "400", style: ["normal", "italic"]
 const inter = Inter_Tight({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const geist = Geist_Mono({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const dela = Dela_Gothic_One({ weight: "400", subsets: ["latin"], variable: "--font-dela", display: "swap" });
-const urdu = Noto_Nastaliq_Urdu({ subsets: ["arabic", "latin"], variable: "--font-urdu", display: "swap" });
+const urdu = Noto_Nastaliq_Urdu({ subsets: ["arabic", "latin"], variable: "--font-urdu", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
