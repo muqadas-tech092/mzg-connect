@@ -89,7 +89,7 @@ html[lang=ur] .mz-serif,.mz-ur{font-family:var(--font-urdu),serif;line-height:2.
 .mz-stats{padding-bottom:30px;max-width:300px}
 
 
-.mz-disc{padding:0 var(--pad) 110px;position:relative}
+.mz-disc{padding:0 var(--pad) 0;position:relative}
 .mz-disc h2{font-size:clamp(54px,9vw,150px);margin:60px 0 30px;max-width:11ch}
 .mz-disc h2 em{color:var(--muted)}
 .mz-comp{position:relative;height:clamp(420px,52vw,700px);margin-top:20px}
