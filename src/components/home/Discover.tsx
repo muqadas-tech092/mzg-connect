@@ -13,7 +13,6 @@ export default async function Discover({ businesses }: { businesses: Business[] 
         <span>{t("mz.disc.areas")}</span>
       </div>
       <SplitText as="h2" text={t("mz.disc.h1")} em={t("mz.disc.h2")} />
-      <p className="mz-cap mz-mono mz-rv mz-dim" style={{ maxWidth: 420, marginTop: 10 }}>{t("mz.disc.cap")}</p>
       <BazaarScroll
         cta={t("mz.bs.view")}
         hint={t("mz.bs.hint")}
@@ -32,7 +31,6 @@ export default async function Discover({ businesses }: { businesses: Business[] 
           };
         })}
       />
-      <p className="mz-mono mz-dim" style={{ marginTop: 20 }}>{t("mz.disc.note")}</p>
     </section>
   );
 }
