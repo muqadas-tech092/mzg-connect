@@ -105,7 +105,7 @@ export function ResultRow({ b, i }: { b: Business; i: number }) {
       <span className="mz-hide-m mz-mono">
         <span className="mz-status"><i />{t("mz.status.listed")}</span>
         <br />
-        <span className="mz-dim">{b.services.length ? b.services.slice(0, 3).join(" · ") : t("mz.res.services")}</span>
+        <span className="mz-dim">{b.services.length ? b.services.slice(0, 3).join(" · ") : b.address ?? ""}</span>
       </span>
       <span className="mz-act mz-mono">{t("mz.open")}</span>
     </Link>
