@@ -22,9 +22,9 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteSchema()) }} />
       <HomeHero count={businesses.length} categories={categories} label={listedLabel} logos={businesses.filter((b) => b.logo).map((b) => ({ slug: b.slug, name: b.name, logo: b.logo as string }))} />
-      <Discover businesses={businesses} />
-
       <LogoWall businesses={businesses} />
+
+      <Discover businesses={businesses} />
       <DayInCity />
       <MapSection businesses={businesses} />
       <ListSection />
