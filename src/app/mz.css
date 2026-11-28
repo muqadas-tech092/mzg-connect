@@ -714,3 +714,7 @@ html[lang=ur] .mz-asst-title b{font-family:var(--font-urdu),serif;line-height:1.
 /* menu open: the chat launcher must not cover the menu, and the small counters stay readable */
 html:has(.mz-menu.open) .mz-asst-launch{opacity:0;pointer-events:none;transform:scale(.6)}
 .mz-menu .mz-dim{color:rgba(239,232,218,.72)}
+
+/* closing ribbon: sits between the bazaar animation and the footer */
+.mz-ribbon-wrap{background:var(--saffron);padding:44px 0 30px;overflow:hidden}
+.mz-ribbon-wrap .mz-ribbon{margin:0 calc(var(--pad) * -1)}

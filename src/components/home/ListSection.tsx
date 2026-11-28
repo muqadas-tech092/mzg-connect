@@ -14,7 +14,6 @@ export default async function ListSection() {
     { icon: "▣", title: t("mz.listsec.s2t"), body: t("mz.listsec.s2") },
     { icon: "✓", title: t("mz.listsec.s3t"), body: t("mz.listsec.s3") },
   ];
-  const ribbon = [t("mz.listsec.r1"), t("mz.listsec.r2"), t("mz.listsec.r3"), t("mz.listsec.r4")];
 
   return (
     <section className="mz-list mz-list-fest" id="list" data-badge="Rs 0" data-label={t("mz.listsec.free")}>
@@ -48,11 +47,6 @@ export default async function ListSection() {
         ))}
       </ol>
 
-      <div className="mz-ribbon" aria-hidden="true">
-        <div className="mz-ribbon-track">
-          {[0, 1].flatMap((c) => ribbon.map((r, i) => <span key={`${c}${i}`} className="mz-serif">{r}<b>✦</b></span>))}
-        </div>
-      </div>
     </section>
   );
 }

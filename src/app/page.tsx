@@ -4,6 +4,7 @@ import Discover from "@/components/home/Discover";
 import LogoWall from "@/components/home/LogoWall";
 import MapSection from "@/components/home/MapSection";
 import ListSection from "@/components/home/ListSection";
+import ListRibbon from "@/components/home/ListRibbon";
 import { jsonLd, websiteSchema } from "@/lib/site";
 import { getT } from "@/lib/i18n-server";
 import { listBusinesses, usedCategories } from "@/lib/repository";
@@ -26,6 +27,7 @@ export default async function HomePage() {
       <MapSection businesses={businesses} />
       <ListSection />
       <Discover businesses={businesses} />
+      <ListRibbon />
     </>
   );
 }
