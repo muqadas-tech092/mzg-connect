@@ -318,3 +318,13 @@ html[lang=ur] .mz-bs-txt h3{font-size:clamp(54px,10vw,170px);line-height:1.5}
   .mz-bs{height:auto!important}.mz-bs-in{position:relative;height:auto}
   .mz-bs-p{position:relative;visibility:visible;height:78svh}
 }
+
+/* ---- header: shop logos drifting left to right where the MZG mark used to be ---- */
+.mz-strip{position:relative;width:min(44vw,400px);height:40px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);transition:opacity .8s .1s}
+html.mz-opening .mz-strip{opacity:0}
+.mz-strip-track{display:flex;gap:10px;width:max-content;list-style:none;animation:mz-strip 26s linear infinite}
+.mz-strip:hover .mz-strip-track{animation-play-state:paused}
+.mz-strip-track li{flex:none}
+.mz-strip-track a{display:grid;place-items:center;width:36px;height:36px;margin-top:2px;border-radius:9px;background:#fff;padding:4px}
+@keyframes mz-strip{from{transform:translateX(-33.3333%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.mz-strip-track{animation:none}}

@@ -46,7 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-white focus:px-4 focus:py-2">
           {lang === "ur" ? "مواد پر جائیں" : "Skip to content"}
         </a>
-        <SiteHeader count={businesses.length} catCount={catCount} />
+        <SiteHeader count={businesses.length} catCount={catCount} logos={businesses.filter((b) => b.logo).map((b) => ({ slug: b.slug, name: b.name, logo: b.logo as string }))} />
         <main id="main">{children}</main>
         <SiteFooter count={businesses.length} />
         <RevealObserver />

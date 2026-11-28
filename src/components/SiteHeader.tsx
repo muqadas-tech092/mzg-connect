@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
@@ -17,7 +18,9 @@ const NAV: { n: string; key: Key; href: string; meta: "listed" | "cats" | "free"
 const HERO_PATHS = ["/", "/businesses", "/categories", "/list-your-business", "/about", "/contact"];
 const hasHero = (p: string) => HERO_PATHS.includes(p) || p.startsWith("/businesses/") || p.startsWith("/categories/");
 
-export default function SiteHeader({ count, catCount }: { count: number; catCount: number }) {
+export interface HeaderLogo { slug: string; name: string; logo: string }
+
+export default function SiteHeader({ count, catCount, logos }: { count: number; catCount: number; logos: HeaderLogo[] }) {
   const { lang, t } = useT();
   const pathname = usePathname();
   const router = useRouter();
@@ -61,14 +64,23 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
   return (
     <>
       <header className={`mz-head ${solid ? "solid" : ""}`}>
-        <Link className="mz-brand" href="/" dir="ltr">
-          <b>MZG</b>
-          <span className="mz-mono">
-            MZG Connect
-            <br />
-            <span style={{ opacity: 0.6 }}>{t("mz.brand.sub")}</span>
-          </span>
-        </Link>
+        {logos.length > 0 ? (
+          <div className="mz-strip" dir="ltr" aria-label={t("mz.wall.chap")}>
+            <ul className="mz-strip-track">
+              {[0, 1, 2].flatMap((c) =>
+                logos.map((l) => (
+                  <li key={c + l.slug} aria-hidden={c > 0 || undefined}>
+                    <Link href={`/businesses/${l.slug}`} aria-label={l.name} title={l.name} tabIndex={c > 0 ? -1 : undefined}>
+                      <Image src={l.logo} alt="" width={32} height={32} style={{ objectFit: "contain", width: "auto", height: "auto", maxWidth: "100%", maxHeight: "100%" }} />
+                    </Link>
+                  </li>
+                )),
+              )}
+            </ul>
+          </div>
+        ) : (
+          <Link className="mz-brand" href="/" dir="ltr"><b>MZG</b></Link>
+        )}
         <div className="mz-pills">
           <Link className="mz-pill mz-hide-m" href="/businesses">{t("mz.search")}</Link>
           <button type="button" className="mz-pill" onClick={toggleLang} disabled={pending} lang={lang === "ur" ? "en" : "ur"} aria-label={t("lang.switchLabel")}>
@@ -82,7 +94,7 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
 
       <nav id="mz-menu" className={`mz-menu ${open ? "open" : ""}`} aria-label="Main menu" aria-hidden={!open} inert={!open || undefined}>
         <div className="mz-menu-top">
-          <span className="mz-mono" dir="ltr">MZG Connect</span>
+          <Link className="mz-mono" href="/" dir="ltr" onClick={() => setOpen(false)}>MZG Connect</Link>
           <button ref={closeRef} type="button" className="mz-pill" onClick={() => { setOpen(false); openRef.current?.focus(); }}>{t("mz.close")}</button>
         </div>
         <ol>
