@@ -265,3 +265,25 @@ html[lang=ur] .mz-clock,html[lang=ur] .mz-steps .mz-n{direction:ltr}
 .mz-wall a:hover,.mz-wall a:focus-visible{transform:translateY(-4px);box-shadow:0 14px 34px rgba(20,17,15,.18)}
 .mz-wall .mz-lg{position:relative;width:100%;height:84px}
 .mz-wall .mz-nm{text-align:center;font-size:13px;line-height:1.25}
+
+/* ---- opening sequence (once per session, home page) ---- */
+.mz-pre{display:none}
+html.mz-opening{overflow:hidden}
+html.mz-opening .mz-pre{display:block;position:fixed;inset:0;z-index:300;color:var(--paper);overflow:hidden}
+.mz-pre-shut{position:absolute;top:0;bottom:0;width:50.3%;background:var(--ink2);transition:transform 1.05s cubic-bezier(.65,0,.35,1)}
+.mz-pre-shut::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(239,232,218,.05) 0 2px,transparent 2px 26px)}
+.mz-pre-l{left:0}.mz-pre-r{right:0}
+.mz-pre.go .mz-pre-l{transform:translateX(-101%)}.mz-pre.go .mz-pre-r{transform:translateX(101%)}
+.mz-pre-cap{position:absolute;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;gap:20px;opacity:0;animation:mz-pre-fade .8s .25s var(--ez) forwards;transition:opacity .5s}
+.mz-pre-cap em{font-style:normal;color:#8f877b}
+.mz-pre-t{top:22px}.mz-pre-b{bottom:22px;align-items:flex-end}
+.mz-pre-r2{text-align:right}
+.mz-pre.go .mz-pre-cap{animation:none;opacity:0}
+.mz-pre-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-dela),sans-serif;font-size:clamp(96px,26vw,420px);line-height:1;letter-spacing:-.02em;transition:opacity .45s,transform 1s var(--ez)}
+.mz-pre-wm span{display:inline-block;transform:translateY(115%);animation:mz-pre-rise .95s calc(.15s + var(--i) * .12s) var(--ez) forwards}
+.mz-pre-wm{clip-path:inset(0)}
+.mz-pre.go .mz-pre-wm{opacity:0;transform:scale(1.08)}
+@keyframes mz-pre-rise{to{transform:none}}
+@keyframes mz-pre-fade{to{opacity:1}}
+@media (max-width:640px){.mz-pre-t span:nth-child(2){display:none}}
+@media (prefers-reduced-motion:reduce){html.mz-opening .mz-pre{display:none}html.mz-opening{overflow:auto}}

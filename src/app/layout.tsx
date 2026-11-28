@@ -5,6 +5,8 @@ import "./mz.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import RevealObserver from "@/components/RevealObserver";
+import Preloader from "@/components/Preloader";
+import Effects from "@/components/Effects";
 import { LangProvider } from "@/components/LangProvider";
 import { getT } from "@/lib/i18n-server";
 import { SITE_NAME, siteUrl } from "@/lib/site";
@@ -27,14 +29,19 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#14110F", width: "device-width", initialScale: 1 };
 
+// Marks <html> for the once-per-session opening (home page, first visit, motion allowed).
+const PRE_SCRIPT = `try{if(location.pathname==="/"&&!sessionStorage.getItem("mzg_pre")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var h=document.documentElement;h.classList.add("mz-opening");sessionStorage.setItem("mzg_pre","1");setTimeout(function(){h.classList.remove("mz-opening")},6000)}}catch(e){}`;
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { lang, t, dir } = await getT();
   const businesses = await listBusinesses();
   const catCount = usedCategories(businesses).length;
   return (
-    <html lang={lang} dir={dir} className={`${instrument.variable} ${inter.variable} ${geist.variable} ${dela.variable} ${urdu.variable}`}>
+    <html lang={lang} dir={dir} suppressHydrationWarning className={`${instrument.variable} ${inter.variable} ${geist.variable} ${dela.variable} ${urdu.variable}`}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: PRE_SCRIPT }} />
         <LangProvider lang={lang}>
+        <Preloader count={businesses.length} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-white focus:px-4 focus:py-2">
           {lang === "ur" ? "مواد پر جائیں" : "Skip to content"}
         </a>
@@ -42,6 +49,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="main">{children}</main>
         <SiteFooter count={businesses.length} />
         <RevealObserver />
+        <Effects />
         </LangProvider>
       </body>
     </html>

@@ -32,7 +32,7 @@ export default async function SiteFooter({ count }: { count: number }) {
         </div>
         <div>
           <div className="mz-dim">{t("mz.f.now")}</div>
-          <p>{t("mz.f.listed", { n: count })}<br />{t("mz.f.verified", { n: 0 })}<br />{t("mz.f.welcome")}</p>
+          <p className="mz-cnt">{t("mz.f.listed", { n: count })}<br />{t("mz.f.verified", { n: 0 })}<br />{t("mz.f.welcome")}</p>
         </div>
       </div>
       <div className="mz-mark2" aria-hidden="true" dir="ltr">MZG</div>
