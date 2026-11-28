@@ -170,7 +170,7 @@ html[lang=ur] .mz-serif,.mz-ur{font-family:var(--font-urdu),serif;line-height:2.
 
 
 .mz-list{padding:0 var(--pad) 120px}
-.mz-list h2{font-size:clamp(52px,8.6vw,140px);margin:64px 0 40px;max-width:12ch}
+.mz-list h2{font-size:clamp(46px,7vw,112px);margin:64px 0 24px;max-width:13ch}
 .mz-steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-d);margin:50px 0}
 .mz-steps div{padding:26px 24px 30px 0;border-right:1px solid var(--line-d)}
 .mz-steps div:last-child{border:0}
@@ -425,3 +425,33 @@ html[lang=ur] .mz-day-how{line-height:2;font-size:14px}
 #map .mz-rail{background:rgba(239,232,218,.92);border-color:var(--line);box-shadow:0 14px 40px rgba(20,17,15,.16);color:var(--ink)}
 #map .mz-rail a{border-color:var(--line)}
 #map .mz-rail .mz-dim{color:var(--muted)}
+
+/* ---- list your shop: plain words, WhatsApp first, a preview of what the listing looks like ---- */
+.mz-list-top{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,80px);align-items:center}
+.mz-list-lead{font-size:clamp(18px,1.5vw,22px);color:#d6cdbb;max-width:34em;line-height:1.5}
+.mz-list-perks{list-style:none;margin:26px 0 8px;display:grid;gap:12px}
+.mz-list-perks li{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.35}
+.mz-list-perks i{flex:none;display:grid;place-items:center;width:26px;height:26px;margin-top:1px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-size:14px}
+.mz-list-wa{font-size:13px;padding:16px 26px}
+.mz-list-demo{margin:0;justify-self:center;width:min(360px,100%);transform:rotate(2.5deg);animation:mz-list-float 6s ease-in-out infinite}
+.mz-list-demo figcaption{margin-bottom:12px;color:#a69d8c;text-align:center}
+.mz-list-card{background:#fff;color:var(--ink);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 70px rgba(0,0,0,.5);outline:2px dashed rgba(194,87,26,.55);outline-offset:8px}
+.mz-list-card-logo{height:150px;border-radius:16px;background:repeating-linear-gradient(45deg,#f3eee3 0 10px,#ece5d6 10px 20px);display:grid;place-items:center;color:var(--muted);font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.mz-list-card-name{font-size:34px;line-height:1}
+.mz-list-card-meta{color:var(--muted)}
+.mz-list-card-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.mz-list-fake{font:400 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--ink);border-radius:99px;padding:10px 16px}
+.mz-list-fake.p{background:#25a35a;border-color:#25a35a;color:#fff}
+@keyframes mz-list-float{50%{transform:rotate(1deg) translateY(-10px)}}
+.mz-list-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:clamp(40px,6vw,80px) 0 0}
+.mz-list-steps li{position:relative;border:1px solid var(--line-d);border-radius:20px;padding:24px 22px 26px;display:flex;flex-direction:column;gap:8px;transition:background .4s,transform .5s var(--ez)}
+.mz-list-steps li:hover{background:rgba(239,232,218,.06);transform:translateY(-4px)}
+.mz-list-steps li:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);z-index:2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);border:1px solid var(--line-d);color:var(--paper);font-size:14px}
+.mz-list-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--saffron);color:#fff;font-size:22px;margin-bottom:6px}
+.mz-list-steps h3{font-size:clamp(26px,2.4vw,34px);line-height:1.05}
+.mz-list-steps p{color:#cfc6b4;font-size:16px;line-height:1.5}
+html[dir=rtl] .mz-list-steps li:not(:last-child)::after{right:auto;left:-17px;content:"←"}
+html[lang=ur] .mz-list h2{line-height:1.5}
+html[lang=ur] .mz-list-card-name{line-height:1.7}
+@media (max-width:900px){.mz-list-top{grid-template-columns:1fr}.mz-list-steps{grid-template-columns:1fr}.mz-list-steps li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-17px;transform:translateX(-50%) rotate(90deg)}.mz-list-demo{transform:none;animation:none}}
+@media (prefers-reduced-motion:reduce){.mz-list-demo{animation:none}}
