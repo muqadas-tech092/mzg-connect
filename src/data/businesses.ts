@@ -22,6 +22,7 @@ const base = { logo: null, cover: null, gallery: [], address: null, lat: null, l
 export const SEED_BUSINESSES: Business[] = [
   {
     ...base, logo: "/logos/awami-cloth-house.png", id: "awami-cloth-house", slug: "awami-cloth-house", name: "Awami Cloth House", category: "fashion-clothing",
+    openingHours: [{ day: "Daily", hours: "8:00 AM – 10:00 PM" }],
     cover: "/images/shops/awami-cloth-house/storefront.jpg",
     gallery: ["/images/shops/awami-cloth-house/inside-owner.jpg", "/images/shops/awami-cloth-house/shelves-1.jpg", "/images/shops/awami-cloth-house/shelves-2.jpg"],
     shortIntro: "Men & women eastern wear and fabrics.", description: "Awami Cloth House is a clothing brand in Muzaffargarh.",
