@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: SITE_NAME, description: "Your City. Your Businesses. One Connection." },
 };
 
-export const viewport: Viewport = { themeColor: "#14110F", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#14110F", width: "device-width", initialScale: 1, interactiveWidget: "resizes-content" };
 
 // Marks <html> for the once-per-session opening (home page, first visit, motion allowed).
 const PRE_SCRIPT = `try{if(location.pathname==="/"&&!sessionStorage.getItem("mzg_pre")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var h=document.documentElement;h.classList.add("mz-opening");sessionStorage.setItem("mzg_pre","1");setTimeout(function(){h.classList.remove("mz-opening")},6000)}}catch(e){}`;

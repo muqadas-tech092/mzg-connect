@@ -2,6 +2,7 @@ import { CATEGORIES } from "@/data/businesses";
 import { AREAS, inArea } from "@/lib/areas";
 import { enquiryMessage, whatsappLink } from "@/lib/whatsapp";
 import { welcome } from "@/lib/assistant-text";
+import { shopImage } from "@/lib/shop-images";
 import type { AssistLang } from "@/lib/assistant-text";
 import type { Business, CategoryId } from "@/lib/types";
 
@@ -24,6 +25,10 @@ export interface AssistCard {
   category: string;
   address: string | null;
   logo: string | null;
+  /** Cover photo, first gallery photo, or the illustrative shop photo. */
+  image: string | null;
+  /** True only when the record itself says the shop is verified. */
+  verified: boolean;
   profileUrl: string;
   whatsappUrl: string | null;
   distanceKm?: number;
@@ -77,6 +82,9 @@ const NEAR_WORDS = ["near", "nearby", "nearest", "closest", "around me", "qareeb
 const GREET_WORDS = ["hi", "hello", "hey", "salam", "salaam", "assalam", "assalamualaikum", "aoa", "السلام", "سلام", "ہیلو"];
 const THANKS_WORDS = ["thanks", "thank", "shukria", "shukriya", "jazak", "شکریہ", "شکرِیہ"];
 const LIST_WORDS = ["list my", "add my", "register my", "apni dukaan", "apni dukan", "apna business", "shamil", "اپنی دکان", "اپنا کاروبار", "شامل"];
+const OFFER_WORDS = ["offer", "offers", "discount", "discounts", "sale", "deal", "deals", "promotion", "promotions", "چھوٹ", "آفر", "آفرز", "سیل", "رعایت", "ڈسکاؤنٹ"];
+const SERVICE_WORDS = ["services", "service", "khidmat", "khidmaat", "khidmaten", "خدمات", "خدمت"];
+const SERVICE_CATS: CategoryId[] = ["professional-services", "beauty-personal-care", "healthcare"];
 const ANY_WORDS = ["any", "anywhere", "koi bhi", "kahin bhi", "all", "sab", "کوئی بھی", "سب"];
 
 const ROMAN_MARKERS = ["mujhe", "chahiye", "chahiya", "batao", "bataiye", "kahan", "kahaan", "hai", "hain", "mein", "men", "ka", "ke", "ki", "kya", "dukaan", "dukaanein", "dukan", "qareeb", "karwani", "karwana", "kapray", "kapre", "aap", "kaise", "milta", "milti", "yeh", "ye", "is", "iska", "iski", "wahan", "dikhao", "dikha", "mere", "meri", "main", "hoon", "bartan", "jute", "jootay", "nazdeek", "shukria", "bhai", "acha", "theek"];
@@ -125,6 +133,8 @@ function toCard(b: Business, lang: AssistLang, distanceKm?: number): AssistCard 
     category: categoryLabel(b.category),
     address: b.address ?? null,
     logo: b.logo ?? null,
+    image: b.cover || b.gallery[0] || shopImage(b.slug) || null,
+    verified: b.verified === true,
     profileUrl: `/businesses/${b.slug}`,
     whatsappUrl: whatsappLink(b.whatsapp, enquiryMessage(lang === "ur" ? "ur" : "en", b)),
     ...(distanceKm !== undefined ? { distanceKm: Math.round(distanceKm * 10) / 10 } : {}),
@@ -243,6 +253,17 @@ export function answer(input: AssistInput, businesses: Business[]): AssistOutput
     return out(L(lang, "Listing your shop is free. Use the \"List your shop\" button at the top of the page, or send the details on WhatsApp.", "Apni dukaan lagana bilkul muft hai. Page ke upar \"List your shop\" ka button dabayein, ya WhatsApp par tafseel bhej dein.", "اپنی دکان لگانا بالکل مفت ہے۔ صفحے کے اوپر \"اپنی دکان شامل کریں\" کا بٹن دبائیں، یا واٹس ایپ پر تفصیل بھیج دیں۔"));
   }
   if (anyWord(text, GREET_WORDS) && !topic && !area) return out(welcome(lang));
+
+  // special offers: only the shops themselves can post these, and none has yet
+  if (anyWord(text, OFFER_WORDS) && !topic) {
+    return out(L(lang, "No shop has posted a special offer on MZG Connect yet, so I will not make one up. You can ask any shop about discounts directly on WhatsApp.", "Abhi kisi dukaan ne MZG Connect par koi special offer nahi lagayi, is liye main koi offer nahi banata. Discount ke baare mein aap kisi bhi dukaan se seedha WhatsApp par pooch sakte hain.", "ابھی کسی دکان نے MZG Connect پر کوئی خصوصی آفر نہیں لگائی، اس لیے میں کوئی آفر نہیں بناتا۔ ڈسکاؤنٹ کے بارے میں آپ کسی بھی دکان سے سیدھا واٹس ایپ پر پوچھ سکتے ہیں۔"));
+  }
+  // local services (salons, cleaners, studios, clinics)
+  if (anyWord(text, SERVICE_WORDS) && !topic && !detectArea(text)) {
+    const pool = businesses.filter((b) => SERVICE_CATS.includes(b.category));
+    if (!pool.length) return out(L(lang, "No local services are listed yet.", "Abhi koi local service listed nahi.", "ابھی کوئی مقامی خدمت درج نہیں۔"));
+    return out(L(lang, `${pool.length} local services are listed in Muzaffargarh. Prices come from each shop, so ask on WhatsApp.`, `Muzaffargarh mein ${pool.length} local services listed hain. Qeemat dukaan khud batati hai, WhatsApp par poochein.`, `مظفرگڑھ میں ${pool.length} مقامی خدمات درج ہیں۔ قیمت دکان خود بتاتی ہے، واٹس ایپ پر پوچھیں۔`), pool.slice(0, 4).map((b) => toCard(b, lang)));
+  }
 
   const wantsNear = anyWord(text, NEAR_WORDS);
   const picked = detectTopic(text) ?? (prev.topic ? TOPICS.find((t) => t.id === prev.topic) : undefined);

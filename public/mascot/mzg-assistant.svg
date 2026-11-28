@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="MZG Assistant">
+  <defs>
+    <filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#ECE4D2"/></linearGradient>
+  </defs>
+  <!-- antenna -->
+  <line x1="60" y1="16" x2="60" y2="7" stroke="#2F6B4F" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="60" cy="6" r="4.5" fill="#6FD08C"/>
+  <!-- speech-bubble body with tail -->
+  <path d="M44 20h32c20 0 34 14 34 34v6c0 20-14 34-34 34H56L34 112l4-18C22 90 10 77 10 60v-6c0-20 14-34 34-34z" fill="url(#b)" stroke="#D9CFB9" stroke-width="2"/>
+  <!-- ear pods -->
+  <rect x="3" y="48" width="9" height="20" rx="4.5" fill="#2F6B4F"/>
+  <rect x="108" y="48" width="9" height="20" rx="4.5" fill="#2F6B4F"/>
+  <!-- face screen -->
+  <rect x="21" y="30" width="78" height="54" rx="26" fill="#0F2A2E"/>
+  <!-- glowing eyes -->
+  <ellipse cx="45" cy="55" rx="8" ry="10" fill="#4FC3FF" filter="url(#g)" opacity=".85"/>
+  <ellipse cx="75" cy="55" rx="8" ry="10" fill="#4FC3FF" filter="url(#g)" opacity=".85"/>
+  <ellipse cx="45" cy="55" rx="6.2" ry="8.2" fill="#8FDBFF"/>
+  <ellipse cx="75" cy="55" rx="6.2" ry="8.2" fill="#8FDBFF"/>
+  <circle cx="43" cy="51.5" r="2.1" fill="#fff"/>
+  <circle cx="73" cy="51.5" r="2.1" fill="#fff"/>
+  <!-- smile -->
+  <path d="M49 69q11 9 22 0" fill="none" stroke="#8FDBFF" stroke-width="3.6" stroke-linecap="round"/>
+</svg>

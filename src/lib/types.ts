@@ -43,6 +43,8 @@ export interface Business {
   gallery: string[];
   /** True when the gallery holds free stock photos rather than photos of this shop. Shown as "Illustrative photos". */
   galleryIsStock?: boolean;
+  /** Set only after the shop has really been checked (phone call or visit). Nothing is shown as verified otherwise. */
+  verified?: boolean;
   address?: string | null;
   /** Google Maps share link supplied by the owner. Used for "Open in Google Maps" until coordinates are verified. */
   mapUrl?: string | null;
