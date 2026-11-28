@@ -2,10 +2,10 @@ import type { Key } from "@/lib/i18n";
 import type { Business } from "@/lib/types";
 
 /** Bazaars / areas of Muzaffargarh. `match` is compared with the shop's stated address; nothing is guessed. */
-export const AREAS: { id: string; key: Key; noteKey?: Key; match: string }[] = [
-  { id: "main-bazar", key: "mz.area.main", noteKey: "mz.area.noteMain", match: "main bazar" },
-  { id: "andron-bazar", key: "mz.area.andron", noteKey: "mz.area.noteAndron", match: "andron" },
-  { id: "dubai-plaza", key: "mz.area.dubai", match: "dubai plaza" },
+export const AREAS: { id: string; key: Key; noteKey?: Key; match: string; image: string; pos?: string }[] = [
+  { id: "main-bazar", key: "mz.area.main", noteKey: "mz.area.noteMain", match: "main bazar", image: "/images/bazaar/awning-street.jpg" },
+  { id: "andron-bazar", key: "mz.area.andron", noteKey: "mz.area.noteAndron", match: "andron", image: "/images/bazaar/signs-lane.jpg", pos: "center 35%" },
+  { id: "dubai-plaza", key: "mz.area.dubai", match: "dubai plaza", image: "/images/bazaar/jewellers-signs.jpg", pos: "center 30%" },
 ];
 
 export function inArea(b: Business, areaId: string): boolean {

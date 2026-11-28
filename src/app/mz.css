@@ -299,3 +299,17 @@ html[dir=rtl] .mz-prog{transform-origin:100% 50%}
 .mz-cur span{position:absolute;left:-14px;top:-14px;width:28px;height:28px;display:grid;place-items:center;font-size:13px;color:var(--ink);opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s var(--ez)}
 .mz-cur.view span{opacity:1;transform:scale(1.4)}
 @media (pointer:coarse){.mz-cur{display:none}}
+
+/* ---- bazaar rows: cursor-following photo pop-up (mouse) / inline pop-in photo (touch) ---- */
+.mz-rows{position:relative}
+.mz-row{position:relative}
+.mz-rowimg{display:none;grid-column:1/-1;position:relative;aspect-ratio:16/9;margin-top:6px;border-radius:14px;overflow:hidden}
+@media (hover:none),(pointer:coarse){.mz-rowimg{display:block}.mz-pop{display:none}}
+.mz-pop{position:fixed;left:0;top:0;width:min(300px,26vw);aspect-ratio:4/5;z-index:80;pointer-events:none;will-change:transform}
+.mz-pop-in{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:var(--ink2);box-shadow:0 24px 60px rgba(0,0,0,.35);opacity:0;transform:scale(.55) translateY(30px);clip-path:inset(18% 18% 18% 18% round 16px);transition:opacity .35s var(--ez),transform .7s var(--ez),clip-path .7s var(--ez)}
+.mz-pop.on .mz-pop-in{opacity:1;transform:none;clip-path:inset(0 round 16px)}
+.mz-pop-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.18);transition:opacity .45s var(--ez),transform 1s var(--ez)}
+.mz-pop-in img.cur{opacity:1;transform:scale(1)}
+.mz-pop-tag{position:absolute;left:12px;bottom:12px;background:rgba(20,17,15,.78);color:var(--paper);padding:6px 10px;border-radius:99px;z-index:2}
+html[dir=rtl] .mz-pop-tag{left:auto;right:12px}
+@media (prefers-reduced-motion:reduce){.mz-pop-in,.mz-pop-in img{transition:none}}
