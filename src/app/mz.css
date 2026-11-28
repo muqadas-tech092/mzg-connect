@@ -455,3 +455,62 @@ html[lang=ur] .mz-list h2{line-height:1.5}
 html[lang=ur] .mz-list-card-name{line-height:1.7}
 @media (max-width:900px){.mz-list-top{grid-template-columns:1fr}.mz-list-steps{grid-template-columns:1fr}.mz-list-steps li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-17px;transform:translateX(-50%) rotate(90deg)}.mz-list-demo{transform:none;animation:none}}
 @media (prefers-reduced-motion:reduce){.mz-list-demo{animation:none}}
+
+/* ---- list your shop: festive saffron theme, bunting, live builder, ribbon ---- */
+section.mz-list-fest{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 85% 8%,#e0782f 0,transparent 60%),linear-gradient(180deg,#c2571a 0,#b24d14 100%);color:var(--paper);padding:0 var(--pad) 0}
+.mz-list-fest .mz-chap{color:var(--paper)}
+.mz-list-fest h2{color:#fff;margin-top:96px}
+.mz-list-fest .mz-list-em{color:var(--ink)}
+.mz-list-fest .mz-list-lead{color:#fff1e3}
+.mz-bunt{position:absolute;top:0;left:0;right:0;height:84px;display:flex;justify-content:space-between;padding:0 2vw;pointer-events:none;z-index:1}
+.mz-bunt::before{content:"";position:absolute;left:-2%;right:-2%;top:-26px;height:56px;border-bottom:2px solid rgba(20,17,15,.55);border-radius:0 0 50% 50%/0 0 100% 100%}
+.mz-bunt i{position:relative;top:10px;width:0;height:0;border-left:clamp(12px,1.7vw,24px) solid transparent;border-right:clamp(12px,1.7vw,24px) solid transparent;border-top:clamp(28px,3.6vw,50px) solid var(--c);transform-origin:50% 0;animation:mz-swing 3.4s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.mz-bunt i:nth-child(3n){top:22px}.mz-bunt i:nth-child(3n+1){top:2px}
+@keyframes mz-swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.mz-list-pills{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 34px}
+.mz-list-pills li{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:9px 16px 9px 10px;font-size:16px;backdrop-filter:blur(4px)}
+.mz-list-pills i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#2F6B4F;font-style:normal;font-size:13px;font-weight:700}
+.mz-lb{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;background:rgba(20,17,15,.88);color:var(--paper);border-radius:30px;padding:clamp(22px,4vw,48px);box-shadow:0 30px 80px rgba(60,20,0,.45)}
+.mz-lb-try{color:#f3c9a6;margin-bottom:16px;line-height:1.5}
+.mz-lb-form label{display:block;margin-bottom:14px}
+.mz-lb-form label>span{display:block;margin-bottom:6px;color:#a69d8c}
+.mz-lb-form input,.mz-lb-form select{width:100%;font:400 17px var(--sans);padding:14px 16px;border-radius:14px;border:1.5px solid rgba(239,232,218,.3);background:rgba(255,255,255,.07);color:var(--paper);outline:none;transition:border-color .3s,background .3s}
+.mz-lb-form select option{color:#14110F}
+.mz-lb-form input::placeholder{color:#7d7568}
+.mz-lb-form input:focus,.mz-lb-form select:focus{border-color:#ffb27a;background:rgba(255,255,255,.12)}
+.mz-lb-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mz-lb-wa{position:relative;background:#25a35a;border-color:#25a35a;color:#fff;font-size:13px;padding:16px 24px}
+.mz-lb-wa:hover{background:#2cbd68;border-color:#2cbd68;color:#fff}
+.mz-lb-form-btn{border-color:var(--paper);color:var(--paper)}
+.mz-lb-form-btn:hover{background:var(--paper);color:var(--ink)}
+.mz-lb-note{margin-top:16px;color:#a69d8c}
+.mz-lb-burst{position:absolute;left:50%;top:50%;pointer-events:none}
+.mz-lb-burst i{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffd27a;animation:mz-burst .8s ease-out forwards}
+.mz-lb-burst i:nth-child(odd){background:#fff}
+@keyframes mz-burst{from{transform:rotate(var(--a)) translateX(0);opacity:1}to{transform:rotate(var(--a)) translateX(70px);opacity:0}}
+.mz-lb-demo{margin:0;justify-self:center;width:min(360px,100%);transform:rotate(2deg)}
+.mz-lb-demo figcaption{margin-bottom:12px;color:#a69d8c;text-align:center}
+.mz-lb .mz-list-card{position:relative;transition:outline-color .4s,transform .5s var(--ez)}
+.mz-lb .mz-list-card.live{outline-color:#25a35a;outline-style:solid;transform:scale(1.02)}
+.mz-lb .mz-list-card-name,.mz-lb .mz-list-card-meta{animation:mz-fade .45s var(--ez)}
+.mz-lb-ini{font-family:var(--serif);font-weight:400;font-size:72px;letter-spacing:-.02em;color:var(--saffron);animation:mz-popin .55s var(--ez)}
+.mz-lb .mz-list-card-logo{background:linear-gradient(135deg,#fff3e6,#ffe2c6)}
+.mz-lb .mz-list-card:not(.live) .mz-list-card-logo{background:repeating-linear-gradient(45deg,#f3eee3 0 10px,#ece5d6 10px 20px)}
+@keyframes mz-popin{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.mz-lb-stamp{position:absolute;right:-12px;top:-14px;background:#25a35a;color:#fff;padding:8px 14px;border-radius:99px;transform:rotate(8deg);box-shadow:0 8px 20px rgba(0,0,0,.3);animation:mz-popin .5s var(--ez)}
+.mz-list-fest .mz-list-steps{margin-top:clamp(40px,6vw,70px)}
+.mz-list-fest .mz-list-steps li{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+.mz-list-fest .mz-list-steps li:hover{background:rgba(255,255,255,.2)}
+.mz-list-fest .mz-list-steps li:not(:last-child)::after{background:#fff;color:#b24d14;border-color:#fff}
+.mz-list-fest .mz-list-steps p{color:#fff1e3}
+.mz-list-fest .mz-list-ic{background:var(--ink);color:#fff}
+.mz-list-sn{color:#ffd9bd}
+.mz-ribbon{margin:clamp(50px,7vw,90px) calc(var(--pad) * -1) 0;background:var(--ink);color:var(--paper);overflow:hidden;transform:rotate(-1.4deg) scale(1.03);padding:18px 0;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.mz-ribbon-track{display:flex;width:max-content;gap:34px;animation:mz-ribbon 28s linear infinite}
+.mz-ribbon span{font-size:clamp(26px,3.4vw,46px);white-space:nowrap;display:flex;align-items:center;gap:34px}
+.mz-ribbon b{color:var(--saffron);font-weight:400;font-size:.7em}
+@keyframes mz-ribbon{to{transform:translateX(-50%)}}
+html[lang=ur] .mz-list-fest h2{line-height:1.5}
+html[dir=rtl] .mz-lb-stamp{right:auto;left:-12px}
+@media (max-width:900px){.mz-lb{grid-template-columns:1fr}.mz-lb-two{grid-template-columns:1fr}.mz-lb-demo{transform:none}}
+@media (prefers-reduced-motion:reduce){.mz-bunt i,.mz-ribbon-track{animation:none}}
