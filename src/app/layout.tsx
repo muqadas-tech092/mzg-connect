@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter_Tight, Geist_Mono, Dela_Gothic_One, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Newsreader, Source_Sans_3, Dela_Gothic_One, Noto_Nastaliq_Urdu } from "next/font/google";
 import "./globals.css";
 import "./mz.css";
 import SiteHeader from "@/components/SiteHeader";
@@ -14,9 +14,8 @@ import { getT } from "@/lib/i18n-server";
 import { SITE_NAME, siteUrl } from "@/lib/site";
 import { listBusinesses, usedCategories } from "@/lib/repository";
 
-const instrument = Instrument_Serif({ weight: "400", style: ["normal", "italic"], subsets: ["latin"], variable: "--font-instrument", display: "swap" });
-const inter = Inter_Tight({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const geist = Geist_Mono({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const instrument = Newsreader({ style: ["normal", "italic"], subsets: ["latin"], axes: ["opsz"], variable: "--font-instrument", display: "swap" });
+const inter = Source_Sans_3({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const dela = Dela_Gothic_One({ weight: "400", subsets: ["latin"], variable: "--font-dela", display: "swap" });
 const urdu = Noto_Nastaliq_Urdu({ subsets: ["arabic", "latin"], variable: "--font-urdu", display: "swap", preload: false });
 
@@ -39,7 +38,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const businesses = await listBusinesses();
   const catCount = usedCategories(businesses).length;
   return (
-    <html lang={lang} dir={dir} suppressHydrationWarning className={`${instrument.variable} ${inter.variable} ${geist.variable} ${dela.variable} ${urdu.variable}`}>
+    <html lang={lang} dir={dir} suppressHydrationWarning className={`${instrument.variable} ${inter.variable} ${dela.variable} ${urdu.variable}`}>
       <body>
         <script dangerouslySetInnerHTML={{ __html: PRE_SCRIPT }} />
         <LangProvider lang={lang}>

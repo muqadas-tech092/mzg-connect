@@ -802,3 +802,58 @@ html[lang=ur] .mz-bs-chip{font-size:18px}
 .mz-lb-stamp{border-radius:2px}
 .mz-mc,.mz-mc-logo{border-radius:0}
 .mz-list-steps li:not(:last-child)::after{border-radius:0}
+
+/* ===== Typography system: Newsreader (headings, optical-size serif) + Source Sans 3 (text, UI). One scale, sentence-case controls, uppercase only for small eyebrows ===== */
+:root{
+  --mono:var(--sans);
+  --serif:var(--font-instrument),"Iowan Old Style",Georgia,serif;
+  --sans:var(--font-inter),system-ui,sans-serif;
+  --fs-hero:clamp(40px,5.8vw,92px);   /* page hero */
+  --fs-h2:clamp(32px,4.8vw,76px);     /* section headings */
+  --fs-h3:clamp(24px,2.6vw,38px);     /* sub-headings, list rows */
+  --fs-card:clamp(22px,1.9vw,28px);   /* card titles */
+  --fs-lead:clamp(18px,1.5vw,21px);   /* intro paragraphs */
+  --fs-body:17px;                     /* paragraphs */
+  --fs-ui:15px;                       /* nav, buttons */
+  --fs-label:13px;                    /* eyebrows, meta */
+  --lh-head:1.04; --lh-body:1.65;
+}
+body{font-family:var(--sans);font-size:var(--fs-body);line-height:var(--lh-body);font-optical-sizing:auto;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+p{max-width:64ch;text-wrap:pretty}
+h1,h2,h3,h4,.mz-serif{font-family:var(--serif);font-weight:400;letter-spacing:-.012em;line-height:var(--lh-head);text-wrap:balance;font-optical-sizing:auto}
+.mz-serif em,h1 em,h2 em{font-style:italic}
+/* eyebrows and meta: small, uppercase, moderate tracking */
+.mz-mono,.mz-chap,.mz-field span,.mz-search label span,table.mz-spec th,.mz-sw{font-family:var(--sans);font-size:var(--fs-label);font-weight:600;letter-spacing:.08em;line-height:1.4}
+/* controls: sentence case, readable */
+.mz-pill,.mz-btn,.mz-chip,.mz-deck-chips button,.mz-search button,.mz-day-stops button,.mz-list-fake,.mz-bs-chip{font-family:var(--sans);font-size:14.5px;font-weight:600;letter-spacing:.01em;text-transform:none}
+.mz-cta{font:600 14.5px var(--sans);letter-spacing:.01em}
+.mz-hnav a{font:500 15.5px var(--sans);letter-spacing:0}
+.mz-brand>span.mz-wm,.mz-head.compact .mz-brand>span.mz-wm{font:600 16px var(--sans)}
+.mz-card-go{font-size:13px;font-weight:600;letter-spacing:.08em}
+/* heading scale */
+.mz-hero h1{font-size:var(--fs-hero);max-width:13ch;line-height:1.03}
+.mz-hero p{font-size:var(--fs-lead);line-height:1.55}
+.mz-disc h2{font-size:clamp(28px,5.3vw,86px);line-height:1.05}
+.mz-wallH{font-size:clamp(28px,5.3vw,86px);line-height:1.05}
+.mz-catH{font-size:var(--fs-h2)}
+@media (max-width:639px){.mz-disc h2,.mz-wallH{font-size:clamp(32px,9vw,52px)}}
+.mz-cats li .mz-serif{font-size:clamp(32px,4.4vw,68px)}
+.mz-info h3{font-size:clamp(34px,4.2vw,64px)}
+.mz-res .mz-it h3{font-size:clamp(26px,2.8vw,40px)}
+.mz-row .mz-n,.mz-row .mz-big{font-size:clamp(30px,3.6vw,54px)}
+.mz-offer h2{font-size:clamp(30px,3.4vw,52px)}
+.mz-offer li .mz-serif{font-size:var(--fs-h3)}
+.mz-prof-hero h1,.mz-pname{font-size:clamp(44px,7.6vw,120px);line-height:1}
+.mz-card-name{font-size:var(--fs-card);line-height:1.12;letter-spacing:-.008em}
+.mz-menu li a span.mz-serif{font-size:clamp(36px,7vw,80px)}
+.mz-steps .mz-n{font-size:clamp(44px,5vw,64px)}
+.mz-asst-title b{font:400 22px/1.1 var(--serif)}
+/* footer */
+.mz-foot a,.mz-foot li{font-size:15.5px;line-height:1.9}
+.mz-foot h4,.mz-foot h3,.mz-foot .mz-mono{font-size:var(--fs-label);font-weight:600;letter-spacing:.09em}
+/* Urdu keeps Nastaliq metrics */
+html[lang=ur] .mz-mono,html[lang=ur] .mz-pill,html[lang=ur] .mz-btn,html[lang=ur] .mz-chip,html[lang=ur] .mz-deck-chips button{letter-spacing:0}
+.mz-foot .mz-cols{font-size:15.5px;font-weight:400;letter-spacing:0;text-transform:none}
+.mz-foot .mz-cols a{font-weight:400;letter-spacing:0;text-transform:none;line-height:1.95}
+.mz-foot .mz-cols .mz-dim{font-size:var(--fs-label);font-weight:600;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+.mz-foot .mz-bar{font-size:14px;font-weight:400;letter-spacing:0;text-transform:none}
