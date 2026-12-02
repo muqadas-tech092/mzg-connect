@@ -906,3 +906,9 @@ html[dir=rtl] .mz-lbx-nav{transform:translateY(-50%) scaleX(-1)}
   .mz-hero>.mz-hero-frame{display:block;position:absolute;z-index:1;right:calc(var(--pad) + 10px);top:112px;bottom:132px;width:min(26vw,380px);margin:0;border:1px solid rgba(239,232,218,.55);outline:1px solid rgba(176,138,75,.7);outline-offset:10px;overflow:hidden;background:var(--ink2)}
   .mz-hero>.mz-hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,.18),transparent 35%,rgba(12,10,9,.35))}
 }
+@media (min-width:900px){
+  /* framed photo as a mounted print: paper mat, slight tilt, warm grade to match the palette */
+  .mz-hero>.mz-hero-frame{border:0;outline:0;background:var(--paper);padding:12px 12px 34px;transform:rotate(2.2deg);box-shadow:0 26px 60px rgba(0,0,0,.5);overflow:visible}
+  .mz-hero>.mz-hero-frame img{position:absolute!important;inset:12px 12px 34px 12px!important;width:calc(100% - 24px)!important;height:calc(100% - 46px)!important;filter:sepia(.22) saturate(.92) contrast(1.06) brightness(1.04)}
+  .mz-hero>.mz-hero-frame::after{inset:12px 12px 34px;background:linear-gradient(180deg,rgba(185,81,23,.12),transparent 40%,rgba(12,10,9,.28))}
+}
