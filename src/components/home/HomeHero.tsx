@@ -16,6 +16,20 @@ export default function HomeHero({ shots, count, categories, counts, label, logo
   return (
     <section className="mz-hero" id="top" data-badge={count} data-label={label}>
       <div className="mz-bg" aria-hidden="true" />
+      <div className="mz-hero-bottom">
+        <div className="mz-ribbon mz-ribbon-hero" dir="ltr">
+          <div className="mz-ribbon-track">
+            {[0, 1].flatMap((c) =>
+              logos.map((l) => (
+                <span key={c + l.slug} className="mz-serif" aria-hidden={c > 0 || undefined}>
+                  <Link href={`/businesses/${l.slug}`} tabIndex={c > 0 ? -1 : undefined}>{l.name}</Link>
+                  <b>✦</b>
+                </span>
+              )),
+            )}
+          </div>
+        </div>
+      </div>
       <ul className="mz-hero-mosaic" aria-label={t("hero.listed")}>
         {shots.map((x, i) => {
           const cat = categories.find((c) => c.id === x.cat);
@@ -44,20 +58,6 @@ export default function HomeHero({ shots, count, categories, counts, label, logo
             <Link key={c.id} className="mz-chip" href={`/categories/${c.id}`}>{localizeCategory(c, lang).label}<b>{counts[c.id] ?? 0}</b></Link>
           ))}
           <Link className="mz-chip mz-chip-all" href="/businesses">{t("hero.all")} →</Link>
-        </div>
-      </div>
-      <div className="mz-hero-bottom">
-        <div className="mz-ribbon mz-ribbon-hero" dir="ltr">
-          <div className="mz-ribbon-track">
-            {[0, 1].flatMap((c) =>
-              logos.map((l) => (
-                <span key={c + l.slug} className="mz-serif" aria-hidden={c > 0 || undefined}>
-                  <Link href={`/businesses/${l.slug}`} tabIndex={c > 0 ? -1 : undefined}>{l.name}</Link>
-                  <b>✦</b>
-                </span>
-              )),
-            )}
-          </div>
         </div>
       </div>
     </section>

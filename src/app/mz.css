@@ -1140,3 +1140,18 @@ section.mz-list-fest{padding-bottom:48px}
   .mz-hm-cap i{font:600 11px var(--sans);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#a99f8b}
 }
 @media (max-width:600px){.mz-hsearch input{font-size:15.5px;padding:0 14px}.mz-hsearch button{padding:0 20px}}
+
+/* ticker moved above the header: cream band at the very top of the home page */
+.mz-hero>.mz-hero-bottom{position:absolute;top:0;left:0;right:0;order:0;z-index:2;padding:0;width:auto}
+.mz-hero>.mz-hero-bottom .mz-ribbon-hero{height:40px;margin:0;border:0;border-bottom:1px solid rgba(20,17,15,.16);background:#EFE8DA;box-shadow:none}
+.mz-ribbon-hero span{font-size:16px;color:#14110F}
+.mz-ribbon-hero span a{padding:0 26px}
+.mz-ribbon-hero a:hover{color:var(--saffron)}
+.mz-ribbon-hero span b{font-size:8px;color:#B95117;opacity:1}
+body:has(.mz-ribbon-hero) .mz-head{top:40px}
+body:has(.mz-ribbon-hero) .mz-head.solid{top:0}
+.mz-head{transition:top .3s var(--ez),transform .5s var(--ez),background .35s}
+.mz-hero{padding-top:132px}
+@media (min-width:1100px){.mz-hero>.mz-hero-mosaic{top:calc(46% + 20px)}}
+@media (min-width:600px) and (max-width:1099px){.mz-hero>.mz-hero-bottom{order:0}}
+@media (max-width:700px){.mz-hero>.mz-hero-bottom .mz-ribbon-hero{height:36px}.mz-ribbon-hero span{font-size:15px}body:has(.mz-ribbon-hero) .mz-head{top:36px}body:has(.mz-ribbon-hero) .mz-head.solid{top:0}.mz-hero{padding-top:118px}}
