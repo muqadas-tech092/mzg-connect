@@ -38,7 +38,7 @@ export default function HomeHero({ count, categories, label, logos }: { count: n
         </div>
       </div>
       <figure className="mz-hero-frame" aria-hidden="true">
-        <Image src="/images/bazaar/awning-street.jpg" alt="" fill sizes="(min-width:900px) 28vw, 0px" style={{ objectFit: "cover", objectPosition: "center 64%" }} />
+        <Image src="/images/bazaar/awning-street.jpg" alt="" fill loading="lazy" sizes="(min-width:900px) 28vw, 0px" style={{ objectFit: "cover", objectPosition: "center 64%" }} />
       </figure>
       <div>
         <p className="mz-mono" style={{ opacity: 0.85 }}>{t("mz.hero.kicker")}</p>

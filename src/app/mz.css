@@ -923,3 +923,17 @@ html[dir=rtl] .mz-lbx-nav{transform:translateY(-50%) scaleX(-1)}
 .mz-hcount{margin-top:10px;font-size:14.5px;color:#e6dcc8}
 .mz-hsearch + .mz-hcount + .mz-chips{margin-top:20px}
 .mz-hero .mz-bg::after{background:linear-gradient(90deg,rgba(12,10,9,.78),rgba(12,10,9,.3) 55%,rgba(12,10,9,.05) 85%),linear-gradient(180deg,rgba(12,10,9,.5),rgba(12,10,9,.08) 40%,rgba(12,10,9,.72))}
+
+/* Contrast fixes (profile action buttons) */
+.mz-btn.p{color:#fff}
+.mz-sticky-act .mz-btn:not(.p){color:var(--paper);border-color:rgba(239,232,218,.7)}
+/* Phones: replace costly live blur with a more solid tint (looks the same, paints much faster) */
+@media (max-width:768px){
+  .mz-hbar,.mz-pills,.mz-rail,.mz-bs-chip,.mz-day-how,.mz-list-pills li,.mz-head.solid,.mz-search{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .mz-hbar{background:rgba(14,12,11,.88)}
+  .mz-pills{background:rgba(12,10,9,.55)}
+  .mz-bs-chip{background:rgba(12,10,9,.7)}
+  .mz-day-how{background:rgba(12,10,9,.78)}
+  .mz-list-pills li{background:rgba(255,255,255,.22)}
+}
+.mz-mapsec .mz-over .mz-btn:not(.p){color:var(--paper);border-color:rgba(239,232,218,.7)}
