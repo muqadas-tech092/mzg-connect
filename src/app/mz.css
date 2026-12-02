@@ -770,3 +770,17 @@ html[lang=ur] .mz-wallH{font-size:clamp(30px,6vw,100px)!important}
 .mz-bs-hint{opacity:1;color:#fff;font-size:14px;text-shadow:0 1px 12px rgba(0,0,0,.9)}
 html[lang=ur] .mz-bs-txt .mz-mono,html[lang=ur] .mz-bs-txt .mz-bs-sub{font-size:19px}
 html[lang=ur] .mz-bs-chip{font-size:18px}
+
+/* ===== Craft pass: ledger-style shop index (hairline grid, square corners, no pill/bubble repetition) ===== */
+.mz-deck-chips button{border-radius:2px;border-color:rgba(20,17,15,.35);padding:8px 14px}
+.mz-deck-chips button:hover,.mz-deck-chips button.on{border-color:var(--ink)}
+.mz-deck-search input{border-radius:2px;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:10px 2px}
+.mz-deck-search input:focus{background:transparent}
+.mz-deck-grid{gap:0;border-top:1px solid rgba(20,17,15,.28);border-left:1px solid rgba(20,17,15,.28)}
+.mz-card{border-radius:0;background:transparent;box-shadow:none;border-right:1px solid rgba(20,17,15,.28);border-bottom:1px solid rgba(20,17,15,.28);padding:18px 20px 20px}
+.mz-card:hover,.mz-card:focus-visible{background:var(--ink);box-shadow:none}
+.mz-card-logo{border-radius:0;background:#fff;padding:10px;margin:6px 0}
+.mz-card-name{font-size:28px;letter-spacing:-.01em}
+.mz-card-go{border-top:1px solid rgba(20,17,15,.28);text-transform:uppercase;letter-spacing:.08em}
+.mz-card-go i{width:auto;height:auto;border-radius:0;background:transparent;color:var(--saffron);font-size:18px}
+.mz-card:hover .mz-card-go i{color:var(--brass)}
