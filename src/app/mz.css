@@ -1222,3 +1222,18 @@ body:has(.mz-hero) .mz-head:not(.solid) .mz-ibtn-menu{background:#14110F;border-
 @media (max-width:599px){.mz-showcase{display:none!important}}
 @media (prefers-reduced-motion:reduce){.mz-sc-slide,.mz-sc-big img{transition:none}}
 @media (min-width:600px) and (max-width:1099px){.mz-hero>.mz-showcase{max-width:620px}.mz-sc-big{aspect-ratio:16/9}}
+
+/* ===== Showcase full size: photo fills the right side of the hero ===== */
+@media (min-width:1100px){
+  .mz-hero>.mz-showcase{display:block;position:absolute;top:116px;right:0;bottom:0;left:auto;width:46vw;margin:0;padding:0;border-radius:0;transform:none;background:#14110F}
+  .mz-hero>.mz-showcase::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48%;background:linear-gradient(0deg,rgba(12,10,9,.88),rgba(12,10,9,0));pointer-events:none;z-index:1}
+  .mz-sc-big{position:absolute;inset:0;aspect-ratio:auto;border:0}
+  .mz-sc-cap,.mz-sc-th{position:absolute;left:28px;right:28px;z-index:2}
+  .mz-sc-cap{bottom:112px}
+  .mz-sc-cap b{font-size:26px}
+  .mz-sc-th{bottom:28px;max-width:400px;gap:12px}
+}
+@media (min-width:600px) and (max-width:1099px){
+  .mz-hero>.mz-showcase{max-width:none;margin-inline:calc(var(--pad) * -1);border-radius:0}
+  .mz-sc-big{aspect-ratio:16/9}
+}
