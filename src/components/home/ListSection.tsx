@@ -9,11 +9,6 @@ export default async function ListSection() {
   const { t } = await getT();
   const digits = (process.env.NEXT_PUBLIC_CONTACT_WHATSAPP ?? "").replace(/\D/g, "");
   const benefits = [t("mz.listsec.b1"), t("mz.listsec.b2"), t("mz.listsec.b3")];
-  const steps = [
-    { icon: "✎", title: t("mz.listsec.s1t"), body: t("mz.listsec.s1") },
-    { icon: "▣", title: t("mz.listsec.s2t"), body: t("mz.listsec.s2") },
-    { icon: "✓", title: t("mz.listsec.s3t"), body: t("mz.listsec.s3") },
-  ];
 
   return (
     <section className="mz-list mz-list-fest" id="list" data-badge="Rs 0" data-label={t("mz.listsec.free")}>
@@ -35,17 +30,6 @@ export default async function ListSection() {
       </ul>
 
       <ListBuilder waNumber={digits || null} />
-
-      <ol className="mz-list-steps">
-        {steps.map((s, i) => (
-          <li key={i} className="mz-rv">
-            <span className="mz-list-ic" aria-hidden="true">{s.icon}</span>
-            <span className="mz-mono mz-list-sn">{`0${i + 1}`}</span>
-            <h3 className="mz-serif">{s.title}</h3>
-            <p>{s.body}</p>
-          </li>
-        ))}
-      </ol>
 
     </section>
   );
