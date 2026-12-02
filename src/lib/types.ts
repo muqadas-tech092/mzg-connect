@@ -29,6 +29,23 @@ export interface OpeningHour {
   hours: string;
 }
 
+/** A product or service with optional detail. Image and price appear only when the owner supplied them. */
+export interface ServiceItem {
+  name: string;
+  description?: string;
+  /** Free text exactly as the owner gave it, e.g. "Rs. 1,500". Never guessed. */
+  price?: string;
+  /** Path under /images/shops/<slug>/services/ */
+  image?: string;
+}
+
+/** A flyer or social media post made for this business. Files live in /images/shops/<slug>/promos/. */
+export interface Promo {
+  src: string;
+  kind: "flyer" | "post";
+  title?: string;
+}
+
 export interface Business {
   id: string;
   name: string;
@@ -59,6 +76,10 @@ export interface Business {
   social: SocialLinks;
   openingHours: OpeningHour[];
   services: string[];
+  /** Richer service cards (image, description, price). Optional; `services` stays the plain list. */
+  serviceItems?: ServiceItem[];
+  /** Flyers and social media posts for this business only. */
+  promos?: Promo[];
   /** True while the record still holds sample text instead of real details. */
   isPlaceholder?: boolean;
 }

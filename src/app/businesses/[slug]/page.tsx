@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SplitText from "@/components/SplitText";
 import ProfileTracker from "@/components/ProfileTracker";
+import { PhotoGrid, PromoGrid } from "@/components/ProfileMedia";
 import { osmEmbedUrl } from "@/components/home/MapSection";
 import { ResultRow } from "@/components/BusinessSearch";
 import { CATEGORIES } from "@/data/businesses";
@@ -78,7 +79,10 @@ export default async function BusinessPage({ params }: Params) {
   if (socials.length) facts.push({ k: t("biz.follow"), v: socials.map(([k, v], i) => (<span key={k}>{i > 0 && " · "}<a href={v} target="_blank" rel="noopener noreferrer">{SOCIAL_LABELS[k] ?? k}</a></span>)) });
 
   // Sections that have real content, numbered in order. Empty ones (no services, no photos) are left out entirely.
-  const sections = ["line", "facts", ...(b.services.length ? ["offer"] : []), ...(b.gallery.length ? ["photos"] : []), "map", ...(similar.length ? ["more"] : [])];
+  const promos = b.promos ?? [];
+  const items = (b.serviceItems ?? []).filter((x) => x.name);
+  const mediaLabels = { close: t("pf.close"), prev: t("pf.prev"), next: t("pf.next"), of: t("pf.of"), open: t("pf.open") };
+  const sections = ["facts", ...(b.services.length || items.length ? ["offer"] : []), ...(b.gallery.length ? ["photos"] : []), ...(promos.length ? ["promos"] : []), "map", ...(similar.length ? ["more"] : [])];
   const no = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
 
   const contactWa = whatsappUrl(process.env.NEXT_PUBLIC_CONTACT_WHATSAPP, `Correction for ${b.name} (${absUrl(`/businesses/${b.slug}`)}): `);
@@ -112,21 +116,18 @@ export default async function BusinessPage({ params }: Params) {
           )}
           <p className="mz-mono">{cat?.label}{b.address ? ` · ${b.address}` : ""}</p>
           <SplitText as="h1" text={b.name} className="mz-pname" dir={/^[ -~]+$/.test(b.name) ? "ltr" : undefined} />
+          {b.shortIntro && <p className="mz-prof-intro">{b.shortIntro}</p>}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 20, flexWrap: "wrap", marginTop: 18 }}>
             <p className="mz-mono mz-status"><i />{b.isPlaceholder ? t("card.sample") : t("mz.status.listed")}</p>
             <div className="mz-btnrow" style={{ margin: 0 }}>
               {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{t("biz.chatWa")}</a>}
+              {!generalWa && <span className="mz-mono mz-nowa">{t("pf.noWa")}</span>}
               {tel && <a className="mz-btn" style={{ color: "var(--paper)", borderColor: "var(--paper)" }} href={tel} data-track="call">{t("mz.pf.call")}</a>}
               {dir && <a className="mz-btn" style={{ color: "var(--paper)", borderColor: "var(--paper)" }} href={dir} target="_blank" rel="noopener noreferrer" data-track="directions">{t("mz.directions")}</a>}
             </div>
           </div>
         </div>
         {!b.cover && <span className="mz-tag mz-mono" style={{ position: "absolute", right: 16, bottom: 16, zIndex: 2, background: "rgba(20,17,15,.78)", color: "var(--paper)", padding: "6px 10px", borderRadius: 99 }}>{t("mz.tag.placeholder")}</span>}
-      </section>
-
-      <div className="mz-chap"><span>{no("line")} · {t("mz.biz.line")}</span>{b.logo && <span>{b.name}</span>}</div>
-      <section className="mz-wrap" style={{ paddingBlock: 70 }}>
-        <p className="mz-serif" style={{ fontSize: "clamp(34px,5vw,80px)", maxWidth: "20ch" }}>{b.shortIntro}</p>
       </section>
 
       <div className="mz-chap"><span>{no("facts")} · {t("mz.biz.facts")}</span><span>{t("biz.about")}</span></div>
@@ -147,13 +148,33 @@ export default async function BusinessPage({ params }: Params) {
         </div>
       </section>
 
-      {b.services.length > 0 && (
+      {(b.services.length > 0 || items.length > 0) && (
         <>
-          <div className="mz-chap"><span>{no("offer")} · {t(`mz.pf.t.${b.category}` as Key)}</span><span>{b.services.length}</span></div>
+          <div className="mz-chap"><span>{no("offer")} · {t(`mz.pf.t.${b.category}` as Key)}</span><span>{items.length || b.services.length}</span></div>
           <section className="mz-wrap mz-offer">
             <h2 className="mz-serif">{t(`mz.pf.t.${b.category}` as Key)}</h2>
             <p className="mz-mono mz-dim">{t("mz.pf.sub")}</p>
-            <ul>
+            {items.length > 0 && (
+              <ul className="mz-svc">
+                {items.map((x) => {
+                  const link = whatsappLink(b.whatsapp, enquiryMessage(lang, b, x.name));
+                  return (
+                    <li key={x.name} className="mz-rv">
+                      {x.image && (
+                        <div className="mz-svc-img"><Image src={x.image} alt={`${x.name}, ${b.name}`} fill sizes="(min-width:1000px) 25vw, (min-width:600px) 33vw, 100vw" style={{ objectFit: "cover" }} /></div>
+                      )}
+                      <div className="mz-svc-body">
+                        <h3 className="mz-serif">{x.name}</h3>
+                        {x.description && <p>{x.description}</p>}
+                        {x.price && <p className="mz-svc-price"><span>{t("pf.price")}</span> {x.price}</p>}
+                        {link && <a className="mz-btn" href={link} target="_blank" rel="noopener noreferrer" data-track="enquiry" aria-label={`${askLabel}: ${x.name}`}>{askLabel} <i aria-hidden="true">→</i></a>}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {items.length === 0 && <ul>
               {b.services.map((s) => {
                 // a line like "Brands: ..." is information, not something to order, so it gets no enquiry button
                 const link = /^brands?\s*:/i.test(s) ? null : whatsappLink(b.whatsapp, enquiryMessage(lang, b, s));
@@ -168,7 +189,7 @@ export default async function BusinessPage({ params }: Params) {
                   </li>
                 );
               })}
-            </ul>
+            </ul>}
           </section>
         </>
       )}
@@ -177,13 +198,23 @@ export default async function BusinessPage({ params }: Params) {
         <>
           <div className="mz-chap"><span>{no("photos")} · {t("mz.biz.photos")}</span><span>{b.galleryIsStock ? t("mz.biz.stock") : b.gallery.length}</span></div>
           <section className="mz-disc" style={{ paddingTop: 40 }}>
-            <ul style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fill,minmax(240px,1fr))", listStyle: "none" }}>
-              {b.gallery.map((src, i) => (
-                <li key={src} className="mz-img-rv" style={{ position: "relative", aspectRatio: "4/3" }}>
-                  <Image src={src} alt={`${b.name}, ${cat?.label ?? ""} in Muzaffargarh, photo ${i + 1}`} fill sizes="(min-width:900px) 25vw, 100vw" style={{ objectFit: "cover" }} />
-                </li>
-              ))}
-            </ul>
+            <PhotoGrid
+              labels={mediaLabels}
+              items={b.gallery.map((src, i) => ({ src, alt: `${b.name}, ${cat?.label ?? ""} in Muzaffargarh, photo ${i + 1}`, caption: b.name }))}
+            />
+          </section>
+        </>
+      )}
+
+      {promos.length > 0 && (
+        <>
+          <div className="mz-chap"><span>{no("promos")} · {t("pf.promos")}</span><span>{promos.length}</span></div>
+          <section className="mz-wrap mz-promosec">
+            <p className="mz-mono mz-dim">{t("pf.promosSub")}</p>
+            <PromoGrid
+              labels={mediaLabels}
+              items={promos.map((p, i) => ({ src: p.src, kind: p.kind, alt: `${p.title || (p.kind === "post" ? "Social media post" : "Flyer")} ${i + 1}, ${b.name}`, caption: p.title }))}
+            />
           </section>
         </>
       )}

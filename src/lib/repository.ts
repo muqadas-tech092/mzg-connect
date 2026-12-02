@@ -30,6 +30,8 @@ function fromDoc(d: Doc): Business {
     social: d.social ?? {},
     openingHours: (d.openingHours ?? []).map((h: Doc) => ({ day: h.day, hours: h.hours })),
     services: d.services ?? [],
+    serviceItems: (d.serviceItems ?? []).map((x: any) => ({ name: x.name, description: x.description || undefined, price: x.price || undefined, image: x.image || undefined })),
+    promos: (d.promos ?? []).map((x: any) => ({ src: x.src, kind: x.kind === "post" ? "post" : "flyer", title: x.title || undefined })),
     isPlaceholder: Boolean(d.isPlaceholder),
   };
 }

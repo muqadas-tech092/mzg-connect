@@ -30,6 +30,8 @@ const BusinessSchema = new Schema(
     },
     openingHours: { type: [{ day: String, hours: String }], default: [] },
     services: { type: [String], default: [] },
+    serviceItems: { type: [{ name: String, description: String, price: String, image: String, _id: false }], default: [] },
+    promos: { type: [{ src: String, kind: String, title: String, _id: false }], default: [] },
     isPlaceholder: { type: Boolean, default: false },
   },
   { timestamps: true },
