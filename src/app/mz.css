@@ -974,3 +974,21 @@ html[dir=rtl] .mz-lbx-nav{transform:translateY(-50%) scaleX(-1)}
 }
 .mz-pgrid .mz-img-rv>*{clip-path:inset(100% 0 0 0 round 0)}
 .mz-pgrid .mz-img-rv.in>*{clip-path:inset(0 0 0 0 round 0)}
+
+/* Front page: map and "list your shop" sit side by side on wide screens, stacked on smaller ones */
+@media (min-width:1100px){
+  .mz-duo{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .mz-duo>section{min-width:0}
+  .mz-duo .mz-mapsec,.mz-duo .mz-mapsec .mz-over{min-height:100%}
+  .mz-duo .mz-mapsec .mz-over{flex-direction:column;justify-content:space-between;padding:32px clamp(16px,2vw,32px)}
+  .mz-duo .mz-mapsec h2{font-size:clamp(40px,4.4vw,72px)}
+  .mz-duo .mz-rail{width:100%;align-self:stretch}
+  .mz-duo .mz-list-fest h2{margin-top:64px;font-size:clamp(36px,4vw,64px)}
+  .mz-duo .mz-lb{grid-template-columns:1fr;padding:clamp(18px,2vw,30px)}
+  .mz-duo .mz-list-steps{grid-template-columns:1fr;gap:14px}
+  .mz-duo .mz-list-steps li:not(:last-child)::after{display:none}
+}
+@media (min-width:1100px){
+  /* the map is as tall as the list beside it; its heading and shop rail stay in view while you scroll */
+  .mz-duo .mz-mapsec .mz-over{position:sticky;top:0;height:100vh;min-height:0}
+}

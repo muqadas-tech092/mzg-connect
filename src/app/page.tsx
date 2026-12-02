@@ -24,8 +24,10 @@ export default async function HomePage() {
       <HomeHero count={businesses.length} categories={categories} label={listedLabel} logos={businesses.filter((b) => b.logo).map((b) => ({ slug: b.slug, name: b.name, logo: b.logo as string }))} />
       <LogoWall businesses={businesses} />
 
-      <MapSection businesses={businesses} />
-      <ListSection />
+      <div className="mz-duo">
+        <MapSection businesses={businesses} />
+        <ListSection />
+      </div>
       <Discover businesses={businesses} />
       <ListRibbon />
     </>
