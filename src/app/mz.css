@@ -1321,3 +1321,6 @@ html[dir=rtl] .mz-bz-f em{direction:rtl}
 .mz-svc-body p{font-size:17px}
 .mz-promo-cap{font-size:15.5px}
 html[lang=ur] .mz-mono,html[lang=ur] .mz-pill,html[lang=ur] .mz-chip,html[lang=ur] .mz-btn,html[lang=ur] .mz-search label span,html[lang=ur] .mz-chap,html[lang=ur] .mz-field span{font-size:18.5px}
+
+/* Audit: easier tap targets for footer links (no visual change to the layout beyond a little spacing) */
+.mz-foot a{display:inline-block;padding-block:6px}

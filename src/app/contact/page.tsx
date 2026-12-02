@@ -6,7 +6,7 @@ import { whatsappUrl } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact MZG CONNECT to list a shop, correct a listing or ask for one to be removed.",
+  description: "Contact MZG CONNECT in Muzaffargarh to list your shop, correct details on a listing, or ask for a listing to be changed or removed.",
   alternates: { canonical: "/contact" },
 };
 export const dynamic = "force-dynamic";

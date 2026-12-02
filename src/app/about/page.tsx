@@ -7,7 +7,7 @@ import { listBusinesses, usedCategories } from "@/lib/repository";
 
 export const metadata: Metadata = {
   title: "About MZG CONNECT, Muzaffargarh Business Directory",
-  description: "About MZG CONNECT, the local business directory of Muzaffargarh, and how listings are meant to be verified.",
+  description: "About MZG CONNECT, the local business directory of Muzaffargarh: why it exists and how listings are meant to be checked with each shop.",
   alternates: { canonical: "/about" },
 };
 export const dynamic = "force-dynamic";

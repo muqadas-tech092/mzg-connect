@@ -5,7 +5,7 @@ import { whatsappUrl } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "What MZG CONNECT collects when you list a business, why, and how to have it removed.",
+  description: "Privacy policy: what MZG CONNECT collects when you list a business in Muzaffargarh, why we keep it, and how you can have it corrected or removed.",
   alternates: { canonical: "/privacy" },
 };
 export const dynamic = "force-dynamic";
