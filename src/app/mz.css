@@ -1237,3 +1237,13 @@ body:has(.mz-hero) .mz-head:not(.solid) .mz-ibtn-menu{background:#14110F;border-
   .mz-hero>.mz-showcase{max-width:none;margin-inline:calc(var(--pad) * -1);border-radius:0}
   .mz-sc-big{aspect-ratio:16/9}
 }
+
+/* less crop: photo keeps a wider 3:2 frame, caption and thumbs sit below it */
+@media (min-width:1100px){
+  .mz-hero>.mz-showcase{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px}
+  .mz-hero>.mz-showcase::after{display:none}
+  .mz-sc-big{position:relative;inset:auto;flex:none;aspect-ratio:3/2;border:1px solid rgba(239,232,218,.22)}
+  .mz-sc-cap,.mz-sc-th{position:static;left:auto;right:auto;bottom:auto}
+  .mz-sc-cap b{font-size:24px}
+  .mz-sc-th{max-width:none}
+}
