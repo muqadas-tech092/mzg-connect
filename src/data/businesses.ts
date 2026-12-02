@@ -39,14 +39,14 @@ export const SEED_BUSINESSES: Business[] = [
     cover: "/images/shops/ather-book-center/storefront-hero.jpg",
     gallery: ["/images/shops/ather-book-center/storefront.jpg", "/images/shops/ather-book-center/shelves.jpg", "/images/shops/ather-book-center/bag-wall-1.jpg", "/images/shops/ather-book-center/bag-wall-2.jpg"],
     shortIntro: "Quality books and stationery.", description: "Ather Book Center is a stationery shop in Muzaffargarh.",
-    whatsapp: "923088064373", mapUrl: "https://maps.app.goo.gl/AHTj9GAREL5kE728A", services: ["Stationery"],
+    whatsapp: "923088064373", mapUrl: "https://maps.app.goo.gl/AHTj9GAREL5kE728A", services: ["Books", "Stationery", "School bags"],
   },
   {
     ...base, logo: "/logos/modern-crockery-store.png", id: "modern-crockery-store", slug: "modern-crockery-store", name: "Modern Crockery Store", category: "home-lifestyle",
     gallery: ["/images/shops/modern-crockery-store/shop-window.jpg", "/images/shops/modern-crockery-store/white-plates.jpg", "/images/shops/modern-crockery-store/blue-floral-dishes.jpg", "/images/shops/modern-crockery-store/tea-cups-cabinet.jpg"],
     galleryIsStock: true,
     shortIntro: "Upgrade your home and kitchen with modern crockery.", description: "Modern Crockery Store sells crockery for the home.",
-    whatsapp: "923046861520", mapUrl: "https://maps.app.goo.gl/6KBVWDUKwGmzeMkw8", services: ["Crockery"],
+    whatsapp: "923046861520", mapUrl: "https://maps.app.goo.gl/6KBVWDUKwGmzeMkw8", services: ["Crockery", "Plates & dishes", "Tea cups"],
   },
   {
     ...base, logo: "/logos/glamour-star.png", id: "glamour-star", slug: "glamour-star", name: "Glamour Star", category: "beauty-personal-care",
@@ -55,14 +55,14 @@ export const SEED_BUSINESSES: Business[] = [
     shortIntro: "Beauty parlour in Muzaffargarh.", description: "Glamour Star is a salon in Muzaffargarh.",
     /* Coordinates read from the owner-supplied Google Maps link, which resolves to a place named "Glamour Star". */
     lat: 30.0651277, lng: 71.1957094,
-    whatsapp: "923146169597", mapUrl: "https://maps.app.goo.gl/qvV4K1G8dpLzT5zPA", services: [],
+    whatsapp: "923146169597", mapUrl: "https://maps.app.goo.gl/qvV4K1G8dpLzT5zPA", services: ["Hair styling", "Bridal makeup", "Manicure"],
   },
   {
     ...base, logo: "/logos/malik-dry-cleaners.png", id: "malik-dry-cleaners", slug: "malik-dry-cleaners", name: "Malik Dry Cleaners", category: "professional-services",
     cover: "/images/shops/malik-dry-cleaners/storefront-hero.jpg",
     gallery: ["/images/shops/malik-dry-cleaners/storefront.jpg", "/images/shops/malik-dry-cleaners/hanging-covers.jpg", "/images/shops/malik-dry-cleaners/racks.jpg", "/images/shops/malik-dry-cleaners/counter-side.jpg"],
     shortIntro: "Dry cleaning, specialising in casual and everyday eastern wear.", description: "Malik Dry Cleaners offers dry cleaning services.",
-    whatsapp: "923104416662", mapUrl: "https://maps.app.goo.gl/kpbF1jFoy4Diuc7N7", services: ["Dry cleaning"],
+    whatsapp: "923104416662", mapUrl: "https://maps.app.goo.gl/kpbF1jFoy4Diuc7N7", services: ["Dry cleaning", "Eastern wear cleaning", "Casual & everyday wear cleaning"],
   },
   {
     ...base, logo: "/logos/rehan-shoes.png", id: "rehan-shoes", slug: "rehan-shoes", name: "Rehan Shoes", category: "fashion-clothing",
@@ -79,14 +79,14 @@ export const SEED_BUSINESSES: Business[] = [
     cover: "/images/shops/al-kareem-crockery-store/storefront-hero.jpg",
     gallery: ["/images/shops/al-kareem-crockery-store/storefront.jpg", "/images/shops/al-kareem-crockery-store/steel-shelves.jpg", "/images/shops/al-kareem-crockery-store/plates-1.jpg", "/images/shops/al-kareem-crockery-store/plates-2.jpg"],
     shortIntro: "Fine crockery and tableware.", description: "Al-Kareem Crockery Store offers fine crockery and tableware.",
-    /* TODO: WhatsApp, Google Maps link and other details not supplied yet. */ services: ["Crockery", "Tableware"],
+    /* TODO: WhatsApp, Google Maps link and other details not supplied yet. */ services: ["Crockery", "Tableware", "Plates"],
   },
   {
     ...base, logo: "/logos/azan-drink-corner.png", id: "azan-drink-corner-shop", slug: "azan-drink-corner-shop", name: "Azan Drink Corner Shop", category: "restaurants-cafes",
     cover: "/images/shops/azan-drink-corner-shop/storefront-hero.jpg",
     gallery: ["/images/shops/azan-drink-corner-shop/storefront.jpg", "/images/shops/azan-drink-corner-shop/snacks-shelves.jpg", "/images/shops/azan-drink-corner-shop/counter-shelves.jpg", "/images/shops/azan-drink-corner-shop/cold-drinks.jpg"],
     shortIntro: "General store and refreshments: quality goods and fresh drinks.", description: "Azan Drink Corner Shop is a general store and refreshments shop offering quality goods and fresh drinks.",
-    /* TODO: category is a best fit (no 'General store' category); WhatsApp, Maps link and details not supplied yet. */ services: ["General store", "Fresh drinks"],
+    /* TODO: category is a best fit (no 'General store' category); WhatsApp, Maps link and details not supplied yet. */ services: ["General store", "Fresh drinks", "Cold drinks", "Snacks"],
   },
   {
     ...base, logo: "/logos/velvet-bloom.png", id: "velvet-bloom-beauty-salon", slug: "velvet-bloom-beauty-salon", name: "Velvet Bloom Beauty Salon", category: "beauty-personal-care",
@@ -96,6 +96,6 @@ export const SEED_BUSINESSES: Business[] = [
     address: "Near Sahulat Bazar & New General Bus Stand, Muzaffargarh",
     /* Number from the owner's list (0307-6970365). The logo prints a different WhatsApp number, 0329-9487654: confirm which one to publish. */
     whatsapp: "923076970365", mapUrl: "https://maps.app.goo.gl/tLwYyz9vD2DC2d6Z8",
-    /* TODO: coordinates, photos, hours and services not supplied yet. */ services: [],
+    /* TODO: coordinates, photos, hours not supplied yet. */ services: ["Beauty salon services", "Hair styling", "Makeup"],
   },
 ];
