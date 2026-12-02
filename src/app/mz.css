@@ -1161,3 +1161,37 @@ body:has(.mz-ribbon-hero) .mz-head.solid{top:0}
 .mz-ribbon-hero span{color:#d8cfbc}
 .mz-ribbon-hero a:hover{color:#e8b673}
 .mz-ribbon-hero span b{color:#B08A4B}
+
+/* ===== Hero colour: cream paper (option B). Ticker stays black. ===== */
+.mz-hero{background:#EFE8DA;color:#14110F}
+.mz-hero .mz-bg{background:#EFE8DA}
+.mz-hero .mz-bg::after{background:repeating-linear-gradient(90deg,rgba(20,17,15,.045) 0 1px,transparent 1px 96px)}
+.mz-hero h1,.mz-hero h1 .mz-em,.mz-hero h1 em{color:#14110F;text-shadow:none}
+.mz-hero h1 em,.mz-hero h1 .mz-em{color:#6b6357}
+.mz-hero .mz-mono{color:#B95117;text-shadow:none}
+.mz-hero .mz-hsub{color:#4d463c}
+.mz-hsearch,.mz-hsearch:focus-within{background:#fff;border-color:rgba(20,17,15,.5)}
+.mz-hsearch:focus-within{border-color:#14110F}
+.mz-hsearch input{color:#14110F}
+.mz-hsearch input::placeholder{color:#7a7266}
+.mz-hero .mz-hcount{color:#6b6357}
+.mz-hero .mz-hbrowse{color:#7a7266}
+.mz-hero .mz-chip{color:#14110F}
+.mz-hero .mz-chip:hover{color:#14110F;border-bottom-color:var(--saffron)}
+.mz-hero .mz-chip b{color:#7a7266}
+.mz-hero .mz-chip-all{color:#14110F;border-color:rgba(20,17,15,.55)}
+.mz-hero .mz-chip-all:hover{background:#14110F;color:#EFE8DA;border-color:#14110F}
+.mz-hero .mz-hm-cap b{color:#14110F}
+.mz-hero .mz-hm-cap i{color:#7a7266}
+.mz-hero-mosaic a:hover .mz-hm-cap b{color:#B95117}
+.mz-hero-mosaic a .mz-hm-ph{border-color:rgba(20,17,15,.2)}
+/* header over the cream hero (until it turns solid on scroll) */
+body:has(.mz-hero-mosaic) .mz-head:not(.solid)::before{opacity:0}
+body:has(.mz-hero-mosaic) .mz-head:not(.solid) .mz-hbar{border-bottom-color:rgba(20,17,15,.18)}
+body:has(.mz-hero-mosaic) .mz-head:not(.solid) .mz-logo-light{filter:brightness(0)}
+body:has(.mz-hero-mosaic) .mz-head:not(.solid) .mz-hnav a{color:rgba(20,17,15,.72)}
+body:has(.mz-hero-mosaic) .mz-head:not(.solid) .mz-hnav a:hover,body:has(.mz-hero-mosaic) .mz-head:not(.solid) .mz-hnav a.on{color:#14110F}
+body:has(.mz-hero-mosaic) .mz-head:not(.solid) .mz-ibtn:not(.mz-ibtn-menu){color:#14110F;border-color:rgba(20,17,15,.35)}
+body:has(.mz-hero-mosaic) .mz-head:not(.solid) .mz-ibtn:not(.mz-ibtn-menu):hover{background:rgba(20,17,15,.06);border-color:#14110F}
+body:has(.mz-hero-mosaic) .mz-head:not(.solid) .mz-ibtn-menu{background:#14110F;border-color:#14110F;color:#EFE8DA}
+.mz-hero .mz-hbrowse{color:#7a7266!important}
