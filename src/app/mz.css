@@ -1295,3 +1295,29 @@ html[dir=rtl] .mz-sc-slide.on{clip-path:inset(0)}
 .mz-bz a:hover .mz-bz-f em{color:#B95117}
 @media (max-width:820px){.mz-bz{grid-template-columns:1fr;gap:16px}.mz-bz a{flex-direction:row}.mz-bz-ph{width:38%;aspect-ratio:auto;min-height:130px}.mz-bz-body{padding:14px}}
 html[dir=rtl] .mz-bz-f em{direction:rtl}
+
+/* ===== Readability: larger type across the whole site ===== */
+:root{--fs-body:18.5px;--fs-lead:clamp(19.5px,1.6vw,22.5px);--fs-ui:16.5px;--fs-label:14.5px;--fs-card:clamp(23px,2vw,30px)}
+.mz-mono,.mz-chap,.mz-legend,table.mz-spec th,.mz-sw,.mz-search label span,.mz-field span{font-size:14.5px}
+.mz-pill,.mz-chip,.mz-btn,.mz-deck-chips button,.mz-day-stops button,.mz-pill-lang{font-size:15.5px}
+.mz-hero .mz-chip{font-size:16.5px}
+.mz-wall .mz-nm,.mz-wall .mz-vw,.mz-card-go,.mz-svc-price span,.mz-pf-facts dt,.mz-bs-count{font-size:14.5px}
+.mz-list-wa,.mz-lb-wa{font-size:15.5px}
+.mz-day-how,html[lang=ur] .mz-day-how{font-size:15.5px}
+.mz-foot a,.mz-foot li{font-size:17px}
+.mz-foot .mz-cols,.mz-foot .mz-cols a{font-size:17px}
+.mz-foot .mz-bar{font-size:15.5px}
+.mz-foot h4,.mz-foot h3,.mz-foot .mz-mono,.mz-foot .mz-cols .mz-dim{font-size:14px}
+.mz-hnav a{font-size:16px}
+.mz-cta,.mz-ibtn{font-size:15.5px}
+.mz-menu a,.mz-menu .mz-mono{font-size:inherit}
+.mz-bz-k{font-size:13.5px}.mz-bz-f{font-size:16px}
+.mz-hero .mz-hcount{font-size:15.5px}
+.mz-hero .mz-hbrowse,.mz-hbrowse{font-size:13.5px!important}
+.mz-hero .mz-chip b{font-size:13.5px}
+.mz-hm-cap i,.mz-sc-cap i{font-size:12.5px}
+.mz-list-steps p{font-size:17px}
+.mz-list-perks li{font-size:19px}
+.mz-svc-body p{font-size:17px}
+.mz-promo-cap{font-size:15.5px}
+html[lang=ur] .mz-mono,html[lang=ur] .mz-pill,html[lang=ur] .mz-chip,html[lang=ur] .mz-btn,html[lang=ur] .mz-search label span,html[lang=ur] .mz-chap,html[lang=ur] .mz-field span{font-size:18.5px}
