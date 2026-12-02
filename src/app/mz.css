@@ -1155,3 +1155,9 @@ body:has(.mz-ribbon-hero) .mz-head.solid{top:0}
 @media (min-width:1100px){.mz-hero>.mz-hero-mosaic{top:calc(46% + 20px)}}
 @media (min-width:600px) and (max-width:1099px){.mz-hero>.mz-hero-bottom{order:0}}
 @media (max-width:700px){.mz-hero>.mz-hero-bottom .mz-ribbon-hero{height:36px}.mz-ribbon-hero span{font-size:15px}body:has(.mz-ribbon-hero) .mz-head{top:36px}body:has(.mz-ribbon-hero) .mz-head.solid{top:0}.mz-hero{padding-top:118px}}
+
+/* ticker back to black */
+.mz-hero>.mz-hero-bottom .mz-ribbon-hero{background:#0c0a09;border-bottom:1px solid rgba(239,232,218,.16)}
+.mz-ribbon-hero span{color:#d8cfbc}
+.mz-ribbon-hero a:hover{color:#e8b673}
+.mz-ribbon-hero span b{color:#B08A4B}
