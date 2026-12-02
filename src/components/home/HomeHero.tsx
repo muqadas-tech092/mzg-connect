@@ -43,6 +43,11 @@ export default function HomeHero({ count, categories, label, logos }: { count: n
       <div>
         <p className="mz-mono" style={{ opacity: 0.85 }}>{t("mz.hero.kicker")}</p>
         <SplitText as="h1" className="mz-h1" text={t("mz.hero.t1")} em={t("mz.hero.t2")} emClassName="mz-em" />
+        <form className="mz-hsearch" action="/businesses" method="get" role="search">
+          <input type="search" name="q" maxLength={100} placeholder={t("hero.ph")} aria-label={t("search.label")} autoComplete="off" />
+          <button type="submit">{t("hero.search")}</button>
+        </form>
+        <p className="mz-hcount">{t("hero.count", { n: String(count) })}</p>
         <div className="mz-chips">
           {categories.slice(0, 3).map((c) => (
             <Link key={c.id} className="mz-chip" href={`/categories/${c.id}`}>{localizeCategory(c, lang).label}</Link>

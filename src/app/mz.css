@@ -912,3 +912,14 @@ html[dir=rtl] .mz-lbx-nav{transform:translateY(-50%) scaleX(-1)}
   .mz-hero>.mz-hero-frame img{position:absolute!important;inset:12px 12px 34px 12px!important;width:calc(100% - 24px)!important;height:calc(100% - 46px)!important;filter:sepia(.22) saturate(.92) contrast(1.06) brightness(1.04)}
   .mz-hero>.mz-hero-frame::after{inset:12px 12px 34px;background:linear-gradient(180deg,rgba(185,81,23,.12),transparent 40%,rgba(12,10,9,.28))}
 }
+
+/* Hero search + real count; slightly lighter photo overlay so the bazaar colours show */
+.mz-hsearch{display:flex;max-width:520px;margin-top:26px;border:1px solid rgba(239,232,218,.7);background:rgba(12,10,9,.55)}
+.mz-hsearch input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--paper);font:400 17px var(--sans);padding:14px 16px}
+.mz-hsearch input::placeholder{color:#cfc6b4}
+.mz-hsearch:focus-within{border-color:#fff;background:rgba(12,10,9,.75)}
+.mz-hsearch button{border:0;background:var(--saffron);color:#fff;font:600 15px var(--sans);padding:0 22px;cursor:pointer;transition:background .25s}
+.mz-hsearch button:hover{background:#cf5d1c}
+.mz-hcount{margin-top:10px;font-size:14.5px;color:#e6dcc8}
+.mz-hsearch + .mz-hcount + .mz-chips{margin-top:20px}
+.mz-hero .mz-bg::after{background:linear-gradient(90deg,rgba(12,10,9,.78),rgba(12,10,9,.3) 55%,rgba(12,10,9,.05) 85%),linear-gradient(180deg,rgba(12,10,9,.5),rgba(12,10,9,.08) 40%,rgba(12,10,9,.72))}
