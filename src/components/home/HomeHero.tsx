@@ -32,6 +32,7 @@ export default function HomeHero({ shots, count, categories, counts, label, logo
       <div>
         <p className="mz-mono" style={{ opacity: 0.85 }}>{t("mz.hero.kicker")}</p>
         <SplitText as="h1" className="mz-h1" text={t("mz.hero.t1")} em={t("mz.hero.t2")} emClassName="mz-em" />
+        <p className="mz-hsub">{t("hero.about")}</p>
         <form className="mz-hsearch" action="/businesses" method="get" role="search">
           <input type="search" name="q" maxLength={100} placeholder={t("hero.ph")} aria-label={t("search.label")} autoComplete="off" />
           <button type="submit">{t("hero.search")}</button>

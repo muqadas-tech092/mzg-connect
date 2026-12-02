@@ -77,9 +77,6 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
           </nav>
 
           <div className="mz-hact">
-            <Link className="mz-ibtn" href="/businesses" aria-label={t("mz.search")} title={t("mz.search")}>
-              <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M13 13l4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
-            </Link>
             <button type="button" className="mz-ibtn mz-lang" onClick={toggleLang} disabled={pending} lang={lang === "ur" ? "en" : "ur"} aria-label={`${t("lang.switchTo")} - ${t("lang.switchLabel")}`}>
               {t("lang.switchTo")}
             </button>
