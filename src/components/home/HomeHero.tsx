@@ -34,9 +34,12 @@ export default function HomeHero({ count, categories, label, logos }: { count: n
     <section className="mz-hero" id="top" data-badge={count} data-label={label}>
       <div className="mz-bg">
         <div ref={bg} style={{ position: "absolute", inset: 0, willChange: "transform" }}>
-          <Image src="/images/bazaar/hero-lane-mid.jpg" alt="" fill priority quality={90} sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 50%" }} />
+          <Image src="/images/bazaar/hero-lane-mid.jpg" alt="" fill priority quality={85} sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 50%" }} />
         </div>
       </div>
+      <figure className="mz-hero-frame" aria-hidden="true">
+        <Image src="/images/bazaar/awning-street.jpg" alt="" fill sizes="(min-width:900px) 28vw, 0px" style={{ objectFit: "cover", objectPosition: "center 64%" }} />
+      </figure>
       <div>
         <p className="mz-mono" style={{ opacity: 0.85 }}>{t("mz.hero.kicker")}</p>
         <SplitText as="h1" className="mz-h1" text={t("mz.hero.t1")} em={t("mz.hero.t2")} emClassName="mz-em" />

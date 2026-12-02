@@ -899,3 +899,10 @@ html[lang=ur] .mz-mono,html[lang=ur] .mz-pill,html[lang=ur] .mz-btn,html[lang=ur
 html[dir=rtl] .mz-lbx-nav{transform:translateY(-50%) scaleX(-1)}
 @media (max-width:640px){.mz-lbx{padding:56px 6px 12px}.mz-lbx-nav{top:auto;bottom:10px;transform:none}.mz-lbx-nav.prev{left:calc(50% - 56px)}.mz-lbx-nav.next{right:calc(50% - 56px)}.mz-lbx-img{max-height:calc(100% - 100px)}.mz-lbx-fig figcaption{margin-bottom:46px}}
 @media (prefers-reduced-motion:reduce){.mz-lbx,.mz-lbx-fig{transition:none}}
+
+/* Hero: the lane photo stays as the backdrop; a portrait bazaar photo sits framed on the right (desktop only) */
+.mz-hero>.mz-hero-frame{display:none}
+@media (min-width:900px){
+  .mz-hero>.mz-hero-frame{display:block;position:absolute;z-index:1;right:calc(var(--pad) + 10px);top:112px;bottom:132px;width:min(26vw,380px);margin:0;border:1px solid rgba(239,232,218,.55);outline:1px solid rgba(176,138,75,.7);outline-offset:10px;overflow:hidden;background:var(--ink2)}
+  .mz-hero>.mz-hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,.18),transparent 35%,rgba(12,10,9,.35))}
+}
