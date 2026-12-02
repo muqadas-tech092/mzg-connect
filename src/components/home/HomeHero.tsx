@@ -2,47 +2,32 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
 import { localizeCategory } from "@/lib/i18n";
 import { useT } from "../LangProvider";
 import SplitText from "../SplitText";
 import type { Category } from "@/lib/types";
 
-export interface HeroShot { slug: string; name: string; cover: string }
+export interface HeroShot { slug: string; name: string; cover: string; cat: string }
 export interface HeroLogo { slug: string; name: string; logo: string }
 
 export default function HomeHero({ shots, count, categories, counts, label, logos }: { shots: HeroShot[]; count: number; categories: Category[]; counts: Record<string, number>; label: string; logos: HeroLogo[] }) {
   const { lang, t } = useT();
-  const bg = useRef<HTMLDivElement>(null);
-
-  // gentle parallax; skipped for reduced motion
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = bg.current;
-    if (!el) return;
-    let raf = 0;
-    const on = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        el.style.transform = `translate3d(0, ${Math.min(window.scrollY, 900) * 0.18}px, 0) scale(1.06)`;
-      });
-    };
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
 
   return (
     <section className="mz-hero" id="top" data-badge={count} data-label={label}>
       <div className="mz-bg" aria-hidden="true" />
-      <ul className="mz-hero-mosaic">
-        {shots.map((x, i) => (
-          <li key={x.slug} className={`m${i + 1}`}>
-            <Link href={`/businesses/${x.slug}`}>
-              <Image src={x.cover} alt="" fill sizes="(min-width:900px) 20vw, 0px" priority={i < 2} style={{ objectFit: "cover" }} />
-              <span>{x.name}</span>
-            </Link>
-          </li>
-        ))}
+      <ul className="mz-hero-mosaic" aria-label={t("hero.listed")}>
+        {shots.map((x, i) => {
+          const cat = categories.find((c) => c.id === x.cat);
+          return (
+            <li key={x.slug} className={`m${i + 1}`}>
+              <Link href={`/businesses/${x.slug}`}>
+                <span className="mz-hm-ph"><Image src={x.cover} alt="" fill sizes="(min-width:1100px) 20vw, 0px" loading="lazy" style={{ objectFit: "cover" }} /></span>
+                <span className="mz-hm-cap"><b>{x.name}</b>{cat && <i>{localizeCategory(cat, lang).label}</i>}</span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
       <div>
         <p className="mz-mono" style={{ opacity: 0.85 }}>{t("mz.hero.kicker")}</p>
