@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { localizeCategory } from "@/lib/i18n";
 import { useT } from "../LangProvider";
 import SplitText from "../SplitText";
@@ -12,6 +13,9 @@ export interface HeroLogo { slug: string; name: string; logo: string }
 
 export default function HomeHero({ shots, count, categories, counts, label, logos }: { shots: HeroShot[]; count: number; categories: Category[]; counts: Record<string, number>; label: string; logos: HeroLogo[] }) {
   const { lang, t } = useT();
+  const [cur, setCur] = useState(0);
+  const shown = shots[cur] ?? shots[0];
+  const shownCat = shown ? categories.find((c) => c.id === shown.cat) : undefined;
 
   return (
     <section className="mz-hero" id="top" data-badge={count} data-label={label}>
@@ -30,19 +34,30 @@ export default function HomeHero({ shots, count, categories, counts, label, logo
           </div>
         </div>
       </div>
-      <ul className="mz-hero-mosaic" aria-label={t("hero.listed")}>
-        {shots.map((x, i) => {
-          const cat = categories.find((c) => c.id === x.cat);
-          return (
-            <li key={x.slug} className={`m${i + 1}`}>
-              <Link href={`/businesses/${x.slug}`}>
-                <span className="mz-hm-ph"><Image src={x.cover} alt="" fill sizes="(min-width:1100px) 20vw, 0px" loading="lazy" style={{ objectFit: "cover" }} /></span>
-                <span className="mz-hm-cap"><b>{x.name}</b>{cat && <i>{localizeCategory(cat, lang).label}</i>}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      {shown && (
+        <aside className="mz-showcase" aria-label={t("hero.listed")}>
+          <Link className="mz-sc-big" href={`/businesses/${shown.slug}`} aria-label={shown.name}>
+            {shots.map((x, i) => (
+              <span key={x.slug} className={`mz-sc-slide${i === cur ? " on" : ""}`} aria-hidden="true">
+                <Image src={x.cover} alt="" fill sizes="(min-width:1100px) 36vw, 100vw" loading={i === 0 ? "eager" : "lazy"} style={{ objectFit: "cover" }} />
+              </span>
+            ))}
+          </Link>
+          <div className="mz-sc-cap">
+            <Link href={`/businesses/${shown.slug}`}>
+              <b>{shown.name}</b>
+              {shownCat && <i>{localizeCategory(shownCat, lang).label}</i>}
+            </Link>
+          </div>
+          <div className="mz-sc-th" role="group" aria-label={t("hero.listed")}>
+            {shots.map((x, i) => (
+              <button key={x.slug} type="button" className={i === cur ? "on" : ""} aria-pressed={i === cur} aria-label={x.name} onClick={() => setCur(i)}>
+                <Image src={x.cover} alt="" fill sizes="10vw" loading="lazy" style={{ objectFit: "cover" }} />
+              </button>
+            ))}
+          </div>
+        </aside>
+      )}
       <div>
         <p className="mz-mono" style={{ opacity: 0.85 }}>{t("mz.hero.kicker")}</p>
         <SplitText as="h1" className="mz-h1" text={t("mz.hero.t1")} em={t("mz.hero.t2")} emClassName="mz-em" />
