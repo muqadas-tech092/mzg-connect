@@ -1269,3 +1269,10 @@ html[dir=rtl] .mz-sc-slide.on{clip-path:inset(0)}
 .mz-hero .mz-hbrowse{font-size:12.5px}
 .mz-hero .mz-mono{font-size:14px}
 @media (max-width:600px){.mz-hsearch input{font-size:16px}}
+
+/* footer: cream paper */
+.mz-foot{background:#EFE8DA;color:#14110F;border-top:1px solid rgba(20,17,15,.18)}
+.mz-foot a{color:#14110F;transition:color .25s}
+.mz-foot a:hover{color:#B95117}
+.mz-foot .mz-cols .mz-dim,.mz-foot .mz-dim{color:#7a7266}
+.mz-foot .mz-bar{border-top-color:rgba(20,17,15,.2);color:#6b6357}
