@@ -1,4 +1,5 @@
-import BazaarScroll from "./BazaarScroll";
+import Image from "next/image";
+import Link from "next/link";
 import SplitText from "../SplitText";
 import { AREAS, inArea } from "@/lib/areas";
 import { getT } from "@/lib/i18n-server";
@@ -15,22 +16,25 @@ export default async function Discover({ businesses }: { businesses: Business[] 
         <span>{t("mz.disc.areas")}</span>
       </div>
       <SplitText as="h2" text={t("mz.disc.h1")} em={t("mz.disc.h2")} />
-      <BazaarScroll
-        cta={t("mz.bs.view")}
-        hint={t("mz.bs.hint")}
-        split={lang !== "ur"}
-        rows={live.map(({ a, n }, i) => ({
-          id: a.id,
-          letter: String.fromCharCode(65 + i),
-          name: t(a.key),
-          note: a.noteKey ? t(a.noteKey) : "",
-          count: n > 0 ? t(n === 1 ? "mz.n.shop" : "mz.n.shops", { n }) : "",
-          href: n > 0 ? `/areas/${a.id}` : "/list-your-business",
-          cta: n > 0 ? undefined : t("nav.list"),
-          image: a.image,
-          pos: a.pos,
-        }))}
-      />
+      <ul className="mz-bz">
+        {live.map(({ a, n }, i) => (
+          <li key={a.id}>
+            <Link href={n > 0 ? `/areas/${a.id}` : "/list-your-business"}>
+              <span className="mz-bz-ph">
+                <Image src={a.image} alt="" fill sizes="(min-width:900px) 30vw, 100vw" style={{ objectFit: "cover", objectPosition: a.pos ?? "center" }} />
+              </span>
+              <span className="mz-bz-body">
+                <span className="mz-bz-k">{String.fromCharCode(65 + i)}{a.noteKey ? ` · ${t(a.noteKey)}` : ""}</span>
+                <b>{t(a.key)}</b>
+                <span className="mz-bz-f">
+                  <i>{n > 0 ? t(n === 1 ? "mz.n.shop" : "mz.n.shops", { n }) : ""}</i>
+                  <em>{n > 0 ? t("mz.bs.view") : t("nav.list")} →</em>
+                </span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

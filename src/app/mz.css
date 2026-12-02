@@ -1276,3 +1276,22 @@ html[dir=rtl] .mz-sc-slide.on{clip-path:inset(0)}
 .mz-foot a:hover{color:#B95117}
 .mz-foot .mz-cols .mz-dim,.mz-foot .mz-dim{color:#7a7266}
 .mz-foot .mz-bar{border-top-color:rgba(20,17,15,.2);color:#6b6357}
+
+/* ===== One city, three bazaars: compact cards instead of three full-screen scenes ===== */
+.mz-disc{padding-bottom:72px}
+.mz-disc h2,html[lang=ur] .mz-disc h2{font-size:clamp(32px,3.8vw,56px)!important;margin:30px 0 28px;white-space:normal;line-height:1.05}
+.mz-bz{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.mz-bz a{display:flex;flex-direction:column;height:100%;border:1px solid rgba(20,17,15,.22);background:rgba(255,255,255,.35);transition:border-color .3s,transform .4s var(--ez)}
+.mz-bz a:hover{border-color:#14110F;transform:translateY(-3px)}
+.mz-bz-ph{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;background:var(--sand)}
+.mz-bz-ph img{transition:transform .9s var(--ez)}
+.mz-bz a:hover .mz-bz-ph img{transform:scale(1.05)}
+.mz-bz-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.mz-bz-k{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#B95117}
+.mz-bz-body b{font:500 clamp(22px,2vw,28px)/1.15 var(--serif);color:#14110F}
+.mz-bz-f{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid rgba(20,17,15,.14);font:500 14.5px var(--sans)}
+.mz-bz-f i{font-style:normal;color:#6b6357}
+.mz-bz-f em{font-style:normal;color:#14110F;font-weight:600;transition:color .25s}
+.mz-bz a:hover .mz-bz-f em{color:#B95117}
+@media (max-width:820px){.mz-bz{grid-template-columns:1fr;gap:16px}.mz-bz a{flex-direction:row}.mz-bz-ph{width:38%;aspect-ratio:auto;min-height:130px}.mz-bz-body{padding:14px}}
+html[dir=rtl] .mz-bz-f em{direction:rtl}
