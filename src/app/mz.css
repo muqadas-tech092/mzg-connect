@@ -1247,3 +1247,15 @@ body:has(.mz-hero) .mz-head:not(.solid) .mz-ibtn-menu{background:#14110F;border-
   .mz-sc-cap b{font-size:24px}
   .mz-sc-th{max-width:none}
 }
+
+/* click animation: new photo wipes in from the right while it settles from a slight zoom; caption rises in */
+.mz-sc-slide{opacity:1;z-index:1;clip-path:inset(0 0 0 100%);transition:clip-path .01s .85s}
+.mz-sc-slide.on{z-index:2;clip-path:inset(0 0 0 0);transition:clip-path .85s cubic-bezier(.77,0,.18,1)}
+.mz-sc-slide img{transform:scale(1.18);transition:transform .01s .85s}
+.mz-sc-slide.on img{transform:scale(1);transition:transform 1.3s cubic-bezier(.22,.8,.2,1)}
+.mz-sc-big:hover .mz-sc-slide.on img{transform:scale(1.03);transition:transform .8s var(--ez)}
+.mz-sc-cap{animation:mz-sc-rise .7s cubic-bezier(.22,.8,.2,1) both}
+@keyframes mz-sc-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+html[dir=rtl] .mz-sc-slide{clip-path:inset(0 100% 0 0)}
+html[dir=rtl] .mz-sc-slide.on{clip-path:inset(0)}
+@media (prefers-reduced-motion:reduce){.mz-sc-slide,.mz-sc-slide.on,.mz-sc-slide img,.mz-sc-slide.on img{transition:none}.mz-sc-cap{animation:none}}

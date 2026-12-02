@@ -43,7 +43,7 @@ export default function HomeHero({ shots, count, categories, counts, label, logo
               </span>
             ))}
           </Link>
-          <div className="mz-sc-cap">
+          <div className="mz-sc-cap" key={shown.slug}>
             <Link href={`/businesses/${shown.slug}`}>
               <b>{shown.name}</b>
               {shownCat && <i>{localizeCategory(shownCat, lang).label}</i>}
