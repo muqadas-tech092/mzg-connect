@@ -1061,3 +1061,7 @@ section.mz-list-fest{padding-bottom:48px}
 
 /* hero text block: vertically centred */
 @media (min-width:900px){.mz-hero>div:not(.mz-bg):not(.mz-hero-bottom){margin-block:auto;padding-bottom:70px}}
+
+/* hero: bring text and mosaic inward */
+@media (min-width:1100px){.mz-hero>div:not(.mz-bg):not(.mz-hero-bottom){margin-inline-start:clamp(0px,6vw,110px)}.mz-hero>.mz-hero-mosaic{right:calc(var(--pad) + clamp(0px,6vw,110px));width:min(37vw,540px)}html[dir=rtl] .mz-hero>.mz-hero-mosaic{right:auto;left:calc(var(--pad) + clamp(0px,6vw,110px))}}
+@media (min-width:1100px){.mz-hsearch,.mz-hsearch + .mz-hcount + .mz-hbrowse + .mz-chips{max-width:min(520px,calc(55vw - 12vw))}}
