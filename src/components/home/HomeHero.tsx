@@ -10,7 +10,7 @@ import type { Category } from "@/lib/types";
 
 export interface HeroLogo { slug: string; name: string; logo: string }
 
-export default function HomeHero({ count, categories, label, logos }: { count: number; categories: Category[]; label: string; logos: HeroLogo[] }) {
+export default function HomeHero({ count, categories, counts, label, logos }: { count: number; categories: Category[]; counts: Record<string, number>; label: string; logos: HeroLogo[] }) {
   const { lang, t } = useT();
   const bg = useRef<HTMLDivElement>(null);
 
@@ -48,10 +48,12 @@ export default function HomeHero({ count, categories, label, logos }: { count: n
           <button type="submit">{t("hero.search")}</button>
         </form>
         <p className="mz-hcount">{t("hero.count", { n: String(count) })}</p>
+        <p className="mz-hbrowse">{t("hero.browse")}</p>
         <div className="mz-chips">
-          {categories.slice(0, 3).map((c) => (
-            <Link key={c.id} className="mz-chip" href={`/categories/${c.id}`}>{localizeCategory(c, lang).label}</Link>
+          {categories.map((c) => (
+            <Link key={c.id} className="mz-chip" href={`/categories/${c.id}`}>{localizeCategory(c, lang).label}<b>{counts[c.id] ?? 0}</b></Link>
           ))}
+          <Link className="mz-chip mz-chip-all" href="/businesses">{t("hero.all")} →</Link>
         </div>
       </div>
       <div className="mz-hero-bottom">

@@ -1018,3 +1018,15 @@ html[dir=rtl] .mz-icsteps li:not(:last-child)::after{content:"\2190"}
 .mz-icsteps-ic{display:grid;place-items:center;width:clamp(84px,9vw,116px);height:clamp(84px,9vw,116px);background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.35)}
 .mz-icsteps-ic svg{width:56%;height:56%}
 section.mz-list-fest{padding-bottom:48px}
+
+/* ===== Hero v2: search-first, all categories with real counts ===== */
+.mz-hsearch{max-width:640px;margin-top:28px;border:1.5px solid rgba(255,255,255,.85);background:rgba(12,10,9,.72);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.mz-hsearch input{font-size:19px;padding:20px 20px}
+.mz-hsearch button{font-size:17px;padding:0 32px}
+.mz-hcount{margin-top:12px}
+.mz-hbrowse{margin-top:30px;font-size:13px!important;letter-spacing:.12em;text-transform:uppercase;color:#d8cfbc!important;font-weight:600}
+.mz-hsearch + .mz-hcount + .mz-hbrowse + .mz-chips{margin-top:12px;max-width:640px}
+.mz-chip b{margin-inline-start:9px;padding-inline-start:9px;border-inline-start:1px solid rgba(239,232,218,.5);font-weight:600;color:#f1c98f}
+.mz-hero .mz-chip-all{background:var(--saffron);border-color:var(--saffron)}
+.mz-hero .mz-chip-all:hover{background:#fff;color:var(--ink)}
+@media (max-width:600px){.mz-hsearch input{font-size:16.5px;padding:18px 14px}.mz-hsearch button{padding:0 20px;font-size:16px}}

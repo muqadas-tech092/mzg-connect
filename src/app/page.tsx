@@ -21,7 +21,7 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteSchema()) }} />
-      <HomeHero count={businesses.length} categories={categories} label={listedLabel} logos={businesses.filter((b) => b.logo).map((b) => ({ slug: b.slug, name: b.name, logo: b.logo as string }))} />
+      <HomeHero count={businesses.length} categories={categories} counts={Object.fromEntries(categories.map((c) => [c.id, businesses.filter((b) => b.category === c.id).length]))} label={listedLabel} logos={businesses.filter((b) => b.logo).map((b) => ({ slug: b.slug, name: b.name, logo: b.logo as string }))} />
       <LogoWall businesses={businesses} />
 
       <div className="mz-duo">
