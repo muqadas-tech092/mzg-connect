@@ -50,7 +50,13 @@ const cachedAll = unstable_cache(readAllFromDb, ["businesses-all"], { revalidate
 async function allFromSource(): Promise<Business[]> {
   if (!hasDatabase()) return SEED_BUSINESSES;
   try {
-    return await cachedAll();
+    // Until the database is re-seeded, a shop whose stored services are only a part of the seed list shows the fuller seed list.
+    // Services that differ from the seed (edited in the database) are left alone.
+    const seed = new Map(SEED_BUSINESSES.map((s) => [s.slug, s.services]));
+    return (await cachedAll()).map((b) => {
+      const full = seed.get(b.slug);
+      return full && full.length > b.services.length && b.services.every((x) => full.includes(x)) ? { ...b, services: full } : b;
+    });
   } catch (err) {
     console.error("[repository] MongoDB unavailable, serving seed data instead:", err);
     return SEED_BUSINESSES;
