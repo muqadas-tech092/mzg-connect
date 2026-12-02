@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { CATEGORIES, SEED_BUSINESSES } from "@/data/businesses";
 import { connectDB, hasDatabase } from "@/lib/db";
 import { filterBusinesses } from "@/lib/repository-client";
@@ -36,12 +37,20 @@ function fromDoc(d: Doc): Business {
   };
 }
 
+/** Reads every business from MongoDB. Throws on failure so a failed read is never cached. */
+async function readAllFromDb(): Promise<Business[]> {
+  await connectDB();
+  const docs = await BusinessModel.find({}).sort({ name: 1 }).lean();
+  return docs.map(fromDoc);
+}
+
+// One cached read shared by every page and request for 60 s: the layout and each page used to query Atlas separately on every visit.
+const cachedAll = unstable_cache(readAllFromDb, ["businesses-all"], { revalidate: 60, tags: ["businesses"] });
+
 async function allFromSource(): Promise<Business[]> {
   if (!hasDatabase()) return SEED_BUSINESSES;
   try {
-    await connectDB();
-    const docs = await BusinessModel.find({}).sort({ name: 1 }).lean();
-    return docs.map(fromDoc);
+    return await cachedAll();
   } catch (err) {
     console.error("[repository] MongoDB unavailable, serving seed data instead:", err);
     return SEED_BUSINESSES;
