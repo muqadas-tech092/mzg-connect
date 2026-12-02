@@ -82,8 +82,6 @@ export default async function BusinessPage({ params }: Params) {
   const promos = b.promos ?? [];
   const items = (b.serviceItems ?? []).filter((x) => x.name);
   const mediaLabels = { close: t("pf.close"), prev: t("pf.prev"), next: t("pf.next"), of: t("pf.of"), open: t("pf.open") };
-  const sections = ["facts", ...(b.services.length || items.length ? ["offer"] : []), ...(b.gallery.length ? ["photos"] : []), ...(promos.length ? ["promos"] : []), "map", ...(similar.length ? ["more"] : [])];
-  const no = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
 
   const contactWa = whatsappUrl(process.env.NEXT_PUBLIC_CONTACT_WHATSAPP, `Correction for ${b.name} (${absUrl(`/businesses/${b.slug}`)}): `);
   const correctionHref = contactWa ?? "/contact";
@@ -130,96 +128,96 @@ export default async function BusinessPage({ params }: Params) {
         {!b.cover && <span className="mz-tag mz-mono" style={{ position: "absolute", right: 16, bottom: 16, zIndex: 2, background: "rgba(20,17,15,.78)", color: "var(--paper)", padding: "6px 10px", borderRadius: 99 }}>{t("mz.tag.placeholder")}</span>}
       </section>
 
-      <div className="mz-chap"><span>{no("facts")} · {t("mz.biz.facts")}</span><span>{t("biz.about")}</span></div>
-      <section className="mz-two">
-        <div className="mz-facts mz-mono">
-          {facts.map((f) => (
-            <div key={f.k}><span className="mz-dim">{f.k}</span><span>{f.v}</span></div>
-          ))}
+      <div className="mz-pf">
+        <div className="mz-pf-main">
+          <section className="mz-pf-sec" aria-labelledby="pf-about">
+            <h2 id="pf-about" className="mz-pf-h">{t("biz.about")}</h2>
+            <p className="mz-pf-text">{b.description}</p>
+          </section>
+
+          {(b.services.length > 0 || items.length > 0) && (
+            <section className="mz-pf-sec" aria-labelledby="pf-services">
+              <h2 id="pf-services" className="mz-pf-h">{t(`mz.pf.t.${b.category}` as Key)}</h2>
+              <p className="mz-pf-sub">{t("mz.pf.sub")}</p>
+              {items.length > 0 ? (
+                <ul className="mz-svc">
+                  {items.map((x) => {
+                    const link = whatsappLink(b.whatsapp, enquiryMessage(lang, b, x.name));
+                    return (
+                      <li key={x.name}>
+                        {x.image && (
+                          <div className="mz-svc-img"><Image src={x.image} alt={`${x.name}, ${b.name}`} fill sizes="(min-width:1000px) 25vw, (min-width:600px) 33vw, 100vw" style={{ objectFit: "cover" }} /></div>
+                        )}
+                        <div className="mz-svc-body">
+                          <h3>{x.name}</h3>
+                          {x.description && <p>{x.description}</p>}
+                          {x.price && <p className="mz-svc-price"><span>{t("pf.price")}</span> {x.price}</p>}
+                          {link && <a className="mz-pf-ask" href={link} target="_blank" rel="noopener noreferrer" data-track="enquiry" aria-label={`${askLabel}: ${x.name}`}>{askLabel} →</a>}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <>
+                  <ul className="mz-pf-list">
+                    {b.services.filter((x) => !/^brands?\s*:/i.test(x)).map((x) => {
+                      const link = whatsappLink(b.whatsapp, enquiryMessage(lang, b, x));
+                      return (
+                        <li key={x}>
+                          <span className="mz-pf-name">{x}</span>
+                          {link && <a className="mz-pf-ask" href={link} target="_blank" rel="noopener noreferrer" data-track="enquiry" aria-label={`${askLabel}: ${x}`}>{askLabel} →</a>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  {b.services.filter((x) => /^brands?\s*:/i.test(x)).map((x) => <p key={x} className="mz-pf-note">{x}</p>)}
+                </>
+              )}
+            </section>
+          )}
+
+          {b.gallery.length > 0 && (
+            <section className="mz-pf-sec" aria-labelledby="pf-photos">
+              <h2 id="pf-photos" className="mz-pf-h">{t("mz.biz.photos")}{b.galleryIsStock && <small>{t("mz.biz.stock")}</small>}</h2>
+              <PhotoGrid
+                labels={mediaLabels}
+                items={b.gallery.map((src, i) => ({ src, alt: `${b.name}, ${cat?.label ?? ""} in Muzaffargarh, photo ${i + 1}`, caption: b.name }))}
+              />
+            </section>
+          )}
+
+          {promos.length > 0 && (
+            <section className="mz-pf-sec" aria-labelledby="pf-promos">
+              <h2 id="pf-promos" className="mz-pf-h">{t("pf.promos")}</h2>
+              <p className="mz-pf-sub">{t("pf.promosSub")}</p>
+              <PromoGrid
+                labels={mediaLabels}
+                items={promos.map((p, i) => ({ src: p.src, kind: p.kind, alt: `${p.title || (p.kind === "post" ? "Social media post" : "Flyer")} ${i + 1}, ${b.name}`, caption: p.title }))}
+              />
+            </section>
+          )}
         </div>
-        <div>
-          <h2 className="mz-mono mz-dim" style={{ fontWeight: 400 }}>{t("biz.about")}</h2>
-          <p className="mz-serif" style={{ fontSize: "clamp(26px,2.8vw,40px)", marginTop: 12, lineHeight: 1.15, whiteSpace: "pre-line" }}>{b.description}</p>
-          <div className="mz-btnrow" style={{ marginTop: 30 }}>
-            {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{t("biz.chatWa")}</a>}
-            {tel && <a className="mz-btn" href={tel} data-track="call">{t("biz.call", { phone: b.phone ?? "" })}</a>}
+
+        <aside className="mz-pf-side" aria-label={t("mz.biz.facts")}>
+          <div className="mz-pf-card">
+            <h2 className="mz-pf-h">{t("mz.biz.facts")}</h2>
+            <dl className="mz-pf-facts">
+              {facts.map((f) => (
+                <div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>
+              ))}
+            </dl>
+            <div className="mz-pf-actions">
+              {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{t("biz.chatWa")}</a>}
+              {tel && <a className="mz-btn" href={tel} data-track="call">{t("biz.call", { phone: b.phone ?? "" })}</a>}
+              {dir && <a className="mz-btn" href={dir} target="_blank" rel="noopener noreferrer" data-track="directions">{t("mz.directions")}</a>}
+            </div>
+            {!generalWa && !tel && !b.email && !b.website && socials.length === 0 && <p className="mz-pf-note">{t("biz.contactTbd")}</p>}
           </div>
-          {!generalWa && !tel && !b.email && !b.website && socials.length === 0 && <p className="mz-mono mz-dim" style={{ marginTop: 16 }}>{t("biz.contactTbd")}</p>}
-        </div>
-      </section>
+        </aside>
+      </div>
 
-      {(b.services.length > 0 || items.length > 0) && (
-        <>
-          <div className="mz-chap"><span>{no("offer")} · {t(`mz.pf.t.${b.category}` as Key)}</span><span>{items.length || b.services.length}</span></div>
-          <section className="mz-wrap mz-offer">
-            <h2 className="mz-serif">{t(`mz.pf.t.${b.category}` as Key)}</h2>
-            <p className="mz-mono mz-dim">{t("mz.pf.sub")}</p>
-            {items.length > 0 && (
-              <ul className="mz-svc">
-                {items.map((x) => {
-                  const link = whatsappLink(b.whatsapp, enquiryMessage(lang, b, x.name));
-                  return (
-                    <li key={x.name} className="mz-rv">
-                      {x.image && (
-                        <div className="mz-svc-img"><Image src={x.image} alt={`${x.name}, ${b.name}`} fill sizes="(min-width:1000px) 25vw, (min-width:600px) 33vw, 100vw" style={{ objectFit: "cover" }} /></div>
-                      )}
-                      <div className="mz-svc-body">
-                        <h3 className="mz-serif">{x.name}</h3>
-                        {x.description && <p>{x.description}</p>}
-                        {x.price && <p className="mz-svc-price"><span>{t("pf.price")}</span> {x.price}</p>}
-                        {link && <a className="mz-btn" href={link} target="_blank" rel="noopener noreferrer" data-track="enquiry" aria-label={`${askLabel}: ${x.name}`}>{askLabel} <i aria-hidden="true">→</i></a>}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-            {items.length === 0 && <ul>
-              {b.services.map((s) => {
-                // a line like "Brands: ..." is information, not something to order, so it gets no enquiry button
-                const link = /^brands?\s*:/i.test(s) ? null : whatsappLink(b.whatsapp, enquiryMessage(lang, b, s));
-                return (
-                  <li key={s} className="mz-rv">
-                    <span className="mz-serif">{s}</span>
-                    {link && (
-                      <a className="mz-btn" href={link} target="_blank" rel="noopener noreferrer" data-track="enquiry" aria-label={`${askLabel}: ${s}`}>
-                        {askLabel} <i aria-hidden="true">→</i>
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>}
-          </section>
-        </>
-      )}
-
-      {b.gallery.length > 0 && (
-        <>
-          <div className="mz-chap"><span>{no("photos")} · {t("mz.biz.photos")}</span><span>{b.galleryIsStock ? t("mz.biz.stock") : b.gallery.length}</span></div>
-          <section className="mz-disc" style={{ paddingTop: 40 }}>
-            <PhotoGrid
-              labels={mediaLabels}
-              items={b.gallery.map((src, i) => ({ src, alt: `${b.name}, ${cat?.label ?? ""} in Muzaffargarh, photo ${i + 1}`, caption: b.name }))}
-            />
-          </section>
-        </>
-      )}
-
-      {promos.length > 0 && (
-        <>
-          <div className="mz-chap"><span>{no("promos")} · {t("pf.promos")}</span><span>{promos.length}</span></div>
-          <section className="mz-wrap mz-promosec">
-            <p className="mz-mono mz-dim">{t("pf.promosSub")}</p>
-            <PromoGrid
-              labels={mediaLabels}
-              items={promos.map((p, i) => ({ src: p.src, kind: p.kind, alt: `${p.title || (p.kind === "post" ? "Social media post" : "Flyer")} ${i + 1}, ${b.name}`, caption: p.title }))}
-            />
-          </section>
-        </>
-      )}
-
-      <div className="mz-chap"><span>{no("map")} · {t("biz.location")}</span><span>{hasCoords(b) ? "OpenStreetMap" : t("mz.biz.mapNote")}</span></div>
+      <div className="mz-chap"><span>{t("biz.location")}</span><span>{hasCoords(b) ? "OpenStreetMap" : t("mz.biz.mapNote")}</span></div>
       <section className="mz-mapsec" style={{ minHeight: "46vh" }}>
         {hasCoords(b) && <iframe className="mz-osm" title={t("biz.location")} src={osmEmbedUrl(b.lat, b.lng, 0.004)} loading="lazy" referrerPolicy="no-referrer" />}
         <div className="mz-over" style={{ minHeight: "46vh", alignItems: "flex-end", pointerEvents: "none" }}>
@@ -233,7 +231,7 @@ export default async function BusinessPage({ params }: Params) {
 
       {similar.length > 0 && (
         <>
-          <div className="mz-chap"><span>{no("more")} · {t("mz.pf.more")}</span><span>{cat?.label}</span></div>
+          <div className="mz-chap"><span>{t("mz.pf.more")}</span><span>{cat?.label}</span></div>
           <div className="mz-res" style={{ paddingTop: 10 }}>
             {similar.map((s, i) => <ResultRow key={s.id} b={s} i={i + 2} />)}
           </div>
