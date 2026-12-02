@@ -8,9 +8,10 @@ import { useT } from "../LangProvider";
 import SplitText from "../SplitText";
 import type { Category } from "@/lib/types";
 
+export interface HeroShot { slug: string; name: string; cover: string }
 export interface HeroLogo { slug: string; name: string; logo: string }
 
-export default function HomeHero({ count, categories, counts, label, logos }: { count: number; categories: Category[]; counts: Record<string, number>; label: string; logos: HeroLogo[] }) {
+export default function HomeHero({ shots, count, categories, counts, label, logos }: { shots: HeroShot[]; count: number; categories: Category[]; counts: Record<string, number>; label: string; logos: HeroLogo[] }) {
   const { lang, t } = useT();
   const bg = useRef<HTMLDivElement>(null);
 
@@ -32,14 +33,17 @@ export default function HomeHero({ count, categories, counts, label, logos }: { 
 
   return (
     <section className="mz-hero" id="top" data-badge={count} data-label={label}>
-      <div className="mz-bg">
-        <div ref={bg} style={{ position: "absolute", inset: 0, willChange: "transform" }}>
-          <Image src="/images/bazaar/hero-lane-mid.jpg" alt="" fill priority quality={85} sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 50%" }} />
-        </div>
-      </div>
-      <figure className="mz-hero-frame" aria-hidden="true">
-        <Image src="/images/bazaar/awning-street.jpg" alt="" fill loading="lazy" sizes="(min-width:900px) 28vw, 0px" style={{ objectFit: "cover", objectPosition: "center 64%" }} />
-      </figure>
+      <div className="mz-bg" aria-hidden="true" />
+      <ul className="mz-hero-mosaic">
+        {shots.map((x, i) => (
+          <li key={x.slug} className={`m${i + 1}`}>
+            <Link href={`/businesses/${x.slug}`}>
+              <Image src={x.cover} alt="" fill sizes="(min-width:900px) 20vw, 0px" priority={i < 2} style={{ objectFit: "cover" }} />
+              <span>{x.name}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
       <div>
         <p className="mz-mono" style={{ opacity: 0.85 }}>{t("mz.hero.kicker")}</p>
         <SplitText as="h1" className="mz-h1" text={t("mz.hero.t1")} em={t("mz.hero.t2")} emClassName="mz-em" />
