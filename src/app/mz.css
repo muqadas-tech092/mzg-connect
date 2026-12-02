@@ -1008,4 +1008,13 @@ html[dir=rtl] .mz-lbx-nav{transform:translateY(-50%) scaleX(-1)}
   .mz-duo .mz-list-ic{width:38px;height:38px;font-size:18px;margin:0}
   .mz-duo .mz-list-sn{display:none}
 }
-.mz-list-fest{padding-bottom:44px}
+section.mz-list-fest{padding-bottom:48px}
+
+/* Icon-only steps under the form: three large, clear tiles joined by arrows */
+.mz-icsteps{list-style:none;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);margin:34px 0 0;padding:0}
+.mz-icsteps li{display:flex;align-items:center;gap:clamp(10px,2vw,22px)}
+.mz-icsteps li:not(:last-child)::after{content:"\2192";font-size:30px;line-height:1;color:#fff}
+html[dir=rtl] .mz-icsteps li:not(:last-child)::after{content:"\2190"}
+.mz-icsteps-ic{display:grid;place-items:center;width:clamp(84px,9vw,116px);height:clamp(84px,9vw,116px);background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.mz-icsteps-ic svg{width:56%;height:56%}
+section.mz-list-fest{padding-bottom:48px}
