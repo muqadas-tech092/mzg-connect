@@ -1058,3 +1058,6 @@ section.mz-list-fest{padding-bottom:48px}
   .mz-hm-cap i{font:600 12px var(--sans);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#d9b26f}
 }
 .mz-hero .mz-bg{background:radial-gradient(800px 460px at 76% 46%,rgba(176,138,75,.16),transparent 70%),linear-gradient(180deg,#191411,#0e0b09)}
+
+/* hero text block: vertically centred */
+@media (min-width:900px){.mz-hero>div:not(.mz-bg):not(.mz-hero-bottom){margin-block:auto;padding-bottom:70px}}
