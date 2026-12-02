@@ -1259,3 +1259,13 @@ body:has(.mz-hero) .mz-head:not(.solid) .mz-ibtn-menu{background:#14110F;border-
 html[dir=rtl] .mz-sc-slide{clip-path:inset(0 100% 0 0)}
 html[dir=rtl] .mz-sc-slide.on{clip-path:inset(0)}
 @media (prefers-reduced-motion:reduce){.mz-sc-slide,.mz-sc-slide.on,.mz-sc-slide img,.mz-sc-slide.on img{transition:none}.mz-sc-cap{animation:none}}
+
+/* hero text: a little larger */
+.mz-hero h1{font-size:clamp(50px,5.9vw,92px)}
+.mz-hero .mz-hsub{font-size:clamp(17px,1.4vw,20.5px);max-width:48ch}
+.mz-hsearch input{font-size:18.5px}
+.mz-hero .mz-chip{font-size:16.5px}
+.mz-hero .mz-hcount{font-size:15px}
+.mz-hero .mz-hbrowse{font-size:12.5px}
+.mz-hero .mz-mono{font-size:14px}
+@media (max-width:600px){.mz-hsearch input{font-size:16px}}
