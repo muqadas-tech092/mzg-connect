@@ -5,14 +5,13 @@ import { notFound } from "next/navigation";
 import SplitText from "@/components/SplitText";
 import ProfileTracker from "@/components/ProfileTracker";
 import { PhotoGrid, PromoGrid } from "@/components/ProfileMedia";
-import { osmEmbedUrl } from "@/components/home/MapSection";
 import { ResultRow } from "@/components/BusinessSearch";
 import { CATEGORIES } from "@/data/businesses";
 import { placeholderFor } from "@/lib/areas";
 import { shopImage } from "@/lib/shop-images";
 import { getT } from "@/lib/i18n-server";
 import { localizeCategory, type Key } from "@/lib/i18n";
-import { directionsUrl, hasCoords, telUrl, whatsappUrl } from "@/lib/links";
+import { directionsUrl, telUrl, whatsappUrl } from "@/lib/links";
 import { getBusinessBySlug, listBusinesses } from "@/lib/repository";
 import { absUrl, businessSchema, jsonLd } from "@/lib/site";
 import { enquiryKindFor, enquiryMessage, whatsappLink } from "@/lib/whatsapp";
@@ -216,18 +215,6 @@ export default async function BusinessPage({ params }: Params) {
           </div>
         </aside>
       </div>
-
-      <div className="mz-chap"><span>{t("biz.location")}</span><span>{hasCoords(b) ? "OpenStreetMap" : t("mz.biz.mapNote")}</span></div>
-      <section className="mz-mapsec" style={{ minHeight: "46vh" }}>
-        {hasCoords(b) && <iframe className="mz-osm" title={t("biz.location")} src={osmEmbedUrl(b.lat, b.lng, 0.004)} loading="lazy" referrerPolicy="no-referrer" />}
-        <div className="mz-over" style={{ minHeight: "46vh", alignItems: "flex-end", pointerEvents: "none" }}>
-          <div>
-            <p className="mz-mono">{b.address || (b.mapUrl ? t("biz.findMaps") : t("biz.addrTbd"))}</p>
-            <h2 className="mz-serif" style={{ fontSize: "clamp(40px,5vw,78px)", marginTop: 12 }}>{t("mz.biz.openMaps")}</h2>
-          </div>
-          {dir && <a className="mz-btn" href={dir} target="_blank" rel="noopener noreferrer" data-track="directions" style={{ alignSelf: "flex-end", pointerEvents: "auto" }}>{hasCoords(b) ? t("biz.directions") : t("biz.openMaps")}</a>}
-        </div>
-      </section>
 
       {similar.length > 0 && (
         <>
