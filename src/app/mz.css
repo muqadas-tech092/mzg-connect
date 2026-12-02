@@ -784,3 +784,21 @@ html[lang=ur] .mz-bs-chip{font-size:18px}
 .mz-card-go{border-top:1px solid rgba(20,17,15,.28);text-transform:uppercase;letter-spacing:.08em}
 .mz-card-go i{width:auto;height:auto;border-radius:0;background:transparent;color:var(--saffron);font-size:18px}
 .mz-card:hover .mz-card-go i{color:var(--brass)}
+
+/* ===== Craft pass 2: same ledger language across the other sections (content only; header, chat and map pins keep their shapes) ===== */
+.mz-pill,.mz-btn,.mz-chip,.mz-bs-chip,.mz-list-fake,.mz-list-pills li,.mz-ph .mz-tag{border-radius:2px}
+.mz-search,.mz-search input,.mz-search select{border-radius:2px}
+@media (max-width:760px){.mz-search{border-radius:2px}}
+.mz-img-rv,.mz-cats .mz-panel,.mz-rail,.mz-note,.mz-empty,.mz-sw,.mz-res .mz-it .mz-th,.mz-ph .mz-logo,.mz-lb,.mz-day-how{border-radius:0}
+.mz-lb-form input,.mz-lb-form select{border-radius:0}
+.mz-wall a{border-radius:0;box-shadow:none;border:1px solid rgba(20,17,15,.28)}
+.mz-logo-plate,.mz-hero-strip-track a{border-radius:0;box-shadow:none}
+.mz-list-card{border-radius:0;box-shadow:0 22px 50px rgba(0,0,0,.35)}
+.mz-list-card-logo{border-radius:0}
+.mz-list-steps li{border-radius:0}
+.mz-list-ic{border-radius:0;width:46px;height:46px}
+.mz-list-perks i{border-radius:0}
+.mz-list-pills i{border-radius:0}
+.mz-lb-stamp{border-radius:2px}
+.mz-mc,.mz-mc-logo{border-radius:0}
+.mz-list-steps li:not(:last-child)::after{border-radius:0}
