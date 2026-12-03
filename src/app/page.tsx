@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import HomeHero from "@/components/home/HomeHero";
+import CategoryTiles from "@/components/home/CategoryTiles";
+import { AREAS } from "@/lib/areas";
 import Discover from "@/components/home/Discover";
 import LogoWall from "@/components/home/LogoWall";
 import MapSection from "@/components/home/MapSection";
@@ -21,7 +23,8 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteSchema()) }} />
-      <HomeHero shots={businesses.filter((b) => b.cover).slice(0, 4).map((b) => ({ slug: b.slug, name: b.name, cover: b.cover as string, cat: b.category }))} count={businesses.length} categories={categories} counts={Object.fromEntries(categories.map((c) => [c.id, businesses.filter((b) => b.category === c.id).length]))} label={listedLabel} logos={businesses.filter((b) => b.logo).map((b) => ({ slug: b.slug, name: b.name, logo: b.logo as string }))} />
+      <HomeHero shots={businesses.filter((b) => b.cover).slice(0, 4).map((b) => ({ slug: b.slug, name: b.name, cover: b.cover as string, cat: b.category }))} count={businesses.length} categories={categories} counts={Object.fromEntries(categories.map((c) => [c.id, businesses.filter((b) => b.category === c.id).length]))} label={listedLabel} logos={businesses.filter((b) => b.logo).map((b) => ({ slug: b.slug, name: b.name, logo: b.logo as string }))} areas={AREAS.length} />
+      <CategoryTiles categories={categories} counts={Object.fromEntries(categories.map((c) => [c.id, businesses.filter((b) => b.category === c.id).length]))} />
       <LogoWall businesses={businesses} />
 
       <div className="mz-duo">
