@@ -1449,3 +1449,29 @@ html[dir=rtl] .mz-foot .mz-cols a{background-position:100% 100%}
 @media (min-width:1100px){
   html[lang=ur] .mz-hero h1{max-width:calc(100vw - min(42vw,600px) - 210px)!important;font-size:clamp(40px,4.7vw,80px)!important;line-height:1.35}
 }
+
+/* ===== About + Contact (cream, same look as the front page) ===== */
+.mz-ahero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,80px);align-items:center;padding:150px var(--pad) 70px;min-height:min(86svh,760px)}
+.mz-ahero h1{font-size:clamp(40px,5.2vw,84px);line-height:1.05;max-width:14ch}
+.mz-ahero .mz-mono{color:#B95117;margin-bottom:18px}
+.mz-ahero-ph{position:relative;margin:0;aspect-ratio:4/3;border:10px solid #fff;outline:1px solid rgba(20,17,15,.22);background:#fff;overflow:hidden}
+@media (max-width:899px){.mz-ahero{grid-template-columns:1fr;padding-top:120px;min-height:0}.mz-ahero-ph{aspect-ratio:3/2}}
+html[lang=ur] .mz-ahero h1{font-size:clamp(36px,4.6vw,72px)!important;line-height:1.4;max-width:none!important}
+
+.mz-contact{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,80px);align-items:center;padding:150px var(--pad) 90px;min-height:min(80svh,720px)}
+.mz-contact h1{font-size:clamp(40px,5.2vw,84px)!important;line-height:1.05;max-width:12ch}
+.mz-contact-lead{max-width:520px;font-size:20px;margin-top:20px;color:#4d463c!important}
+.mz-contact-card{list-style:none;margin:0;padding:0;background:#14110F;color:#EFE8DA}
+.mz-contact-card li+li{border-top:1px solid rgba(239,232,218,.18)}
+.mz-contact-card a{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:26px 28px;color:#EFE8DA;transition:background .3s}
+.mz-contact-card a:hover{background:rgba(239,232,218,.07)}
+.mz-contact-card .mz-mono{grid-column:1;color:#e08a4a!important}
+.mz-contact-card b{grid-column:1;font:500 clamp(20px,2.2vw,28px)/1.25 var(--serif);color:#EFE8DA;word-break:break-word}
+.mz-contact-card i{grid-column:2;grid-row:1 / span 2;font-style:normal;font-size:26px;color:#e08a4a;transition:transform .35s var(--ez)}
+.mz-contact-card a:hover i{transform:translateX(6px)}
+html[dir=rtl] .mz-contact-card a:hover i{transform:translateX(-6px)}
+html[dir=rtl] .mz-contact-card i{transform:scaleX(-1)}
+html[dir=rtl] .mz-contact-card a:hover i{transform:scaleX(-1) translateX(6px)}
+@media (max-width:899px){.mz-contact{grid-template-columns:1fr;padding-top:120px;min-height:0}}
+html[lang=ur] .mz-contact-card b{font-size:clamp(18px,1.8vw,22px);line-height:1.8}
+html[lang=ur] .mz-contact h1{font-size:clamp(36px,4.6vw,72px)!important;line-height:1.4;max-width:none}

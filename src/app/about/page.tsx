@@ -18,11 +18,14 @@ export default async function AboutPage() {
   const cats = usedCategories(businesses).length;
   return (
     <>
-      <section className="mz-hero" style={{ minHeight: "88svh" }}>
-        <div className="mz-bg"><Image src="/images/bazaar/signs-lane.jpg" alt="" fill priority sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 35%" }} /></div>
-        <div><p className="mz-mono" style={{ opacity: 0.85 }}>{t("mz.about.kicker")}</p></div>
-        <div><SplitText as="h1" text={t("mz.about.h1a")} em={t("mz.about.h1b")} emClassName="mz-em" /></div>
-        <div className="mz-hero-bottom"><div className="mz-mark" aria-hidden="true" dir="ltr" style={{ fontSize: "clamp(70px,18vw,300px)" }}>MZG</div></div>
+      <section className="mz-ahero mz-cream">
+        <div className="mz-ahero-t">
+          <p className="mz-mono">{t("mz.about.kicker")}</p>
+          <SplitText as="h1" text={t("mz.about.h1a")} em={t("mz.about.h1b")} emClassName="mz-em" />
+        </div>
+        <figure className="mz-ahero-ph">
+          <Image src="/images/bazaar/signs-lane.jpg" alt="" fill priority sizes="(min-width:900px) 40vw, 100vw" style={{ objectFit: "cover", objectPosition: "center 35%" }} />
+        </figure>
       </section>
 
       <div className="mz-chap"><span>01 · {t("mz.about.why")}</span><span /></div>
