@@ -1475,3 +1475,16 @@ html[dir=rtl] .mz-contact-card a:hover i{transform:scaleX(-1) translateX(6px)}
 @media (max-width:899px){.mz-contact{grid-template-columns:1fr;padding-top:120px;min-height:0}}
 html[lang=ur] .mz-contact-card b{font-size:clamp(18px,1.8vw,22px);line-height:1.8}
 html[lang=ur] .mz-contact h1{font-size:clamp(36px,4.6vw,72px)!important;line-height:1.4;max-width:none}
+
+/* Floating WhatsApp button (bottom-left; the assistant sits bottom-right) */
+.mz-wa-fab{position:fixed;left:18px;bottom:18px;z-index:70;display:inline-flex;align-items:center;gap:9px;height:56px;padding:0 20px 0 15px;border-radius:99px;background:#25D366;color:#fff;font:700 15px/1 var(--font-inter),system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(20,17,15,.28);transition:transform .3s var(--ez),box-shadow .3s}
+.mz-wa-fab:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,17,15,.34)}
+.mz-wa-fab:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #14110F}
+html[lang=ur] .mz-wa-fab{font-family:var(--font-urdu),serif}
+html:has(.mz-menu.open) .mz-wa-fab{opacity:0;pointer-events:none}
+@media (max-width:620px){
+  .mz-wa-fab{left:14px;bottom:14px;width:56px;padding:0;justify-content:center}
+  .mz-wa-fab .mz-wa-txt{display:none}
+  body:has(.mz-sticky-act) .mz-wa-fab{bottom:78px}
+}
+@media (prefers-reduced-motion:reduce){.mz-wa-fab{transition:none}}

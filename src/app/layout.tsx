@@ -9,6 +9,7 @@ import Preloader from "@/components/Preloader";
 import Effects from "@/components/Effects";
 import ScrollFx from "@/components/ScrollFx";
 import Assistant from "@/components/Assistant";
+import WhatsAppFab from "@/components/WhatsAppFab";
 import { LangProvider } from "@/components/LangProvider";
 import { getT } from "@/lib/i18n-server";
 import { SITE_NAME, siteUrl } from "@/lib/site";
@@ -53,6 +54,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Effects />
         <ScrollFx />
         <Assistant shops={businesses.map((b) => ({ slug: b.slug, name: b.name }))} />
+        <WhatsAppFab siteNumber={process.env.NEXT_PUBLIC_CONTACT_WHATSAPP?.replace(/\D/g, "") || null} shops={businesses.map((b) => ({ slug: b.slug, name: b.name, whatsapp: b.whatsapp ?? null }))} />
         </LangProvider>
       </body>
     </html>
