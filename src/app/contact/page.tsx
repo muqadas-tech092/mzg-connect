@@ -18,7 +18,7 @@ export default async function ContactPage() {
   const pretty = (n: string) => (n.startsWith("92") && n.length === 12 ? `+92 ${n.slice(2, 5)} ${n.slice(5)}` : `+${n}`);
   const waNum = (process.env.NEXT_PUBLIC_CONTACT_WHATSAPP ?? "").replace(/\D/g, "");
   return (
-    <section className="mz-contact mz-on-ink mz-cream" style={{ background: "var(--ink)" }}>
+    <section className="mz-contact mz-on-ink mz-band">
       <div className="mz-contact-t">
         <p className="mz-mono mz-dim">{t("nav.contact")}</p>
         <SplitText as="h1" text={t("mz.contact.h1a")} em={t("mz.contact.h1b")} className="mz-catH" />

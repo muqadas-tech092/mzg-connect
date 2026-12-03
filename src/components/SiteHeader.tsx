@@ -12,6 +12,7 @@ const NAV: { n: string; key: Key; href: string; meta: "listed" | "cats" | "free"
   { n: "02", key: "nav.categories", href: "/categories", meta: "cats" },
   { n: "03", key: "nav.list", href: "/list-your-business", meta: "free" },
   { n: "04", key: "mz.menu.about", href: "/about", meta: "" },
+  { n: "05", key: "nav.contact", href: "/contact", meta: "" },
 ];
 
 /** Pages that open with a dark photographic hero; elsewhere the header is solid from the start. */
@@ -69,7 +70,7 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
           </Link>
 
           <nav className="mz-hnav" aria-label="Primary">
-            {NAV.slice(0, 2).concat(NAV[3]).map((l) => (
+            {NAV.slice(0, 2).concat(NAV[3], NAV[4]).map((l) => (
               <Link key={l.href} href={l.href} className={pathname === l.href || pathname.startsWith(l.href + "/") ? "on" : ""}>
                 {t(l.key)}
               </Link>
@@ -108,7 +109,7 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
         </ol>
         <div className="mz-menu-foot mz-mono">
           <span>{t("mz.menu.address")}</span>
-          <Link href="/contact" onClick={() => setOpen(false)}>{t("nav.contact")}</Link>
+          <Link href="/list-your-business" onClick={() => setOpen(false)}>{t("nav.list")}</Link>
         </div>
       </nav>
     </>

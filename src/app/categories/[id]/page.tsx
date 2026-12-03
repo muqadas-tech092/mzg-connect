@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ResultRow } from "@/components/BusinessSearch";
 import SplitText from "@/components/SplitText";
 import { CATEGORIES } from "@/data/businesses";
-import { PLACEHOLDERS } from "@/lib/areas";
 import { getT } from "@/lib/i18n-server";
 import { localizeCategory } from "@/lib/i18n";
 import { listBusinesses } from "@/lib/repository";
@@ -67,20 +65,15 @@ export default async function CategoryPage({ params }: Params) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
-      <section className="mz-hero" style={{ minHeight: "78svh" }}>
-        <div className="mz-bg"><Image src={PLACEHOLDERS[(idx * 2 + 4) % PLACEHOLDERS.length]} alt="" fill priority sizes="100vw" style={{ objectFit: "cover" }} /></div>
-        <div>
-          <nav className="mz-crumbs mz-mono" aria-label="Breadcrumb">
-            <Link href="/">{t("mz.pf.home")}</Link><span>/</span><Link href="/categories">{t("nav.categories")}</Link><span>/</span><span>{c.label}</span>
-          </nav>
-          <p className="mz-mono" style={{ opacity: 0.85 }}>{t("mz.cats.eyebrow")} · {String(idx + 1).padStart(2, "0")}</p>
-        </div>
-        <div>
-          <SplitText as="h1" text={c.label} />
-          <p style={{ maxWidth: 520, marginTop: 20, fontSize: 20, color: "#e6dfcf" }}>{c.blurb}</p>
-          <div className="mz-chips"><span className="mz-chip">{t("mz.catp.count", { n: list.length })}</span><span className="mz-chip">{t("mz.tag.placeholder")}</span></div>
-        </div>
-        <div className="mz-hero-bottom"><div className="mz-mark" aria-hidden="true" style={{ fontSize: "clamp(70px,18vw,300px)" }}>{String(idx + 1).padStart(2, "0")}</div></div>
+      <section className="mz-page-hero mz-on-ink mz-band mz-cband" style={{ ["--acc" as string]: c.color }}>
+        <nav className="mz-crumbs mz-mono" aria-label="Breadcrumb">
+          <Link href="/">{t("mz.pf.home")}</Link><span>/</span><Link href="/categories">{t("nav.categories")}</Link><span>/</span><span>{c.label}</span>
+        </nav>
+        <p className="mz-mono">{t("mz.cats.eyebrow")} · {String(idx + 1).padStart(2, "0")}</p>
+        <SplitText as="h1" text={c.label} />
+        <p className="mz-band-lead">{c.blurb}</p>
+        <div className="mz-chips"><span className="mz-chip">{t("mz.catp.count", { n: list.length })}</span></div>
+        <div className="mz-band-num" aria-hidden="true">{String(idx + 1).padStart(2, "0")}</div>
       </section>
 
       <div className="mz-res" style={{ paddingTop: 20 }}>
