@@ -1373,3 +1373,24 @@ body:has(.mz-hero) .mz-head:not(.solid) .mz-cta:hover{background:#14110F;color:#
 .mz-disc{background:#E6DCC8;padding-bottom:56px}
 @media (max-width:599px){.mz-ctile ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1100px){.mz-hsearch{max-width:min(560px,calc(48vw - 66px))!important}}
+
+/* ===== Category tiles: dark band with a staggered reveal, line-draw icons and a hover sweep ===== */
+.mz-ctile{background:#14110F;color:#EFE8DA;border-top:0;padding:46px var(--pad) 60px}
+.mz-ctile.mz-rv{opacity:1;transform:none}
+.mz-ctile .mz-ct-k{color:#b3a891;margin-bottom:20px}
+.mz-ctile a{position:relative;overflow:hidden;border-color:rgba(239,232,218,.22);background:rgba(239,232,218,.04);color:#EFE8DA}
+.mz-ctile a:hover{background:rgba(239,232,218,.09);border-color:#B95117}
+.mz-ctile a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#B95117;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ez)}
+.mz-ctile a:hover::after,.mz-ctile a:focus-visible::after{transform:scaleX(1)}
+html[dir=rtl] .mz-ctile a::after{transform-origin:right}
+.mz-ctile .mz-ct-i{color:#e08a4a;transition:transform .45s var(--ez)}
+.mz-ctile a:hover .mz-ct-i{transform:translateY(-3px) scale(1.08)}
+.mz-ctile i{color:#b3a891}
+.mz-ctile li{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ez),transform .8s var(--ez)}
+.mz-ctile.in li{opacity:1;transform:none}
+.mz-ctile li:nth-child(2){transition-delay:.09s}.mz-ctile li:nth-child(3){transition-delay:.18s}.mz-ctile li:nth-child(4){transition-delay:.27s}.mz-ctile li:nth-child(5){transition-delay:.36s}.mz-ctile li:nth-child(6){transition-delay:.45s}.mz-ctile li:nth-child(n+7){transition-delay:.54s}
+.mz-ctile .mz-ct-i *{stroke-dasharray:70;stroke-dashoffset:70;transition:stroke-dashoffset 1.3s var(--ez) .35s}
+.mz-ctile.in .mz-ct-i *{stroke-dashoffset:0}
+.mz-ctile .mz-ct-k{opacity:0;transform:translateX(-14px);transition:opacity .7s var(--ez),transform .7s var(--ez)}
+.mz-ctile.in .mz-ct-k{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.mz-ctile li,.mz-ctile .mz-ct-k{opacity:1!important;transform:none!important;transition:none!important}.mz-ctile .mz-ct-i *{stroke-dasharray:none;stroke-dashoffset:0;transition:none}.mz-ctile a::after{transition:none}}

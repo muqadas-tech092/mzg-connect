@@ -9,7 +9,7 @@ import type { Category } from "@/lib/types";
 export default function CategoryTiles({ categories, counts }: { categories: Category[]; counts: Record<string, number> }) {
   const { lang, t } = useT();
   return (
-    <section className="mz-ctile" aria-label={t("hero.browse")}>
+    <section className="mz-ctile mz-rv" aria-label={t("hero.browse")}>
       <p className="mz-ct-k">{t("hero.browse")}</p>
       <ul>
         {categories.map((c) => (
