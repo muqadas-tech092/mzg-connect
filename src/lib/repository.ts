@@ -52,9 +52,12 @@ async function allFromSource(): Promise<Business[]> {
   try {
     // Until the database is re-seeded, a shop whose stored services are only a part of the seed list shows the fuller seed list.
     // Services that differ from the seed (edited in the database) are left alone.
-    const seed = new Map(SEED_BUSINESSES.map((s) => [s.slug, s.services]));
-    return (await cachedAll()).map((b) => {
-      const full = seed.get(b.slug);
+    const seed = new Map(SEED_BUSINESSES.map((s) => [s.slug, s]));
+    return (await cachedAll()).map((b0) => {
+      const sb = seed.get(b0.slug);
+      // A shop saved without a WhatsApp number takes the number from the owner's list.
+      const b = sb?.whatsapp && !b0.whatsapp ? { ...b0, whatsapp: sb.whatsapp } : b0;
+      const full = sb?.services;
       return full && full.length > b.services.length && b.services.every((x) => full.includes(x)) ? { ...b, services: full } : b;
     });
   } catch (err) {

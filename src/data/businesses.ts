@@ -79,14 +79,14 @@ export const SEED_BUSINESSES: Business[] = [
     cover: "/images/shops/al-kareem-crockery-store/storefront-hero.jpg",
     gallery: ["/images/shops/al-kareem-crockery-store/storefront.jpg", "/images/shops/al-kareem-crockery-store/steel-shelves.jpg", "/images/shops/al-kareem-crockery-store/plates-1.jpg", "/images/shops/al-kareem-crockery-store/plates-2.jpg"],
     shortIntro: "Fine crockery and tableware.", description: "Al-Kareem Crockery Store offers fine crockery and tableware.",
-    /* TODO: WhatsApp, Google Maps link and other details not supplied yet. */ services: ["Crockery", "Tableware", "Plates"],
+    /* TODO: Google Maps link and other details not supplied yet. */ whatsapp: "923036469490", services: ["Crockery", "Tableware", "Plates"],
   },
   {
     ...base, logo: "/logos/azan-drink-corner.png", id: "azan-drink-corner-shop", slug: "azan-drink-corner-shop", name: "Azan Drink Corner Shop", category: "restaurants-cafes",
     cover: "/images/shops/azan-drink-corner-shop/storefront-hero.jpg",
     gallery: ["/images/shops/azan-drink-corner-shop/storefront.jpg", "/images/shops/azan-drink-corner-shop/snacks-shelves.jpg", "/images/shops/azan-drink-corner-shop/counter-shelves.jpg", "/images/shops/azan-drink-corner-shop/cold-drinks.jpg"],
     shortIntro: "General store and refreshments: quality goods and fresh drinks.", description: "Azan Drink Corner Shop is a general store and refreshments shop offering quality goods and fresh drinks.",
-    /* TODO: category is a best fit (no 'General store' category); WhatsApp, Maps link and details not supplied yet. */ services: ["General store", "Fresh drinks", "Cold drinks", "Snacks"],
+    /* TODO: category is a best fit (no 'General store' category); Maps link and details not supplied yet. */ whatsapp: "923006774952", services: ["General store", "Fresh drinks", "Cold drinks", "Snacks"],
   },
   {
     ...base, logo: "/logos/velvet-bloom.png", id: "velvet-bloom-beauty-salon", slug: "velvet-bloom-beauty-salon", name: "Velvet Bloom Beauty Salon", category: "beauty-personal-care",
