@@ -1428,3 +1428,12 @@ html[dir=rtl] .mz-foot .mz-cols a{background-position:100% 100%}
 .mz-cream .mz-search button:hover{background:#14110F;color:#EFE8DA}
 @media (max-width:900px){.mz-cream .mz-search label{border-bottom-color:rgba(20,17,15,.25)}}
 .mz-cream [style*="#c9c0ae"],.mz-cream [style*="#b9b0a1"],.mz-cream [style*="#cfc6b4"]{color:#4d463c!important}
+
+/* Large desktops: keep text and photo as one composition (no dead gap) by capping the content width and growing the photo */
+@media (min-width:1500px){
+  .mz-hero>.mz-showcase{right:max(var(--pad),calc((100vw - 1560px) / 2 + 30px))!important;width:min(40vw,700px)!important}
+  .mz-hero>div:last-child{margin-left:max(110px,calc((100vw - 1560px) / 2 - 10px))!important}
+  .mz-hero h1,.mz-hero .mz-h1{font-size:clamp(84px,5.6vw,104px)!important}
+  .mz-hsub{font-size:20px!important;max-width:560px!important}
+  .mz-hsearch{max-width:min(620px,calc(50vw - 150px))!important}
+}
