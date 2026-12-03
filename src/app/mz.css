@@ -1394,3 +1394,37 @@ html[dir=rtl] .mz-ctile a::after{transform-origin:right}
 .mz-ctile .mz-ct-k{opacity:0;transform:translateX(-14px);transition:opacity .7s var(--ez),transform .7s var(--ez)}
 .mz-ctile.in .mz-ct-k{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.mz-ctile li,.mz-ctile .mz-ct-k{opacity:1!important;transform:none!important;transition:none!important}.mz-ctile .mz-ct-i *{stroke-dasharray:none;stroke-dashoffset:0;transition:none}.mz-ctile a::after{transition:none}}
+
+/* ===== Inner pages: cream page headers (same look as the front page) and a dark footer ===== */
+.mz-cream{--paper:#14110F;--ink:#EFE8DA;background:#EFE8DA!important;color:#14110F}
+.mz-cream .mz-dim{color:#6b6357}
+.mz-cream .mz-mono{color:#B95117}
+.mz-cream .mz-em,.mz-cream h1 em,.mz-cream h2 em{color:#6b6357}
+/* header over the cream hero (until it turns solid on scroll) */
+body:has(.mz-cream) .mz-head:not(.solid)::before{opacity:0}
+body:has(.mz-cream) .mz-head:not(.solid) .mz-hbar{border-bottom-color:rgba(20,17,15,.18)}
+body:has(.mz-cream) .mz-head:not(.solid) .mz-logo-light{filter:brightness(0)}
+body:has(.mz-cream) .mz-head:not(.solid) .mz-hnav a{color:rgba(20,17,15,.72)}
+body:has(.mz-cream) .mz-head:not(.solid) .mz-hnav a:hover,body:has(.mz-cream) .mz-head:not(.solid) .mz-hnav a.on{color:#14110F}
+body:has(.mz-cream) .mz-head:not(.solid) .mz-ibtn:not(.mz-ibtn-menu){color:#14110F;border-color:rgba(20,17,15,.35)}
+body:has(.mz-cream) .mz-head:not(.solid) .mz-ibtn:not(.mz-ibtn-menu):hover{background:rgba(20,17,15,.06);border-color:#14110F}
+body:has(.mz-cream) .mz-head:not(.solid) .mz-ibtn-menu{background:#14110F;border-color:#14110F;color:#EFE8DA}
+
+.mz-foot{background:#14110F;color:#EFE8DA;border-top:0}
+.mz-foot a{color:#EFE8DA}
+.mz-foot a:hover{color:#e08a4a}
+.mz-foot .mz-cols .mz-dim,.mz-foot .mz-dim{color:#b3a891}
+.mz-foot .mz-bar{border-top-color:rgba(239,232,218,.2);color:#a99f8b}
+.mz-foot .mz-cols>div:nth-child(2){transition-delay:.1s}.mz-foot .mz-cols>div:nth-child(3){transition-delay:.2s}.mz-foot .mz-cols>div:nth-child(4){transition-delay:.3s}
+.mz-foot .mz-cols a{background:linear-gradient(#B95117,#B95117) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ez),color .25s}
+.mz-foot .mz-cols a:hover{background-size:100% 1px}
+html[dir=rtl] .mz-foot .mz-cols a{background-position:100% 100%}
+.mz-cream p{color:#4d463c}
+.mz-cream .mz-search{background:#fff;border:2px solid #14110F;backdrop-filter:none}
+.mz-cream .mz-search label{border-right-color:rgba(20,17,15,.25)}
+.mz-cream .mz-search label span{color:#6b6357}
+.mz-cream .mz-search input,.mz-cream .mz-search select{color:#14110F}
+.mz-cream .mz-search button{background:#B95117;color:#fff}
+.mz-cream .mz-search button:hover{background:#14110F;color:#EFE8DA}
+@media (max-width:900px){.mz-cream .mz-search label{border-bottom-color:rgba(20,17,15,.25)}}
+.mz-cream [style*="#c9c0ae"],.mz-cream [style*="#b9b0a1"],.mz-cream [style*="#cfc6b4"]{color:#4d463c!important}

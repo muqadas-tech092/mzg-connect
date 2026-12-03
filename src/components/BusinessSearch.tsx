@@ -36,7 +36,7 @@ export default function BusinessSearch({ businesses, categories, initialCategory
 
   return (
     <>
-      <section className="mz-page-hero mz-on-ink" style={{ background: "var(--ink)" }}>
+      <section className="mz-page-hero mz-on-ink mz-cream" style={{ background: "var(--ink)" }}>
         <p className="mz-mono mz-dim" aria-live="polite">{t("mz.res.eyebrow", { n: results.length })}</p>
         <SplitText as="h1" text={t("mz.res.h1a")} em={t("mz.res.h1b")} />
         <form className="mz-search" role="search" onSubmit={(e) => e.preventDefault()} style={{ marginTop: 30, maxWidth: 900, borderColor: "rgba(239,232,218,.4)" }}>

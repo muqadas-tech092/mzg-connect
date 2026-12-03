@@ -16,7 +16,7 @@ const NAV: { n: string; key: Key; href: string; meta: "listed" | "cats" | "free"
 
 /** Pages that open with a dark photographic hero; elsewhere the header is solid from the start. */
 const HERO_PATHS = ["/", "/businesses", "/categories", "/list-your-business", "/about", "/contact"];
-const hasHero = (p: string) => HERO_PATHS.includes(p) || p.startsWith("/businesses/") || p.startsWith("/categories/");
+const hasHero = (p: string) => HERO_PATHS.includes(p) || p === "/privacy" || p.startsWith("/businesses/") || p.startsWith("/categories/") || p.startsWith("/areas/");
 
 export default function SiteHeader({ count, catCount }: { count: number; catCount: number }) {
   const { lang, t } = useT();

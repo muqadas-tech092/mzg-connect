@@ -30,7 +30,7 @@ export default async function PrivacyPage() {
   const items = lang === "ur" ? UR : EN;
   const wa = whatsappUrl(process.env.NEXT_PUBLIC_CONTACT_WHATSAPP);
   return (
-    <section className="mz-on-ink" style={{ background: "var(--ink)", minHeight: "88svh", padding: "150px var(--pad) 100px" }}>
+    <section className="mz-on-ink mz-cream" style={{ background: "var(--ink)", minHeight: "88svh", padding: "150px var(--pad) 100px" }}>
       <p className="mz-mono mz-dim">{t("mz.f.privacy")}</p>
       <SplitText as="h1" text={lang === "ur" ? "آپ کی" : "Your details,"} em={lang === "ur" ? "معلومات۔" : "plainly."} className="mz-catH" />
       <div style={{ maxWidth: 720, marginTop: 40 }}>

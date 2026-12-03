@@ -17,7 +17,7 @@ export default async function SiteFooter({ count }: { count: number }) {
   return (
     <footer className="mz-foot">
       <div className="mz-cols mz-mono">
-        <div>
+        <div className="mz-rv">
           <div className="mz-dim">{t("mz.f.browse")}</div>
           <p>
             <Link href="/">{t("nav.home")}</Link><br />
@@ -26,7 +26,7 @@ export default async function SiteFooter({ count }: { count: number }) {
             <Link href="/#map">{t("footer.map")}</Link>
           </p>
         </div>
-        <div>
+        <div className="mz-rv">
           <div className="mz-dim">{t("nav.categories")}</div>
           <p>
             {cats.map((c, i) => (
@@ -35,7 +35,7 @@ export default async function SiteFooter({ count }: { count: number }) {
             {areas.map((a) => <span key={a.id}><br /><Link href={`/areas/${a.id}`}>{t(a.key)}</Link></span>)}
           </p>
         </div>
-        <div>
+        <div className="mz-rv">
           <div className="mz-dim">{t("mz.f.owners")}</div>
           <p>
             <Link href="/list-your-business">{t("nav.list")}</Link>
@@ -43,7 +43,7 @@ export default async function SiteFooter({ count }: { count: number }) {
             {email && <><br /><a href={`mailto:${email}`}>{email}</a></>}
           </p>
         </div>
-        <div>
+        <div className="mz-rv">
           <div className="mz-dim">MZG CONNECT</div>
           <p>
             <Link href="/about">{t("mz.f.about")}</Link><br />

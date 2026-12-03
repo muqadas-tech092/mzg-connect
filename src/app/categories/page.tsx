@@ -22,7 +22,7 @@ export default async function CategoriesPage() {
 
   return (
     <>
-      <section className="mz-page-hero mz-on-ink" style={{ background: "var(--ink)" }}>
+      <section className="mz-page-hero mz-on-ink mz-cream" style={{ background: "var(--ink)" }}>
         <p className="mz-mono mz-dim">{t("mz.cats.eyebrow")}</p>
         <SplitText as="h1" text={t("mz.cats.h1")} />
       </section>

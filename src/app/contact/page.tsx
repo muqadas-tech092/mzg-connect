@@ -16,7 +16,7 @@ export default async function ContactPage() {
   const wa = whatsappUrl(process.env.NEXT_PUBLIC_CONTACT_WHATSAPP);
   const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
   return (
-    <section className="mz-on-ink" style={{ background: "var(--ink)", minHeight: "88svh", padding: "150px var(--pad) 100px" }}>
+    <section className="mz-on-ink mz-cream" style={{ background: "var(--ink)", minHeight: "88svh", padding: "150px var(--pad) 100px" }}>
       <p className="mz-mono mz-dim">{t("nav.contact")}</p>
       <SplitText as="h1" text={t("mz.contact.h1a")} em={t("mz.contact.h1b")} className="mz-catH" />
       <p style={{ maxWidth: 520, color: "#c9c0ae", fontSize: 20 }}>{t("mz.contact.body")}</p>

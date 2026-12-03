@@ -17,7 +17,7 @@ export default async function ListYourBusinessPage() {
 
   return (
     <>
-      <section className="mz-page-hero mz-on-ink" style={{ background: "var(--ink)", paddingBottom: 70 }}>
+      <section className="mz-page-hero mz-on-ink mz-cream" style={{ background: "var(--ink)", paddingBottom: 70 }}>
         <p className="mz-mono mz-dim">{t("mz.lp.kicker")}</p>
         <SplitText as="h1" text={t("mz.lp.h1")} em={t("mz.lp.h2")} />
         <p style={{ maxWidth: 520, marginTop: 22, color: "#c9c0ae", fontSize: 20 }}>{t("mz.lp.sub")}</p>
