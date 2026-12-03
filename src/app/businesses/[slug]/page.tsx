@@ -59,11 +59,6 @@ export default async function BusinessPage({ params }: Params) {
   const catRaw = CATEGORIES.find((c) => c.id === b.category);
   const cat = catRaw ? localizeCategory(catRaw, lang) : undefined;
   const generalWa = whatsappLink(b.whatsapp, enquiryMessage(lang, b));
-  // A shop with no WhatsApp number yet is reached through MZG Connect's own number, and the button says so.
-  const viaSiteWa = generalWa ? null : whatsappLink(process.env.NEXT_PUBLIC_CONTACT_WHATSAPP, lang === "ur" ? `السلام علیکم! میں ${b.name} سے رابطہ کرنا چاہتا ہوں۔
-${absUrl(`/businesses/${b.slug}`)}` : `Assalam-o-Alaikum! I would like to contact ${b.name}.
-${absUrl(`/businesses/${b.slug}`)}`);
-  const viaLabel = lang === "ur" ? "MZG Connect سے واٹس ایپ پر پوچھیں" : "Ask MZG Connect on WhatsApp";
   const tel = telUrl(b.phone);
   const dir = directionsUrl(b);
   const socials = Object.entries(b.social).filter(([, v]) => v) as [string, string][];
@@ -123,7 +118,6 @@ ${absUrl(`/businesses/${b.slug}`)}`);
             <p className="mz-mono mz-status"><i />{b.isPlaceholder ? t("card.sample") : t("mz.status.listed")}</p>
             <div className="mz-btnrow" style={{ margin: 0 }}>
               {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{t("biz.chatWa")}</a>}
-              {viaSiteWa && <a className="mz-btn p" href={viaSiteWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{viaLabel}</a>}
               {!generalWa && <span className="mz-mono mz-nowa">{t("pf.noWa")}</span>}
               {tel && <a className="mz-btn" style={{ color: "var(--paper)", borderColor: "var(--paper)" }} href={tel} data-track="call">{t("mz.pf.call")}</a>}
               {dir && <a className="mz-btn" style={{ color: "var(--paper)", borderColor: "var(--paper)" }} href={dir} target="_blank" rel="noopener noreferrer" data-track="directions">{t("mz.directions")}</a>}
@@ -214,7 +208,6 @@ ${absUrl(`/businesses/${b.slug}`)}`);
             </dl>
             <div className="mz-pf-actions">
               {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{t("biz.chatWa")}</a>}
-              {viaSiteWa && <a className="mz-btn p" href={viaSiteWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{viaLabel}</a>}
               {tel && <a className="mz-btn" href={tel} data-track="call">{t("biz.call", { phone: b.phone ?? "" })}</a>}
               {dir && <a className="mz-btn" href={dir} target="_blank" rel="noopener noreferrer" data-track="directions">{t("mz.directions")}</a>}
             </div>
@@ -234,7 +227,6 @@ ${absUrl(`/businesses/${b.slug}`)}`);
 
       <div className="mz-sticky-act">
         {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{t("mz.whatsapp")}</a>}
-        {viaSiteWa && <a className="mz-btn p" href={viaSiteWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{t("mz.whatsapp")}</a>}
         {tel && <a className="mz-btn" href={tel} data-track="call">{t("mz.pf.call")}</a>}
         {dir && <a className="mz-btn" href={dir} target="_blank" rel="noopener noreferrer" data-track="directions">{t("mz.directions")}</a>}
       </div>

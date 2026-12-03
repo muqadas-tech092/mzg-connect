@@ -19,9 +19,8 @@ export default function WhatsAppFab({ siteNumber, shops }: { siteNumber: string 
   if (shop?.whatsapp) {
     href = whatsappLink(shop.whatsapp, ur ? `السلام علیکم! میں نے ${shop.name} کو MZG Connect پر دیکھا۔` : `Assalam-o-Alaikum! I found ${shop.name} on MZG Connect.`);
     label = ur ? `${shop.name} سے واٹس ایپ پر بات کریں` : `WhatsApp ${shop.name}`;
-  } else if (siteNumber) {
-    href = whatsappLink(siteNumber, shop ? (ur ? `السلام علیکم! میں ${shop.name} سے رابطہ کرنا چاہتا ہوں۔` : `Assalam-o-Alaikum! I would like to contact ${shop.name} (listed on MZG Connect).`) : (ur ? "السلام علیکم! مجھے MZG Connect کے بارے میں معلومات چاہییں۔" : "Assalam-o-Alaikum! I have a question about MZG Connect."));
-    if (shop) label = ur ? "MZG Connect سے واٹس ایپ پر پوچھیں" : "Ask MZG Connect on WhatsApp";
+  } else if (siteNumber && !shop) {
+    href = whatsappLink(siteNumber, ur ? "السلام علیکم! مجھے MZG Connect کے بارے میں معلومات چاہییں۔" : "Assalam-o-Alaikum! I have a question about MZG Connect.");
   }
   if (!href) return null;
 
