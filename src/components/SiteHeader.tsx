@@ -109,7 +109,6 @@ export default function SiteHeader({ count, catCount }: { count: number; catCoun
         </ol>
         <div className="mz-menu-foot mz-mono">
           <span>{t("mz.menu.address")}</span>
-          <Link href="/list-your-business" onClick={() => setOpen(false)}>{t("nav.list")}</Link>
         </div>
       </nav>
     </>

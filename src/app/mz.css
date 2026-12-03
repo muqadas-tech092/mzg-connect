@@ -1562,3 +1562,4 @@ html[lang=ur] .mz-ab-two h2,html[lang=ur] .mz-ab-pil h3,html[lang=ur] .mz-ab-car
 .mz-prof-hero .mz-crumbs,.mz-prof-hero .mz-crumbs a{color:#d8cfbc}
 .mz-prof-hero>img{opacity:.8!important}
 .mz-prof-hero::after{background:linear-gradient(180deg,rgba(20,17,15,.62),rgba(20,17,15,.12) 38%,rgba(20,17,15,.94))!important}
+@media (max-width:899px){.mz-prof-hero{padding-top:104px;min-height:min(72svh,620px)}}
