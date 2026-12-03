@@ -1432,8 +1432,20 @@ html[dir=rtl] .mz-foot .mz-cols a{background-position:100% 100%}
 /* Large desktops: keep text and photo as one composition (no dead gap) by capping the content width and growing the photo */
 @media (min-width:1500px){
   .mz-hero>.mz-showcase{right:max(var(--pad),calc((100vw - 1560px) / 2 + 30px))!important;width:min(40vw,700px)!important}
-  .mz-hero>div:last-child{margin-left:max(110px,calc((100vw - 1560px) / 2 - 10px))!important}
+  .mz-hero>div:last-child{margin-inline-start:max(110px,calc((100vw - 1560px) / 2 - 10px))!important}
   .mz-hero h1,.mz-hero .mz-h1{font-size:clamp(84px,5.6vw,104px)!important}
   .mz-hsub{font-size:20px!important;max-width:560px!important}
   .mz-hsearch{max-width:min(620px,calc(50vw - 150px))!important}
+}
+
+/* Urdu (RTL): the photo sits on the left, the text on the right, and the headline never runs under the photo */
+@media (min-width:1100px){
+  html[dir=rtl] .mz-hero>.mz-showcase{right:auto!important;left:var(--pad)!important}
+  .mz-hero h1,.mz-hero .mz-hsub{max-width:calc(100vw - min(42vw,600px) - 200px)}
+}
+@media (min-width:1500px){
+  html[dir=rtl] .mz-hero>.mz-showcase{right:auto!important;left:max(var(--pad),calc((100vw - 1560px) / 2 + 30px))!important}
+}
+@media (min-width:1100px){
+  html[lang=ur] .mz-hero h1{max-width:calc(100vw - min(42vw,600px) - 210px)!important;font-size:clamp(40px,4.7vw,80px)!important;line-height:1.35}
 }
