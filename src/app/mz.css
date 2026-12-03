@@ -1488,3 +1488,5 @@ html:has(.mz-menu.open) .mz-wa-fab{opacity:0;pointer-events:none}
   body:has(.mz-sticky-act) .mz-wa-fab{bottom:78px}
 }
 @media (prefers-reduced-motion:reduce){.mz-wa-fab{transition:none}}
+.mz-btn:has(.mz-wa-ico){display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.mz-wa-ico{flex:none}

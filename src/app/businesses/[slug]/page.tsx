@@ -1,3 +1,4 @@
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -117,7 +118,7 @@ export default async function BusinessPage({ params }: Params) {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 20, flexWrap: "wrap", marginTop: 18 }}>
             <p className="mz-mono mz-status"><i />{b.isPlaceholder ? t("card.sample") : t("mz.status.listed")}</p>
             <div className="mz-btnrow" style={{ margin: 0 }}>
-              {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{t("biz.chatWa")}</a>}
+              {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp"><WhatsAppIcon />{t("biz.chatWa")}</a>}
               {!generalWa && <span className="mz-mono mz-nowa">{t("pf.noWa")}</span>}
               {tel && <a className="mz-btn" style={{ color: "var(--paper)", borderColor: "var(--paper)" }} href={tel} data-track="call">{t("mz.pf.call")}</a>}
               {dir && <a className="mz-btn" style={{ color: "var(--paper)", borderColor: "var(--paper)" }} href={dir} target="_blank" rel="noopener noreferrer" data-track="directions">{t("mz.directions")}</a>}
@@ -207,7 +208,7 @@ export default async function BusinessPage({ params }: Params) {
               ))}
             </dl>
             <div className="mz-pf-actions">
-              {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{t("biz.chatWa")}</a>}
+              {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp"><WhatsAppIcon />{t("biz.chatWa")}</a>}
               {tel && <a className="mz-btn" href={tel} data-track="call">{t("biz.call", { phone: b.phone ?? "" })}</a>}
               {dir && <a className="mz-btn" href={dir} target="_blank" rel="noopener noreferrer" data-track="directions">{t("mz.directions")}</a>}
             </div>
@@ -226,7 +227,7 @@ export default async function BusinessPage({ params }: Params) {
       )}
 
       <div className="mz-sticky-act">
-        {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp">{t("mz.whatsapp")}</a>}
+        {generalWa && <a className="mz-btn p" href={generalWa} target="_blank" rel="noopener noreferrer" data-track="whatsapp"><WhatsAppIcon />{t("mz.whatsapp")}</a>}
         {tel && <a className="mz-btn" href={tel} data-track="call">{t("mz.pf.call")}</a>}
         {dir && <a className="mz-btn" href={dir} target="_blank" rel="noopener noreferrer" data-track="directions">{t("mz.directions")}</a>}
       </div>

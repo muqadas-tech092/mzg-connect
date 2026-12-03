@@ -54,7 +54,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Effects />
         <ScrollFx />
         <Assistant shops={businesses.map((b) => ({ slug: b.slug, name: b.name }))} />
-        <WhatsAppFab siteNumber={process.env.NEXT_PUBLIC_CONTACT_WHATSAPP?.replace(/\D/g, "") || null} shops={businesses.map((b) => ({ slug: b.slug, name: b.name, whatsapp: b.whatsapp ?? null }))} />
+        <WhatsAppFab siteNumber={process.env.NEXT_PUBLIC_CONTACT_WHATSAPP?.replace(/\D/g, "") || null} />
         </LangProvider>
       </body>
     </html>
